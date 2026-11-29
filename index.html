@@ -77,7 +77,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rod::before{left:-5px}.rod::after{right:-5px}
 
 .rail{position:absolute;left:0;right:0;top:15%;bottom:3%;display:flex;align-items:flex-start;gap:2px;
-  padding:0 10px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;z-index:2;touch-action:pan-x}
+  padding:0 16px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  perspective:900px;perspective-origin:50% 24%;z-index:2;touch-action:pan-x}
 .rail::-webkit-scrollbar{display:none}
 
 .door{position:absolute;top:0;bottom:0;width:50.6%;transform-style:preserve-3d;transition:transform .86s cubic-bezier(.22,.86,.24,1.03);z-index:5;will-change:transform}
@@ -114,18 +115,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .foldstack i:nth-child(2){background:linear-gradient(180deg,#e6dccb,#cabda6)}
 .foldstack i:nth-child(3){background:linear-gradient(180deg,#cfd8cd,#aab8a8)}
 
-/* garment art */
-.garment{position:relative;flex:0 0 clamp(66px,20vw,96px);height:100%;scroll-snap-align:center;transition:transform .34s var(--spring);touch-action:pan-x}
-.garment .gsvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 4px 4px rgba(90,65,40,.16));pointer-events:none}
-.garment.sel{transform:translateY(-6px)}
-.garment.sel .gsvg{filter:drop-shadow(0 8px 8px rgba(90,65,40,.26))}
-.garment.sel::after{content:"";position:absolute;left:16%;right:16%;bottom:0;height:3px;border-radius:2px;background:var(--accent);opacity:.75}
-.garment.enter .gsvg{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+/* garment art — 옷은 봉에 걸린 채 옆면(측면)으로 보이고, 탭하면 정면으로 돌아옴 */
+.garment{position:relative;flex:0 0 34px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
+.garment .plate{position:absolute;left:50%;top:0;width:clamp(86px,24vw,106px);height:100%;margin-left:calc(-1 * clamp(43px,12vw,53px));
+  transform:rotateY(72deg);transform-origin:50% 46%;transition:transform .6s var(--spring),filter .35s;will-change:transform}
+.garment .gsvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 3px rgba(90,65,40,.22));pointer-events:none}
+.garment.sel{z-index:7}
+.garment.sel .plate{transform:rotateY(0deg) translateZ(70px) scale(1.14);filter:drop-shadow(0 14px 16px rgba(90,65,40,.32))}
+.garment.enter .plate{animation:drop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:rotateY(72deg) translateY(-14px)}to{opacity:1;transform:rotateY(72deg)}}
 .sway{animation:sway 5.6s ease-in-out infinite;transform-origin:50% 2%}
 .garment:nth-child(2n) .sway{animation-duration:6.8s;animation-delay:-1.4s}
 .garment:nth-child(3n) .sway{animation-duration:7.6s;animation-delay:-3.1s}
-@keyframes sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 
 /* ---------- accessory ---------- */
 .acc-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:linear-gradient(180deg,var(--inner),var(--inner-2));
@@ -254,8 +256,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .add.on{opacity:1;pointer-events:auto;transform:none}
 .add.behind{opacity:0;pointer-events:none;transform:translateY(8px)}
 .add .plus{font-size:15px;line-height:1;margin-top:-1px}
-.taphint{position:absolute;left:50%;bottom:calc(64px + var(--safe-b));transform:translateX(-50%);z-index:19;
-  font-size:11px;color:#a2988c;white-space:nowrap;transition:opacity .4s;pointer-events:none;background:rgba(252,249,243,.72);padding:3px 10px;border-radius:999px}
+.taphint{position:absolute;left:50%;top:calc(var(--safe-t) + 88px);transform:translateX(-50%);z-index:19;
+  font-size:11px;color:#a2988c;white-space:nowrap;transition:opacity .45s;pointer-events:none;background:rgba(252,249,243,.8);padding:4px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(80,60,35,.06)}
+.taphint.hide{opacity:0}
 
 /* ---------- card ---------- */
 .gcard{position:absolute;left:0;right:0;bottom:0;z-index:30;transform:translateY(112%);transition:transform .5s var(--spring);
@@ -733,7 +736,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* ================= render stations ================= */
   function railHTML(st){
     return st.items.map(function(g){
-      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" aria-label="'+esc(g.name)+' 자세히 보기">'+garmentSVG(g.cut,g.color)+'</button>';
+      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" aria-label="'+esc(g.name)+' 자세히 보기"><span class="plate">'+garmentSVG(g.cut,g.color)+'</span></button>';
     }).join("");
   }
   function doorsHTML(){
@@ -813,6 +816,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#vUp").classList.toggle("hide",state.row!==1);
   }
 
+  var hintT=null;
   function updateArm(){
     var st=currentStation(); if(!st) return;
     var isOpen=st.state==="open";
@@ -821,9 +825,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#addBtn").classList.toggle("behind",$("#gcard").classList.contains("on"));
     $("#backBtn").classList.toggle("on",isOpen);
     var hint=$("#tapHint");
-    if(isOpen||st.type==="mirror"||st.type==="window"){hint.textContent="";}
-    else if(st.state==="ajar"){hint.textContent="살짝 열려 있어요 · 눌러서 활짝 열기";}
-    else {hint.textContent="눌러서 열기 · 옆으로 넘겨 옷장 이동";}
+    var text="";
+    if(isOpen||st.type==="mirror"||st.type==="window"){text="";}
+    else if(st.state==="ajar"){text="살짝 열려 있어요 · 눌러서 활짝 열기";}
+    else {text="눌러서 열기 · 옆으로 넘겨 옷장 이동";}
+    hint.textContent=text;
+    hint.classList.toggle("hide",!text);
+    if(text){
+      hint.classList.remove("hide");
+      clearTimeout(hintT);
+      hintT=setTimeout(function(){hint.classList.add("hide");},2800);
+    }
   }
 
   function go(col,row){
