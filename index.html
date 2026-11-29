@@ -114,7 +114,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
 .garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
   transition:opacity .36s ease,transform .55s var(--spring)}
-.garment .pside svg{width:31px;height:100%;overflow:visible}
+.garment .pside svg{width:34px;height:100%;overflow:visible}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
 .garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible}
 .garment.sel{z-index:9}
@@ -128,7 +128,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 
 /* 옷장 문 (자체 perspective 한 겹만, preserve-3d 없음) */
-.door{position:absolute;top:0;bottom:0;width:50.3%;z-index:7;cursor:pointer;border-radius:2px;
+.door{position:absolute;top:0;bottom:0;width:49.75%;z-index:7;cursor:pointer;border-radius:2px;
   transition:transform .82s cubic-bezier(.2,.9,.24,1.04);will-change:transform;
   transform:perspective(900px) rotateY(0deg)}
 .door.l{left:0;transform-origin:left center}
@@ -144,8 +144,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
-.cab.ajar .door.l{transform:perspective(900px) rotateY(-3.6deg)}
-.cab.ajar .door.r{transform:perspective(900px) rotateY(3.6deg)}
+/* 도착 시: 문은 닫힌 채로 문틈에서 흰 빛만 새어 나옴 */
+.cab.ajar .door.l{transform:perspective(900px) rotateY(0deg)}
+.cab.ajar .door.r{transform:perspective(900px) rotateY(0deg)}
 .glow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;border-radius:6px;
   background:radial-gradient(58% 58% at 50% 50%,rgba(255,248,226,.30),rgba(255,248,226,0) 72%);filter:blur(3px)}
 .glow::before{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:5px;margin-left:-2.5px;border-radius:3px;
@@ -203,7 +204,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sdrawer .s-front .knob{position:absolute;left:50%;top:7px;margin:0;transform:translateX(-50%);width:16%;max-width:18px;height:4px}
 .sdrawer .s-front .pane{position:absolute;inset:16% 8% 9%;border-radius:2px;
   background:repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.03) 2px 8px);opacity:.7}
-.sockbox.ajar .sdrawer .s-front{transform:translateY(6px);box-shadow:0 2px 0 rgba(255,255,255,.9),0 7px 18px rgba(255,246,220,.75),inset 0 0 0 1px rgba(0,0,0,.08)}
+.sockbox.ajar .sdrawer .s-front{transform:translateY(0);box-shadow:0 1px 0 rgba(255,255,255,.9),0 4px 10px rgba(255,246,220,.45)}
 .sockbox .sdrawer .s-front{transition:transform .72s cubic-bezier(.2,1.5,.4,1)}
 .sockbox.open .sdrawer .s-front{transform:translateY(48%)}
 .sockbox.open .sdrawer .s-body{transform:translateY(10%);opacity:1;transition-delay:.12s}
@@ -873,13 +874,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   /* 옷 종류별 실루엣: 옷걸이 어깨에서 좁고, 아래로 갈수록 넓어지는 드레이프 */
   var SIDE_GEO={
-    tee:   {top:21,hem:152,w:[2.6,4.2,5.8,7.0],hc:2.4},
-    shirt: {top:20,hem:158,w:[2.8,4.8,6.6,7.8],hc:2.6},
-    knit:  {top:20,hem:160,w:[3.0,5.4,7.2,8.6],hc:2.8},
-    hoodie:{top:21,hem:162,w:[3.2,6.2,8.2,9.6],hc:3.0},
-    jacket:{top:20,hem:170,w:[3.4,6.8,9.0,10.4],hc:2.8},
-    coat:  {top:19,hem:178,w:[3.6,7.6,10.2,11.6],hc:2.6},
-    pants: {top:26,hem:172,w:[3.0,4.6,6.0,6.9],hc:2.0}
+    tee:   {top:21,hem:166,w:[2.6,4.4,6.0,7.2],hc:2.4},
+    shirt: {top:20,hem:172,w:[2.8,5.0,6.8,8.0],hc:2.6},
+    knit:  {top:20,hem:174,w:[3.0,5.6,7.4,8.8],hc:2.8},
+    hoodie:{top:21,hem:178,w:[3.2,6.4,8.4,9.8],hc:3.0},
+    jacket:{top:20,hem:186,w:[3.4,7.0,9.2,10.6],hc:2.8},
+    coat:  {top:19,hem:194,w:[3.6,7.8,10.4,11.7],hc:2.6},
+    pants: {top:26,hem:188,w:[3.2,5.0,6.6,7.6],hc:2.0}
   };
   function sideGeo(it){
     var base=SIDE_GEO[it.cut]||SIDE_GEO.shirt;
@@ -892,7 +893,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     }
     return g;
   }
-  function sideWidth(it){ return 2*sideGeo(it).w[3]*1.19; }
+  function sideWidth(it){ return 2*sideGeo(it).w[3]*1.31; }
   function drapeD(g){
     var c=13,t=g.top,h=g.hem,L=h-t,w=g.w;
     function n(v){return v.toFixed(2);}
@@ -1188,7 +1189,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var hint=$("#tapHint");
     var text="";
     if(isOpen||st.type==="mirror"||st.type==="window"){text="";}
-    else if(st.state==="ajar"){text="살짝 열려 있어요 · 눌러서 활짝 열기";}
+    else if(st.state==="ajar"){text="문틈으로 빛이 새어 나와요 · 눌러서 열기";}
     else {text="눌러서 열기 · 옆으로 넘겨 옷장 이동";}
     hint.textContent=text;
     hint.classList.toggle("hide",!text);
