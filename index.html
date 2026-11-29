@@ -1420,8 +1420,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(!box||!inner) return;
     clearTimeout(hideStageT);
     if(g.photo){
-      var wide=(g.chip==="신발"||g.chip==="가방");
-      inner.innerHTML='<div class="pcard'+(wide?' wide':'')+'"><img src="'+g.photo+'" alt="'+esc(g.name)+' 상품 사진" decoding="async"></div>';
+      inner.innerHTML='<div class="pcard"><img src="'+g.photo+'" alt="'+esc(g.name)+' 상품 사진" decoding="async"></div>';
+      var pImg=inner.querySelector("img"), pCard=inner.querySelector(".pcard");
+      if(pImg&&pCard){
+        pImg.onload=function(){ pCard.classList.toggle("wide", this.naturalWidth/this.naturalHeight>1.15); };
+        if(pImg.complete&&pImg.naturalWidth) pCard.classList.toggle("wide", pImg.naturalWidth/pImg.naturalHeight>1.15);
+      }
       box.classList.remove("small");
     } else {
       inner.innerHTML=itemStageSVG(g);
