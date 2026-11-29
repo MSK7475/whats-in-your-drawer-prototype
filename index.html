@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.1">
-<title>what's in your drawer · 옷장 프로토타입 v0.1</title>
+<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.2">
+<title>what's in your drawer · 옷장 프로토타입 v0.2</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -37,12 +37,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #app{position:fixed;inset:0;overflow:hidden}
 
-/* ---------- stage / grid (native scroll-snap) ---------- */
-.stage{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  scroll-snap-type:both mandatory;scrollbar-width:none}
-.stage::-webkit-scrollbar{display:none}
-.grid{position:relative;width:500%;height:200%}
-.station{position:absolute;width:20%;height:50%;overflow:hidden;scroll-snap-align:start}
+/* ---------- stage / grid (축 잠금 드래그 + JS transform) ---------- */
+.stage{position:absolute;inset:0;overflow:hidden;overflow:clip;overscroll-behavior:contain;touch-action:none}
+.grid{position:relative;width:600%;height:200%;transform:translate3d(0,0,0);will-change:transform}
+.station{position:absolute;width:16.6667%;height:50%;overflow:hidden}
 .wallbg{position:absolute;inset:0;background:linear-gradient(180deg,#fcfaf5 0%,var(--wall) 44%,var(--wall-2) 100%)}
 .wallbg::before{content:"";position:absolute;inset:0;background:radial-gradient(115% 68% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%)}
 .wallbg::after{content:"";position:absolute;left:50%;top:2%;width:135%;height:80%;transform:translateX(-50%);pointer-events:none;
@@ -62,6 +60,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .furn.acc{width:min(84vw,350px);height:54vh;height:54dvh;min-height:280px}
 .furn.socks{width:min(90vw,390px);height:52vh;height:52dvh;min-height:280px}
 .furn.mirror{width:min(52vw,196px);height:71vh;height:71dvh;min-height:330px}
+.furn.shoes{width:min(86vw,344px);height:62vh;height:62dvh;min-height:320px}
 .furn.window{width:min(82vw,330px);height:47vh;height:47dvh;min-height:240px}
 
 /* ---------- cabinet ---------- */
@@ -119,9 +118,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
 .garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible}
 .garment.sel{z-index:9}
-.garment.sel .plate{transform:translateX(-50%) scale(1.05)}
-.garment.sel .pside{opacity:0;transform:scaleX(.45)}
-.garment.sel .pfront{opacity:1;transform:scaleX(1) translateY(-6px)}
+.garment.sel .plate{transform:translateX(-50%) scale(1.02);opacity:.30}
 .garment.taken .plate{opacity:.3;transform:translateX(-50%) translateY(-10px)}
 .garment.enter .pside{animation:drop .6s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -131,8 +128,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 
 /* 옷장 문 (자체 perspective 한 겹만, preserve-3d 없음) */
-.door{position:absolute;top:0;bottom:0;width:50.4%;z-index:7;cursor:pointer;transform-origin:center;border-radius:2px;
-  transition:transform .9s cubic-bezier(.22,.86,.24,1.03);will-change:transform}
+.door{position:absolute;top:0;bottom:0;width:50.3%;z-index:7;cursor:pointer;border-radius:2px;
+  transition:transform .82s cubic-bezier(.2,.9,.24,1.04);will-change:transform;
+  transform:perspective(900px) rotateY(0deg)}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
 .door .face{position:absolute;inset:0;border-radius:2px;
@@ -146,8 +144,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
-.cab.ajar .door.l{transform:scaleX(.982)}
-.cab.ajar .door.r{transform:scaleX(.982)}
+.cab.ajar .door.l{transform:perspective(900px) rotateY(-3.6deg)}
+.cab.ajar .door.r{transform:perspective(900px) rotateY(3.6deg)}
 .glow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;border-radius:6px;
   background:radial-gradient(58% 58% at 50% 50%,rgba(255,248,226,.30),rgba(255,248,226,0) 72%);filter:blur(3px)}
 .glow::before{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:5px;margin-left:-2.5px;border-radius:3px;
@@ -155,10 +153,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 0 10px 3px rgba(255,255,255,.85),0 0 30px 12px rgba(255,246,220,.42)}
 .glow::after{content:"";position:absolute;inset:-1.5%;border-radius:6px;box-shadow:0 0 16px 3px rgba(255,252,238,.55),inset 0 0 14px rgba(255,255,255,.5)}
 .cab.ajar .glow{opacity:1;animation:glowleak 2.6s ease-in-out infinite}
+.cab.pop .glow{animation:popflash .62s cubic-bezier(.2,.9,.3,1) both}
+@keyframes popflash{0%{opacity:0;transform:scale(.99)}38%{opacity:1;transform:scale(1.018)}100%{opacity:.88;transform:scale(1)}}
 .cab.open .glow{opacity:0}
 @keyframes glowleak{0%,100%{opacity:.72}50%{opacity:1}}
-.cab.open .door.l{transform:scaleX(.035)}
-.cab.open .door.r{transform:scaleX(.035)}
+.cab.open .door.l{transform:perspective(900px) rotateY(-82deg)}
+.cab.open .door.r{transform:perspective(900px) rotateY(82deg)}
 
 /* ---------- accessory ---------- */
 .acc-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .34s ease;background:linear-gradient(180deg,var(--inner),var(--inner-2));
@@ -176,6 +176,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sillbase{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:inset 0 2px 0 rgba(255,255,255,.16)}
 .hatitem.sel svg,.bagitem.sel svg{filter:drop-shadow(0 0 7px rgba(168,105,60,.6))}
 
+/* ---------- 신발장 ---------- */
+.shrow{position:absolute;left:4%;right:4%;height:32%;display:flex;justify-content:space-around;align-items:flex-end;z-index:3}
+.shrow.r1{top:13%}
+.shrow.r2{top:55%}
+.shshelf{position:absolute;left:2%;right:2%;height:6px;border-radius:2px;z-index:4;
+  background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:0 4px 9px rgba(70,50,30,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.shshelf.s1{top:45%}
+.shshelf.s2{top:87%}
+.shoeitem{width:45%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.shoeitem svg{width:100%;height:auto;max-height:80%;filter:drop-shadow(0 5px 6px rgba(90,65,40,.24))}
+.shoeitem .shname{font-size:8px;color:#a2988c;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.shoeitem.sel svg{filter:drop-shadow(0 0 8px rgba(168,105,60,.7))}
+
 /* ---------- sock drawers ---------- */
 .sockbox{position:relative;width:100%;height:100%;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:3px;
   background:linear-gradient(160deg,var(--w-l),var(--w) 50%,var(--w-d));box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 18px 22px -16px rgba(70,45,25,.6)}
@@ -190,13 +203,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sdrawer .s-front .knob{position:absolute;left:50%;top:7px;margin:0;transform:translateX(-50%);width:16%;max-width:18px;height:4px}
 .sdrawer .s-front .pane{position:absolute;inset:16% 8% 9%;border-radius:2px;
   background:repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.03) 2px 8px);opacity:.7}
-.sockbox.ajar .sdrawer .s-front{transform:translateY(4px);box-shadow:0 2px 0 rgba(255,255,255,.9),0 7px 18px rgba(255,246,220,.75),inset 0 0 0 1px rgba(0,0,0,.08)}
+.sockbox.ajar .sdrawer .s-front{transform:translateY(6px);box-shadow:0 2px 0 rgba(255,255,255,.9),0 7px 18px rgba(255,246,220,.75),inset 0 0 0 1px rgba(0,0,0,.08)}
+.sockbox .sdrawer .s-front{transition:transform .72s cubic-bezier(.2,1.5,.4,1)}
 .sockbox.open .sdrawer .s-front{transform:translateY(37%)}
 .sockbox.open .sdrawer .s-body{transform:translateY(10%);opacity:1;transition-delay:.12s}
 .sockbox.open .sdrawer:nth-child(2) .s-front{transition-delay:.06s}
 .sockbox .sglow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;border-radius:8px;transition:opacity .5s ease;
   box-shadow:0 0 30px 9px rgba(255,252,238,.9),inset 0 0 16px rgba(255,255,255,.6)}
 .sockbox.ajar .sglow{opacity:1;animation:leak 2.6s ease-in-out infinite}
+.sockbox.pop .sglow{animation:popflash .62s cubic-bezier(.2,.9,.3,1) both}
 .sockbox.open .sglow{opacity:0}
 @keyframes leak{0%,100%{opacity:.7}50%{opacity:1}}
 .sock{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:2px}
@@ -318,27 +333,38 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   font-size:11px;color:#a2988c;white-space:nowrap;transition:opacity .45s;pointer-events:none;background:rgba(252,249,243,.8);padding:4px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(80,60,35,.06)}
 .taphint.hide{opacity:0}
 
-/* ---------- card ---------- */
+/* ---------- card (compact bottom sheet) ---------- */
 .gcard{position:absolute;left:0;right:0;bottom:0;z-index:30;transform:translateY(112%);transition:transform .5s var(--spring);
-  background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -18px 44px rgba(60,42,25,.24);
-  padding:10px 20px calc(16px + var(--safe-b));max-height:68%;overflow:auto;-webkit-overflow-scrolling:touch}
+  background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -18px 44px rgba(60,42,25,.24);
+  padding:8px 16px calc(10px + var(--safe-b));max-height:46%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .gcard.on{transform:none}
-.grip{width:38px;height:4px;border-radius:2px;background:#ded5c8;margin:4px auto 12px}
-.gcard h2{margin:0;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.gcard h2 .chip{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:4px 9px}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:14px 0 4px;font-size:13.5px}
-.meta dt{color:#9b9187;font-size:12.5px}
+.grip{width:34px;height:3.5px;border-radius:2px;background:#ded5c8;margin:2px auto 8px}
+.gcard h2{margin:0;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.gcard h2 .chip{font-size:10px;font-weight:600;letter-spacing:.04em;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:3px 8px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 2px;font-size:12.5px}
+.meta dt{color:#9b9187;font-size:11.5px}
 .meta dd{margin:0;color:#3f382f}
-.wear{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:#f6efe3;font-size:12.5px;color:#6c6152}
-.wear b{color:#4a4034;font-size:13.5px}
+.wear{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 11px;border-radius:10px;background:#f6efe3;font-size:12px;color:#6c6152}
+.wear b{color:#4a4034;font-size:12.5px}
 .wear .bar-track{flex:1;height:5px;border-radius:3px;background:#e6dbc9;overflow:hidden}
 .wear .bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#c08a55,#a2632f);transition:width .4s}
-.gcard .row{display:flex;gap:9px;margin-top:14px}
+.gcard .row{display:flex;gap:9px;margin-top:10px}
+.gcard .primary{flex:1 1 auto;padding:12px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#3f3a33,#2b2621);color:#fbf7f1;box-shadow:0 10px 20px -12px rgba(40,30,20,.8)}
+.gcard .ghost{padding:12px 16px;border-radius:12px;font-size:13px;color:#6b6157;background:#f2ece1}
 .primary{flex:1 1 auto;padding:15px;border-radius:14px;font-size:15px;font-weight:700;background:linear-gradient(180deg,#3f3a33,#2b2621);color:#fbf7f1;box-shadow:0 10px 20px -12px rgba(40,30,20,.8)}
 .primary:active{transform:translateY(1px)}
 .ghost{padding:15px 18px;border-radius:14px;font-size:14px;color:#6b6157;background:#f2ece1}
-.addlink{display:block;width:100%;margin-top:10px;padding:10px;font-size:12.5px;color:#9a7b5d;font-weight:600}
+.addlink{display:block;width:100%;margin-top:6px;padding:8px;font-size:12px;color:#9a7b5d;font-weight:600}
 .addlink:active{opacity:.6}
+
+/* ---------- 꺼낸 옷: 화면 상단 중앙 ---------- */
+.selstage{position:fixed;left:0;right:0;top:calc(var(--safe-t) + 42px);height:37vh;min-height:190px;z-index:28;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.selstage.small{height:21vh;min-height:120px}
+.selstage .selinner{height:100%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(18px) scale(.94);
+  transition:opacity .3s ease,transform .52s var(--spring)}
+.selstage.on .selinner{opacity:1;transform:none}
+.selstage svg{height:100%;width:auto;max-width:78vw;overflow:visible;filter:drop-shadow(0 14px 20px rgba(70,50,30,.20))}
 
 /* ---------- ask ---------- */
 .ask{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);z-index:80;width:min(78vw,300px);
@@ -453,25 +479,27 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <div id="app">
   <div class="stage" id="stage">
     <div class="grid" id="grid">
-      <section class="station" data-id="basic" style="left:0%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
-      <section class="station" data-id="outer" style="left:20%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
-      <section class="station" data-id="acc" style="left:40%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
-      <section class="station" data-id="mirror" style="left:60%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
-      <section class="station" data-id="window" style="left:80%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
-      <section class="station" data-id="socks" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
+      <section class="station" data-id="basic" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
+      <section class="station" data-id="outer" style="left:16.6667%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
+      <section class="station" data-id="acc" style="left:33.3333%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
+      <section class="station" data-id="shoes" style="left:50%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn shoes" id="furn-shoes"></div></section>
+      <section class="station" data-id="mirror" style="left:66.6667%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
+      <section class="station" data-id="window" style="left:83.3333%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
+      <section class="station" data-id="socks" style="left:0%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
     </div>
   </div>
 
   <div class="top">
-    <div class="chip"><b id="stName">기본 옷장</b><span id="stIdx">1 / 5</span><span class="dots" id="dots"></span></div>
+    <div class="chip"><b id="stName">기본 옷장</b><span id="stIdx">1 / 6</span><span class="dots" id="dots"></span></div>
   </div>
   <button class="back" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>돌아가기</button>
 
-  <div class="vnav down" id="vDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>아래로 넘기면 양말 서랍장</div>
-  <div class="vnav up hide" id="vUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>위로 넘기면 기본 옷장</div>
+  <div class="vnav down" id="vDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>위로 밀면 아래 양말 서랍장</div>
+  <div class="vnav up hide" id="vUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>아래로 밀면 기본 옷장</div>
 
   <button class="add" id="addBtn"><span class="plus">＋</span>옷 더 걸기</button>
   <div class="taphint" id="tapHint"></div>
+  <div class="selstage" id="selStage" aria-hidden="true"><div class="selinner" id="selInner"></div></div>
 
   <aside class="gcard" id="gcard" aria-live="polite">
     <div class="grip"></div>
@@ -479,7 +507,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <dl class="meta">
       <dt>모델명</dt><dd id="gcModel">—</dd>
       <dt>재질</dt><dd id="gcMat">—</dd>
-      <dt>세탁법</dt><dd id="gcWash">—</dd>
+      <dt id="gcWashLbl">세탁법</dt><dd id="gcWash">—</dd>
     </dl>
     <div class="wear"><span>입은 횟수 <b id="gcWears">0</b>회</span><span class="bar-track"><span class="bar-fill" id="gcBar" style="width:0%"></span></span></div>
     <div class="row"><button class="primary" id="wearBtn">오늘 입기</button><button class="ghost" id="gcClose">닫기</button></div>
@@ -487,7 +515,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.1</span>
+    <span class="v">버전 v0.2</span>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       설정
@@ -523,7 +551,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
     <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.1</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.1</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.2</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.2</span></div></div>
     </div>
   </section>
 
@@ -604,6 +632,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       {id:"a4",name:"캔버스 토트",chip:"가방",cut:"tote",color:"#b0917a",model:"무인양품 캔버스 토트백",material:"면 캔버스",wash:"찬물 손세탁 · 그늘 건조",wears:14,limit:20},
       {id:"a5",name:"크로스백",chip:"가방",cut:"bag",color:"#6f6558",model:"몽블랑 사토리얼 크로스백",material:"소가죽",wash:"가죽 전용 크림 · 물 금지",wears:9,limit:20}
     ]},
+    {id:"shoes",type:"shoes",title:"신발장",sub:"신발 · 4컬레",state:"closed",items:[
+      {id:"sh1",name:"화이트 스니커즈",chip:"신발",cut:"sneaker",color:"#f1ede3",model:"나이키 에어포스 1 '07",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",wears:12,limit:30},
+      {id:"sh2",name:"그레이 러닝화",chip:"신발",cut:"runner",color:"#9aa3ad",model:"아식스 젤 카야노 30",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",wears:16,limit:30},
+      {id:"sh3",name:"브라운 로퍼",chip:"신발",cut:"loafer",color:"#7a5232",model:"닥터마틴 아드리안 로퍼",material:"폴리시드 스무스 가죽",wash:"가죽 크림 · 물 금지",wears:5,limit:20},
+      {id:"sh4",name:"블랙 첼시 부츠",chip:"신발",cut:"boot",color:"#2f2c2a",model:"닥터마틴 2976 첼시",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",wears:8,limit:25}
+    ]},
     {id:"mirror",type:"mirror",title:"거울",sub:"가상 피팅",state:"closed"},
     {id:"window",type:"window",title:"창문",sub:"오늘 날씨 · AI 코디",state:"closed"},
     {id:"socks",type:"socks",title:"양말 서랍장",sub:"서랍 · 양말",state:"closed",row:1,items:[
@@ -623,15 +657,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   };
 
   var OUTFITS={
-    A:{name:"겨울 레이어드",wear:{top:"b3",bottom:"p1",outer:"o1",hat:null},why:"아침 -4° — 울 코트로 보온, 니트는 안에 레이어드"},
-    B:{name:"캐주얼",wear:{top:"b2",bottom:"p1",outer:null,hat:null},why:"낮 7° · 활동량 많은 날 — 기모 후드 하나로 충분"},
-    C:{name:"출근·외출",wear:{top:"b1",bottom:"p2",outer:"o1",hat:"a2"},why:"바람 9km/h — 셔츠 위에 코트, 볼캡으로 마무리"}
+    A:{name:"겨울 레이어드",wear:{top:"b3",bottom:"p1",outer:"o1",hat:null,shoes:"sh4"},why:"아침 -4° — 울 코트로 보온, 니트는 안에 레이어드"},
+    B:{name:"캐주얼",wear:{top:"b2",bottom:"p1",outer:null,hat:null,shoes:"sh1"},why:"낮 7° · 활동량 많은 날 — 기모 후드 하나로 충분"},
+    C:{name:"출근·외출",wear:{top:"b1",bottom:"p2",outer:"o1",hat:"a2",shoes:"sh3"},why:"바람 9km/h — 셔츠 위에 코트, 볼캡으로 마무리"}
   };
 
   var state={col:0,row:0,wood:"oak",selected:null,slot:"top",
-    wear:{top:"b3",bottom:"p1",outer:"o1",hat:null}};
+    wear:{top:"b3",bottom:"p1",outer:"o1",hat:null,shoes:"sh4"}};
 
-  var H_IDS=["basic","outer","acc","mirror","window"];
+  var H_IDS=["basic","outer","acc","shoes","mirror","window"];
   var S={}; STATIONS.forEach(function(s){S[s.id]=s;});
 
   /* ================= garment art ================= */
@@ -727,7 +761,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var top=w.top?findItem(w.top):null,
         bot=w.bottom?findItem(w.bottom):null,
         out=w.outer?findItem(w.outer):null,
-        hat=w.hat?findItem(w.hat):null;
+        hat=w.hat?findItem(w.hat):null,
+        shoe=w.shoes?findItem(w.shoes):null;
     var skin="#eacdb1", skinD="#d2ab8b", hair="#2e2620";
     var defs='<defs><linearGradient id="avskin" x1="0.1" y1="0" x2="0.8" y2="1">'+
       '<stop offset="0" stop-color="#f4dbc4"/><stop offset="0.6" stop-color="'+skin+'"/><stop offset="1" stop-color="'+skinD+'"/></linearGradient>'+
@@ -739,6 +774,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(bot) gd("avbot",bot.color);
     if(out) gd("avout",out.color);
     if(hat) gd("avhat",hat.color);
+    if(shoe) gd("avshoe",shoe.color);
     defs+='</defs>';
 
     var s='<ellipse cx="80" cy="340" rx="46" ry="9" fill="rgba(70,50,30,.16)"/>';
@@ -751,8 +787,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       s+='<path d="M57 226h22v4H57zM81 226h22v4H81z" fill="rgba(0,0,0,.12)"/>';
     }
     // shoes
-    s+='<rect x="52" y="320" width="28" height="12" rx="5" fill="#3b3630"/>';
-    s+='<rect x="80" y="320" width="28" height="12" rx="5" fill="#3b3630"/>';
+    if(shoe){
+      var bh=(shoe.cut==="boot")?23:14;
+      s+='<rect x="52" y="'+(332-bh)+'" width="28" height="'+bh+'" rx="5" fill="url(#avshoe)" stroke="rgba(30,20,14,.22)"/>';
+      s+='<rect x="80" y="'+(332-bh)+'" width="28" height="'+bh+'" rx="5" fill="url(#avshoe)" stroke="rgba(30,20,14,.22)"/>';
+      s+='<rect x="50" y="329" width="32" height="4" rx="2" fill="'+shade(shoe.color,-48)+'"/>';
+      s+='<rect x="78" y="329" width="32" height="4" rx="2" fill="'+shade(shoe.color,-48)+'"/>';
+    } else {
+      s+='<rect x="52" y="320" width="28" height="12" rx="5" fill="#3b3630"/>';
+      s+='<rect x="80" y="320" width="28" height="12" rx="5" fill="#3b3630"/>';
+    }
     // torso base
     s+='<path d="M58 120q22-12 44 0l4 92h-52z" fill="#efe6d7"/>';
     // arms
@@ -810,50 +854,154 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
 
   /* ================= render stations ================= */
-  function sideSVG(it){
-    var color=it.color, cut=it.cut, gid="sd"+(uid++);
-    var defs='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.35">'+
-      '<stop offset="0" stop-color="'+shade(color,30)+'"/><stop offset="0.42" stop-color="'+color+'"/>'+
-      '<stop offset="0.78" stop-color="'+shade(color,-12)+'"/><stop offset="1" stop-color="'+shade(color,-30)+'"/></linearGradient></defs>';
-    var f='url(#'+gid+')';
-    var m=it.material||"";
-    var tex="";
-    if(m.indexOf("가죽")>=0){tex='<path d="M8 34v104" stroke="rgba(255,255,255,.42)" stroke-width="1.6" fill="none"/><path d="M17 40v92" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/>';}
-    else if(m.indexOf("울")>=0){tex='<path d="M9 36v100M12.5 34v102M16 36v100" stroke="rgba(255,255,255,.16)" stroke-width="1" fill="none"/><path d="M7.5 46c2 6-2 10 0 16" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';}
-    else if(m.indexOf("면 100")>=0){tex='<path d="M8.5 36v104" stroke="rgba(255,255,255,.24)" stroke-width="1" fill="none"/><path d="M8.5 40v96" stroke="rgba(255,255,255,.30)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>';}
-    else {tex='<path d="M9 38v100" stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"/>';}
-    var s='';
-    /* 옷걸이 메탈 고리 + 봉에 걸린 목 */
-    s+='<g fill="none" stroke="#c3b39c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
-       '<path d="M13 4.5c5 0 5 7 0 7"/><path d="M13 11.5 5.5 19h15"/></g>';
-    if(cut==="pants"){
-      s+='<rect x="6.5" y="17.5" width="13" height="4" rx="1.6" fill="#cdbca4" stroke="rgba(40,30,20,.2)" stroke-width=".6"/>';
-      s+='<path d="M7 21.5h11c2 4 2 9 .8 14v96q-6.3 2.4 -12.6 0v-96c-1.2-5-1.2-10 .8-14z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
-      s+='<path d="M7.6 24h11" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>';
-      s+='<path d="M9.4 32v94" stroke="rgba(255,255,255,.20)" stroke-width="1" fill="none"/>';
-      s+='<path d="M17 32v94" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
-    } else {
-      var long = cut==="coat";
-      var h = long?168:140;
-      s+='<path d="M13 18.5 5.8 25.5h14.4z" fill="'+f+'" stroke="rgba(40,30,20,.2)" stroke-width=".9"/>';
-      /* 어깨 곡선 → 허리 → 밑단 */
-      s+='<path d="M5.8 25.5c-1.8 5-1.8 12 0 18v'+h+'q7.6 3.2 14.4 0v-'+h+'c1.8-6 1.8-13 0-18z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
-      /* 소매 실루엣 */
-      s+='<path d="M5.6 32c-1.2 6-1.2 14 0 20v34" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/>';
-      s+='<path d="M7.2 34v'+(h-10)+'" stroke="rgba(255,255,255,.28)" stroke-width="1.2" fill="none"/>';
-      s+='<path d="M18.6 34v'+(h-12)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.3" fill="none"/>';
-      s+='<path d="M6.4 30.5c4.4 2.4 8.8 2.4 12.8.4" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
-      s+='<path d="M6 120c4 2 8 2 12 .6" stroke="rgba(0,0,0,.08)" stroke-width="1" fill="none"/>';
-      s+=tex;
+  /* 옷 종류별 실제 부피(두께) 비율 — 옆면 폭과 봉에서 차지하는 폭에 반영 */
+  function thickOf(it){
+    var c=it.cut, m=it.material||"", n=it.name||"";
+    if(c==="tee") return 0.62;
+    if(c==="shirt") return 0.8;
+    if(c==="knit") return 1.06;
+    if(c==="hoodie") return 1.24;
+    if(c==="jacket") return 1.42;
+    if(c==="coat") return 1.6;
+    if(c==="pants"){
+      if(n.indexOf("데님")>=0||(m.indexOf("면 100")>=0&&n.indexOf("슬랙스")<0)) return 0.94;
+      if(n.indexOf("슬랙스")>=0) return 0.56;
+      return 0.74;
     }
-    return '<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+s+'</svg>';
+    return 1;
+  }
+  /* 옷 종류별 실루엣: 옷걸이 어깨에서 좁고, 아래로 갈수록 넓어지는 드레이프 */
+  var SIDE_GEO={
+    tee:   {top:21,hem:152,w:[1.8,2.8,3.9,4.8],hc:3.0},
+    shirt: {top:20,hem:158,w:[2.0,3.4,4.7,5.7],hc:3.2},
+    knit:  {top:20,hem:160,w:[2.2,4.1,5.5,6.6],hc:3.4},
+    hoodie:{top:21,hem:162,w:[2.4,4.8,6.4,7.7],hc:3.6},
+    jacket:{top:20,hem:170,w:[2.5,5.3,7.2,8.7],hc:3.4},
+    coat:  {top:19,hem:178,w:[2.7,6.1,8.4,10.1],hc:3.0},
+    pants: {top:26,hem:172,w:[2.3,3.6,4.7,5.4],hc:2.2}
+  };
+  function sideGeo(it){
+    var base=SIDE_GEO[it.cut]||SIDE_GEO.shirt;
+    var g={top:base.top,hem:base.hem,hc:base.hc,w:base.w.slice(0)};
+    if(it.cut==="pants"){
+      var nm=it.name||"", m=it.material||"";
+      var denim=(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
+      var k=denim?1.15:(nm.indexOf("슬랙스")>=0?0.86:1.0);
+      for(var i=0;i<4;i++) g.w[i]=g.w[i]*k;
+    }
+    return g;
+  }
+  function sideWidth(it){ return 2*sideGeo(it).w[3]*1.19; }
+  function drapeD(g){
+    var c=13,t=g.top,h=g.hem,L=h-t,w=g.w;
+    function n(v){return v.toFixed(2);}
+    var d="M"+n(c-w[0])+" "+t;
+    d+="C"+n(c-w[0]-0.5)+" "+n(t+L*0.18)+" "+n(c-w[1])+" "+n(t+L*0.40)+" "+n(c-w[1])+" "+n(t+L*0.58);
+    d+="C"+n(c-w[1])+" "+n(t+L*0.74)+" "+n(c-w[2])+" "+n(t+L*0.88)+" "+n(c-w[3])+" "+h;
+    d+="Q"+c+" "+n(h+g.hc)+" "+n(c+w[3])+" "+h;
+    d+="C"+n(c+w[2])+" "+n(t+L*0.88)+" "+n(c+w[1])+" "+n(t+L*0.74)+" "+n(c+w[1])+" "+n(t+L*0.58);
+    d+="C"+n(c+w[1])+" "+n(t+L*0.40)+" "+n(c+w[0]+0.5)+" "+n(t+L*0.18)+" "+n(c+w[0])+" "+t;
+    return d+"Z";
+  }
+  function sideSVG(it){
+    var color=it.color, cut=it.cut, gid="sd"+(uid++), cpid="kc"+(uid++);
+    var m=it.material||"", nm=it.name||"";
+    var isPants=(cut==="pants");
+    var denim=isPants&&(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
+    var g=sideGeo(it), d=drapeD(g);
+    var t=g.top, h=g.hem, L=h-t, W=g.w[3];
+    function n(v){return (typeof v==="number")?v.toFixed(1):v;}
+    var defs='<defs>'+
+      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.3">'+
+        '<stop offset="0" stop-color="'+shade(color,34)+'"/>'+
+        '<stop offset="0.26" stop-color="'+shade(color,14)+'"/>'+
+        '<stop offset="0.55" stop-color="'+color+'"/>'+
+        '<stop offset="0.82" stop-color="'+shade(color,-14)+'"/>'+
+        '<stop offset="1" stop-color="'+shade(color,-36)+'"/>'+
+      '</linearGradient>'+
+      '<clipPath id="'+cpid+'"><path d="'+d+'"/></clipPath>'+
+    '</defs>';
+    var f='url(#'+gid+')';
+    /* 뒤로 보이는 부분 */
+    var back='';
+    if(cut==="hoodie"){
+      back+='<path d="M'+(13-2.2)+' '+(t+1)+'c-3.6 3-4.8 7.6-3.8 11.8.9 3.8 3.3 6 6.5 6.7 1-6.6-.2-12.9-2.7-18.5z" fill="'+shade(color,-18)+'" stroke="rgba(40,30,20,.18)" stroke-width=".7"/>';
+    }
+    /* 실루엣 안쪽 디테일 */
+    var inn='';
+    inn+='<path d="M13 '+(t+4)+'V'+(h-5)+'" stroke="rgba(0,0,0,.06)" stroke-width="1"/>';
+    inn+='<path d="M'+(13-W*0.8).toFixed(1)+' '+(h-9)+'Q13 '+(h-1)+' '+(13+W*0.8).toFixed(1)+' '+(h-9)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.1"/>';
+    inn+='<path d="M'+(13-W*0.45).toFixed(1)+' '+(h-15)+'Q13 '+(h-8)+' '+(13+W*0.45).toFixed(1)+' '+(h-15)+'" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+    if(m.indexOf("가죽")>=0){
+      inn+='<path d="M'+(13-W*0.5).toFixed(1)+' '+(t+10)+'L'+(13-W*0.95).toFixed(1)+' '+(h-8)+'" stroke="rgba(255,255,255,.36)" stroke-width="1.5" fill="none"/>';
+      inn+='<path d="M'+(13-W*0.2).toFixed(1)+' '+(t+12)+'L'+(13-W*0.6).toFixed(1)+' '+(h-12)+'" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';
+    } else if(m.indexOf("울")>=0||cut==="coat"||cut==="knit"){
+      for(var q=-3;q<=3;q++){
+        var xx=(13+q*W*0.26).toFixed(1);
+        inn+='<path d="M'+xx+' '+(t+6)+'q0.9 '+(L*0.22).toFixed(1)+' 0 '+(L*0.44).toFixed(1)+'q-0.9 '+(L*0.22).toFixed(1)+' 0 '+(L*0.44).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/>';
+      }
+    } else if(m.indexOf("면")>=0){
+      inn+='<path d="M'+(13-W*0.32).toFixed(1)+' '+(t+8)+'q1.2 '+(L*0.3).toFixed(1)+' 0 '+(L*0.6).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
+      inn+='<path d="M'+(13+W*0.24).toFixed(1)+' '+(t+10)+'q-1.1 '+(L*0.3).toFixed(1)+' 0 '+(L*0.58).toFixed(1)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1"/>';
+    } else {
+      inn+='<path d="M'+(13-W*0.38).toFixed(1)+' '+(t+8)+'q1 '+(L*0.3).toFixed(1)+' 0 '+(L*0.6).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
+    }
+    /* 종류별 디테일 */
+    var det='';
+    if(cut==="shirt"||cut==="tee"){
+      det+='<path d="M'+(13-g.w[0]*0.95).toFixed(1)+' '+(t+0.4)+'q'+(g.w[0]*0.95).toFixed(1)+' 2.8 '+(g.w[0]*1.9).toFixed(1)+' 0" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>';
+    }
+    if(cut==="shirt"){
+      det+='<path d="M13 '+(t+1.5)+'V'+(t+14)+'" stroke="rgba(40,30,20,.16)" stroke-width=".9" fill="none"/>';
+      det+='<path d="M'+(13-W*0.92).toFixed(1)+' '+(t+L*0.64).toFixed(1)+'Q13 '+(t+L*0.68).toFixed(1)+' '+(13+W*0.92).toFixed(1)+' '+(t+L*0.64).toFixed(1)+'" fill="none" stroke="rgba(0,0,0,.09)" stroke-width=".9"/>';
+    }
+    if(cut==="knit"){
+      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-11)+'" width="'+(W*1.9).toFixed(1)+'" height="11" fill="rgba(0,0,0,.07)"/>';
+      for(var k2=0;k2<6;k2++){det+='<path d="M'+(13-W*0.9+k2*W*0.36).toFixed(1)+' '+(h-9)+'v7" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';}
+    }
+    if(cut==="hoodie"){
+      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-12)+'" width="'+(W*1.9).toFixed(1)+'" height="12" fill="rgba(0,0,0,.08)"/>';
+      for(var k3=0;k3<5;k3++){det+='<path d="M'+(13-W*0.72+k3*W*0.36).toFixed(1)+' '+(h-10)+'v8" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';}
+      det+='<path d="M'+(13-W*0.75).toFixed(1)+' '+(t+L*0.55)+'q'+(W*0.4).toFixed(1)+' 3 '+(W*0.8).toFixed(1)+' 0" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
+    }
+    if(cut==="jacket"){
+      det+='<path d="M13 '+(t+2)+'V'+(h-3)+'" stroke="rgba(0,0,0,.14)" stroke-width="1.1" fill="none"/>';
+      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-10)+'" width="'+(W*1.9).toFixed(1)+'" height="10" fill="rgba(0,0,0,.09)"/>';
+    }
+    if(cut==="coat"){
+      det+='<path d="M'+(13-W*0.7).toFixed(1)+' '+(t+2)+'L13 '+(t+12)+'L'+(13+W*0.7).toFixed(1)+' '+(t+2)+'" fill="none" stroke="rgba(40,30,20,.18)" stroke-width="1"/>';
+      det+='<path d="M'+(13-W).toFixed(1)+' '+(t+L*0.52).toFixed(1)+'Q13 '+(t+L*0.56).toFixed(1)+' '+(13+W).toFixed(1)+' '+(t+L*0.52).toFixed(1)+'" fill="none" stroke="rgba(40,30,20,.16)" stroke-width="1.2"/>';
+      det+='<rect x="'+(13-W).toFixed(1)+'" y="'+(t+L*0.52).toFixed(1)+'" width="'+(W*2).toFixed(1)+'" height="3.4" fill="rgba(40,30,20,.10)"/>';
+    }
+    if(isPants){
+      det+='<rect x="'+(13-g.w[0]*1.3).toFixed(1)+'" y="'+(t-7)+'" width="'+(g.w[0]*2.6).toFixed(1)+'" height="4" rx="2" fill="'+shade(color,-25)+'" stroke="rgba(40,30,20,.22)" stroke-width=".6"/>';
+      det+='<path d="M13 '+(t+2)+'V'+(h-6)+'" stroke="rgba(0,0,0,.13)" stroke-width="1.2" fill="none"/>';
+      det+='<path d="M'+(13-W*0.9).toFixed(1)+' '+(h-15)+'h'+(W*1.8).toFixed(1)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
+      det+='<path d="M'+(13-W*0.9).toFixed(1)+' '+(h-6)+'h'+(W*1.8).toFixed(1)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.8"/>';
+      if(denim){
+        det+='<path d="M'+(13-W*0.55).toFixed(1)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.34)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
+        det+='<path d="M'+(13+W*0.5).toFixed(1)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.28)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
+      } else {
+        det+='<path d="M'+(13-W*0.15).toFixed(1)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(0,0,0,.10)" stroke-width="1" fill="none"/>';
+      }
+    }
+    var svg='<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs;
+    svg+='<g fill="none" stroke="#c3b39c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
+         '<path d="M13 4.5c5 0 5 7 0 7"/><path d="M13 11.5 5.5 19h15"/></g>';
+    svg+=back;
+    svg+='<path d="'+d+'" fill="'+f+'" stroke="rgba(38,28,18,.26)" stroke-width=".85"/>';
+    svg+='<g clip-path="url(#'+cpid+')">'+inn+det+'</g>';
+    svg+='</svg>';
+    return svg;
   }
   function railHTML(st,list){
     return list.map(function(g){
-      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" aria-label="'+esc(g.name)+' 자세히 보기">'+
-        '<span class="plate"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
+      var bw=Math.max(19,sideWidth(g)+9);
+      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
+        '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
     }).join("");
   }
+
   function doorsHTML(){
     return '<div class="door l" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>'+
       '<div class="door r" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>';
@@ -882,16 +1030,94 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function sockSVG(color){
     var gid="sk"+(uid++);
-    var defs='<defs><radialGradient id="'+gid+'" cx="0.34" cy="0.28" r="0.82">'+
-      '<stop offset="0" stop-color="'+shade(color,40)+'"/><stop offset="0.55" stop-color="'+color+'"/>'+
-      '<stop offset="1" stop-color="'+shade(color,-34)+'"/></radialGradient></defs>';
+    var defs='<defs><radialGradient id="'+gid+'" cx="0.34" cy="0.26" r="0.86">'+
+      '<stop offset="0" stop-color="'+shade(color,44)+'"/><stop offset="0.5" stop-color="'+color+'"/>'+
+      '<stop offset="0.86" stop-color="'+shade(color,-26)+'"/><stop offset="1" stop-color="'+shade(color,-44)+'"/></radialGradient>'+
+      '<linearGradient id="'+gid+'c" x1="0" y1="0" x2="1" y2="1">'+
+      '<stop offset="0" stop-color="'+shade(color,30)+'"/><stop offset="1" stop-color="'+shade(color,-34)+'"/></linearGradient>'+
+      '<clipPath id="'+gid+'k"><circle cx="23.5" cy="24" r="17.4"/></clipPath></defs>';
+    /* 시보리 골지 */
+    var ticks='';
+    for(var a=-86;a<=66;a+=11){
+      var rad=a*Math.PI/180;
+      var x1=23.5+Math.cos(rad)*14.2, y1=24+Math.sin(rad)*14.2;
+      var x2=23.5+Math.cos(rad)*21.5, y2=24+Math.sin(rad)*21.5;
+      ticks+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="rgba(0,0,0,.14)" stroke-width=".9"/>';
+    }
     return '<svg viewBox="0 0 48 48" aria-hidden="true">'+defs+
-      '<ellipse cx="24" cy="44" rx="15" ry="3" fill="rgba(60,40,20,.22)"/>'+
-      '<circle cx="24" cy="23" r="19" fill="url(#'+gid+')"/>'+
-      '<path d="M24 6a17 17 0 0 1 0 34" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2"/>'+
-      '<path d="M24 11a12 12 0 0 1 0 24" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/>'+
-      '<path d="M24 16a7 7 0 0 1 0 14" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/>'+
-      '<ellipse cx="19" cy="16" rx="6" ry="4.5" fill="rgba(255,255,255,.28)"/></svg>';
+      '<ellipse cx="24" cy="43.5" rx="14.5" ry="2.8" fill="rgba(60,40,20,.28)"/>'+
+      '<circle cx="23.5" cy="24" r="17.6" fill="url(#'+gid+')"/>'+
+      '<g clip-path="url(#'+gid+'k)">'+
+        /* 바깥으로 말려 감싼 시보리 밴드 */
+        '<path d="M23.5 6.4a17.6 17.6 0 0 1 10.3 31.9" fill="none" stroke="url(#'+gid+'c)" stroke-width="7.5" stroke-linecap="round"/>'+
+        ticks+
+        /* 말림 경계(접힌 틈)와 나선 */
+        '<path d="M23.5 6.4a17.6 17.6 0 0 1 10.3 31.9" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1"/>'+
+        '<path d="M23.5 5a18.6 18.6 0 0 0 -13 31.9" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1.2"/>'+
+        '<path d="M23.5 12.2a11.8 11.8 0 1 1 -8.4 20.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.7"/>'+
+        '<path d="M23.5 17a7 7 0 1 1 -5 12" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.4"/>'+
+        '<ellipse cx="17.5" cy="15" rx="5" ry="3.4" fill="rgba(255,255,255,.32)" transform="rotate(-20 17.5 15)"/>'+
+        '<ellipse cx="27" cy="31" rx="6" ry="3" fill="rgba(0,0,0,.07)" transform="rotate(-14 27 31)"/>'+
+      '</g></svg>';
+  }
+
+  /* ================= shoes ================= */
+  function shoeSVG(cut,color){
+    var gid="sh"+(uid++);
+    var defs='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0.15" y2="1">'+
+      '<stop offset="0" stop-color="'+shade(color,26)+'"/><stop offset="0.5" stop-color="'+color+'"/>'+
+      '<stop offset="1" stop-color="'+shade(color,-24)+'"/></linearGradient></defs>';
+    var f='url(#'+gid+')';
+    var st=' stroke="rgba(30,22,14,.26)" stroke-width="1"';
+    var s='<ellipse cx="50" cy="61" rx="34" ry="2.6" fill="rgba(60,40,20,.22)"/>';
+    var sole='M10 48h78c4 0 7 3 7 6.5S92 61 88 61H14c-4 0-7-3-7-6.5S7 48 10 48z';
+    var laces=function(x,y,n,dx,dy){var o='';for(var i=0;i<n;i++){o+='<path d="M'+(x+i*dx)+' '+(y+i*dy)+'h9" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/>';}return o;};
+    if(cut==="boot"){
+      s+='<path d="M16 7h19v29c7 1 14 4 20 8 8 5 17 7 27 7v7H16z" fill="'+f+'"'+st+'/>';
+      s+='<path d="M35 7h3v29h-3z" fill="rgba(0,0,0,.08)"/>';
+      s+=laces(20,14,3,0,7);
+      s+='<path d="M16 36c8 2 14 5 20 9" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/>';
+      s+='<path d="'+sole+'" fill="'+shade(color,-48)+'" stroke="rgba(20,14,8,.3)"/>';
+      s+='<path d="M9 52h80" stroke="rgba(255,255,255,.28)" stroke-width="1.1"/>';
+      s+='<rect x="19" y="4" width="12" height="4" rx="2" fill="'+shade(color,-16)+'"/>';
+    } else if(cut==="loafer"){
+      s+='<path d="M13 47c0-9 7-15 17-17 9-2 17-2 24 0 7 2 13 7 19 12 5 4 11 6 17 7v6H13z" fill="'+f+'"'+st+'/>';
+      s+='<path d="M40 30c6-1 11-1 16 1" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>';
+      s+='<rect x="52" y="30" width="16" height="4" rx="2" fill="'+shade(color,-22)+'"/>';
+      s+='<path d="M'+sole+'" fill="'+shade(color,-46)+'" stroke="rgba(20,14,8,.3)"/>';
+      s+='<path d="M8 52h84" stroke="rgba(255,255,255,.30)" stroke-width="1.1"/>';
+      s+='<ellipse cx="34" cy="34" rx="9" ry="2.6" fill="rgba(255,255,255,.28)" transform="rotate(-12 34 34)"/>';
+    } else if(cut==="runner"){
+      s+='<path d="M13 47c0-9 5-16 14-19 6-2 12-2 17 0 5 2 9 6 13 10 5 5 11 8 17 10 4 1 7 2 9 3v6H13z" fill="'+f+'"'+st+'/>';
+      s+='<path d="M32 33c8 5 16 9 26 11" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4"/>';
+      s+='<path d="M44 29c4 2 8 4 11 7" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.4"/>';
+      s+=laces(46,26,3,3,4);
+      s+='<path d="'+sole+'" fill="#f4f0e6" stroke="rgba(20,14,8,.26)"/>';
+      s+='<path d="M8 55h82" stroke="rgba(0,0,0,.10)" stroke-width="1.4"/>';
+    } else {
+      s+='<path d="M14 46c0-9 6-15 15-18 7-2 13-2 19 0 6 2 10 5 14 9 4 4 10 7 16 9 4 1 7 2 9 3v5H14z" fill="'+f+'"'+st+'/>';
+      s+='<path d="M68 37c5 3 10 5 16 7" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>';
+      s+=laces(44,25,3,4,4);
+      s+='<path d="'+sole+'" fill="#f7f3ea" stroke="rgba(20,14,8,.24)"/>';
+      s+='<path d="M8 55h83" stroke="rgba(0,0,0,.10)" stroke-width="1.4"/>';
+    }
+    return '<svg viewBox="0 0 100 64" aria-hidden="true">'+defs+s+'</svg>';
+  }
+  function shoesHTML(st){
+    var half=Math.max(1,Math.ceil(st.items.length/2));
+    var rows=[st.items.slice(0,half),st.items.slice(half)];
+    function row(list,cls){
+      return '<div class="shrow '+cls+'">'+list.map(function(s){
+        return '<button class="shoeitem" data-item="'+s.id+'" data-st="'+st.id+'" aria-label="'+esc(s.name)+'">'+
+          shoeSVG(s.cut,s.color)+'<span class="shname">'+esc(s.name)+'</span></button>';
+      }).join("")+'</div>';
+    }
+    return '<div class="cab shoes" data-cab="'+st.id+'"><div class="cab-in">'+
+      '<div class="innerpanel"></div><div class="ledglow"></div>'+
+      '<span class="sideline l"></span><span class="sideline r"></span><div class="led"></div>'+
+      row(rows[0],"r1")+'<div class="shshelf s1"></div>'+
+      row(rows[1],"r2")+'<div class="shshelf s2"></div>'+
+      '</div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function socksHTML(st){
     var half=Math.max(1,Math.ceil(st.items.length/2));
@@ -918,6 +1144,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var html="";
     if(st.type==="wardrobe") html=wardrobeHTML(st);
     else if(st.type==="accessory") html=accessoryHTML(st);
+    else if(st.type==="shoes") html=shoesHTML(st);
     else if(st.type==="socks") html=socksHTML(st);
     else if(st.type==="mirror") html=mirrorHTML();
     else if(st.type==="window") html=windowHTML();
@@ -941,7 +1168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   function setTitle(){
     var st=currentStation();
     $("#stName").textContent=st.title;
-    $("#stIdx").textContent=state.row===1?st.sub:(state.col+1)+" / 5";
+    $("#stIdx").textContent=state.row===1?st.sub:(state.col+1)+" / "+H_IDS.length;
     $("#dots").innerHTML=H_IDS.map(function(id,i){
       return '<i class="'+(state.row===0&&i===state.col?"on":"")+'"></i>';
     }).join("");
@@ -971,62 +1198,154 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     }
   }
 
-  function go(col,row){
-    var targetRow=row, targetCol=col;
-    if(targetRow===1) targetCol=0;
-    else targetCol=Math.max(0,Math.min(4,targetCol));
-    if(targetCol===state.col&&targetRow===state.row) return;
-    closeCard();
-    stageEl.scrollTo({left:targetCol*stageEl.clientWidth,top:(targetRow===1?0:1)*stageEl.clientHeight,behavior:"smooth"});
+  /* ---------- 이동: 축 잠금 드래그 + 임계치(획 이동 22% / 플릭 속도) ---------- */
+  var gridEl=$("#grid"), MAXCOL=H_IDS.length-1;
+  var view={x:0,y:0}, animFrame=null;
+  var AXIS_LOCK=9;          /* 9px까지는 탭으로 본다 */
+  var THRESH_R=0.22;        /* 화면 폭/높이의 22% */
+  var FLICK_V=0.42;         /* px/ms */
+  var FLICK_MIN_R=0.12;
+  var stationEls=$$(".station").map(function(el){
+    return {left:(parseFloat(el.style.left)||0)/100, top:(parseFloat(el.style.top)||0)/100,
+            wall:el.querySelector(".wallbg"), floor:el.querySelector(".floorbg")};
+  });
+  function vw(){return stageEl.clientWidth||window.innerWidth||1;}
+  function vh(){return stageEl.clientHeight||window.innerHeight||1;}
+  function nowMs(){return (window.performance&&performance.now)?performance.now():Date.now();}
+  /* 1인칭 걷기 느낌: 벽·바닥 시차(parallax) */
+  function parallax(){
+    var w=vw(), h=vh(), vx=view.x, vy=view.y;
+    for(var i=0;i<stationEls.length;i++){
+      var s=stationEls[i], dx=s.left*w-vx, dy=s.top*h-vy;
+      if(s.wall) s.wall.style.transform="translate3d("+(dx*0.045).toFixed(2)+"px,"+(dy*0.035).toFixed(2)+"px,0) scale(1.05)";
+      if(s.floor) s.floor.style.transform="translate3d("+(dx*0.012).toFixed(2)+"px,"+(dy*0.018).toFixed(2)+"px,0) scale(1.04)";
+    }
   }
-  function arriveAt(c,r){
-    var row=(r===0)?1:0;
-    if(c===state.col&&row===state.row) return;
+  function setView(x,y){
+    view.x=x; view.y=y;
+    gridEl.style.transform="translate3d("+(-x).toFixed(2)+"px,"+(-y).toFixed(2)+"px,0)";
+    parallax();
+  }
+  function stopAnim(){if(animFrame){cancelAnimationFrame(animFrame);animFrame=null;}}
+  function easeOut(t){return 1-Math.pow(1-t,3.2);}
+  function glideTo(tx,ty,dur,done){
+    stopAnim();
+    var sx=view.x, sy=view.y, t0=nowMs();
+    dur=dur||520;
+    function step(now){
+      var t=Math.min(1,(now-t0)/dur), e=easeOut(t);
+      setView(sx+(tx-sx)*e, sy+(ty-sy)*e);
+      if(t<1){animFrame=requestAnimationFrame(step);}
+      else{animFrame=null; if(done)done();}
+    }
+    animFrame=requestAnimationFrame(step);
+  }
+  function popPiece(st){
+    var el=pieceRoot(st); if(!el) return;
+    el.classList.add("pop");
+    setTimeout(function(){el.classList.remove("pop");},720);
+  }
+  function commitStation(c,r){
+    if(c===state.col&&r===state.row) return;
     var leaving=currentStation();
-    if(leaving&&leaving.state==="open"){leaving.state="closed";applyState(leaving);}
-    state.col=c; state.row=row;
-    closeCard();
+    if(leaving&&leaving.state!=="closed"){leaving.state="closed";applyState(leaving);}
+    state.col=c; state.row=r;
     var st=currentStation();
-    if(st.state!=="open"){st.state="ajar";applyState(st);}
+    if(st.state!=="open"){
+      var already=(st.state==="ajar");
+      st.state="ajar"; applyState(st);
+      if(already){ var rt=pieceRoot(st); if(rt){ rt.classList.remove("ajar"); void rt.offsetWidth; rt.classList.add("ajar"); } }
+    }
+    popPiece(st);
     woodKnock(false);
     setTitle(); updateArm();
   }
-  /* 1인칭 걷기 느낌: 벽·바닥 시차(parallax) */
-  var stationEls=$$(".station"), parPending=false;
-  function parallax(){
-    parPending=false;
-    var w=stageEl.clientWidth||1, h=stageEl.clientHeight||1;
-    var x=stageEl.scrollLeft, y=stageEl.scrollTop;
-    stationEls.forEach(function(el){
-      var left=parseFloat(el.style.left||"0")/100*w;
-      var top=parseFloat(el.style.top||"0")/100*h;
-      var dx=left-x, dy=top-y;
-      var wall=el.querySelector(".wallbg"), floor=el.querySelector(".floorbg");
-      if(wall) wall.style.transform="translate3d("+(dx*0.045).toFixed(2)+"px,"+(dy*0.035).toFixed(2)+"px,0) scale(1.05)";
-      if(floor) floor.style.transform="translate3d("+(dx*0.012).toFixed(2)+"px,"+(dy*0.018).toFixed(2)+"px,0) scale(1.04)";
-    });
+  function go(col,row){
+    var tr=row===1?1:0;
+    var tc=tr===1?0:Math.max(0,Math.min(MAXCOL,col));
+    if(tc===state.col&&tr===state.row&&!animFrame) return;
+    closeCard();
+    glideTo(tc*vw(), tr*vh(), 540, function(){commitStation(tc,tr);});
   }
-  function onScrollParallax(){
-    if(parPending) return;
-    parPending=true;
-    if(window.requestAnimationFrame) requestAnimationFrame(parallax); else parallax();
+  function nearest(px,size,max){return Math.max(0,Math.min(max,Math.round(px/(size||1))));}
+  function rubber(v,lo,hi){
+    if(v<lo) return lo-(lo-v)*0.34;
+    if(v>hi) return hi+(v-hi)*0.34;
+    return v;
   }
-  stageEl.addEventListener("scroll",onScrollParallax,{passive:true});
 
-  var scrollT=null;
-  stageEl.addEventListener("scroll",function(){
-    if(scrollT) clearTimeout(scrollT);
-    scrollT=setTimeout(function(){
-      var w=stageEl.clientWidth, h=stageEl.clientHeight;
-      var c=Math.max(0,Math.min(4,Math.round(stageEl.scrollLeft/w)));
-      var r=Math.max(0,Math.min(1,Math.round(stageEl.scrollTop/h)));
-      var tx=c*w, ty=r*h;
-      if(Math.abs(stageEl.scrollLeft-tx)>3||Math.abs(stageEl.scrollTop-ty)>3){
-        stageEl.scrollTo({left:tx,top:ty,behavior:"smooth"});
-      }
-      arriveAt(c,r);
-    },110);
-  },{passive:true});
+  var drag=null, suppressClick=false, suppressT=null;
+  function onDown(e){
+    if(e.pointerType==="mouse"&&e.button!==0) return;
+    if(e.isPrimary===false) return;
+    stopAnim();
+    var w=vw(), h=vh();
+    drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,bx:view.x,by:view.y,
+          bc:nearest(view.x,w,MAXCOL), br:(Math.round(view.y/(h||1))?1:0),
+          axis:null,samples:[{t:nowMs(),x:e.clientX,y:e.clientY}]};
+  }
+  function onMove(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var fx=e.clientX-drag.x0, fy=e.clientY-drag.y0;
+    if(!drag.axis){
+      if(Math.abs(fx)<AXIS_LOCK&&Math.abs(fy)<AXIS_LOCK) return;
+      drag.axis=Math.abs(fx)>=Math.abs(fy)?"x":"y";
+      closeCard();   /* 옮기는 순간 설명 카드는 접는다 */
+    }
+    drag.samples.push({t:nowMs(),x:e.clientX,y:e.clientY});
+    while(drag.samples.length>14) drag.samples.shift();
+    var w=vw(), h=vh();
+    if(drag.axis==="x"){
+      var nx=drag.bx-fx;
+      if(drag.br===1) nx=drag.bx+(nx-drag.bx)*0.15;   /* 양말 서랍장에서는 가로 이동 막음 */
+      setView(rubber(nx,0,MAXCOL*w), drag.by);
+    }else{
+      var ny=drag.by-fy;
+      if(drag.bc!==0) ny=drag.by+(ny-drag.by)*0.16;
+      setView(drag.bx, rubber(ny,0,h));
+    }
+  }
+  function onUp(e){
+    if(!drag) return;
+    if(e&&e.pointerId!==undefined&&e.pointerId!==drag.id) return;
+    var d=drag; drag=null;
+    if(!d.axis){return;}            /* 살짝 흔들린 탭은 그대로 탭 */
+    suppressClick=true; clearTimeout(suppressT);
+    suppressT=setTimeout(function(){suppressClick=false;},360);
+    var w=vw(), h=vh();
+    var last=d.samples[d.samples.length-1], first=d.samples[0];
+    for(var i=d.samples.length-1;i>=0;i--){
+      if(last.t-d.samples[i].t>120) break;
+      first=d.samples[i];
+    }
+    var dt=last.t-first.t, vx=0, vy=0;
+    if(dt>0){vx=(last.x-first.x)/dt; vy=(last.y-first.y)/dt;}
+    if(d.axis==="x"){
+      var dx=view.x-d.bx, dist=Math.abs(dx), speed=Math.abs(vx);
+      var pass=(dist>=w*THRESH_R)||(speed>=FLICK_V&&dist>=w*FLICK_MIN_R);
+      var target=d.bc;
+      if(pass&&dist>0&&d.br===0) target=Math.max(0,Math.min(MAXCOL,d.bc+(dx>0?1:-1)));
+      glideTo(target*w, d.br*h, 520, function(){commitStation(target,d.br);});
+    }else{
+      var dy=view.y-d.by, disty=Math.abs(dy), vspeed=Math.abs(vy);
+      var passy=(disty>=h*THRESH_R)||(vspeed>=FLICK_V&&disty>=h*FLICK_MIN_R);
+      var tr=d.br;
+      if(passy&&disty>0&&d.bc===0) tr=Math.max(0,Math.min(1,d.br+(dy>0?1:-1)));
+      glideTo(d.bc*w, tr*h, 520, function(){commitStation(d.bc,tr);});
+    }
+  }
+  function onCancel(){
+    if(!drag) return;
+    var d=drag; drag=null;
+    glideTo(d.bc*vw(), d.br*vh(), 300, function(){commitStation(d.bc,d.br);});
+  }
+  stageEl.addEventListener("pointerdown",onDown,{passive:true});
+  window.addEventListener("pointermove",onMove,{passive:true});
+  window.addEventListener("pointerup",onUp,{passive:true});
+  window.addEventListener("pointercancel",onCancel,{passive:true});
+  /* overflow:hidden 폴백에서 programmatic scroll이 생기면 되돌린다 */
+  stageEl.addEventListener("scroll",function(){if(stageEl.scrollLeft)stageEl.scrollLeft=0;if(stageEl.scrollTop)stageEl.scrollTop=0;},{passive:true});
+  window.addEventListener("resize",function(){setView(state.col*vw(), state.row*vh());});
   function nextH(dir){if(state.row===1)return; go(state.col+dir,0);}
   function nextV(dir){
     if(dir>0){if(state.row===0&&state.col===0)go(0,1);}
@@ -1042,6 +1361,44 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
 
   /* ================= card ================= */
+  /* ---------- 꺼낸 옷을 상단 중앙에 따로 띄워 카드와 겹치지 않게 ---------- */
+  function itemStageSVG(g){
+    if(g.chip==="모자") return hatSVG(g.cut,g.color);
+    if(g.chip==="가방") return bagSVG(g.cut,g.color);
+    if(g.chip==="양말") return sockSVG(g.color);
+    if(g.chip==="신발") return shoeSVG(g.cut,g.color);
+    return garmentSVG(g.cut,g.color);
+  }
+  var hideStageT=null;
+  function showSelStage(g,srcEl){
+    var box=$("#selStage"), inner=$("#selInner");
+    if(!box||!inner) return;
+    clearTimeout(hideStageT);
+    inner.innerHTML=itemStageSVG(g);
+    box.classList.toggle("small",g.chip==="모자"||g.chip==="가방"||g.chip==="양말"||g.chip==="신발");
+    box.classList.add("on");
+    box.setAttribute("aria-hidden","false");
+    if(srcEl&&srcEl.getBoundingClientRect&&inner.animate){
+      var a=inner.getBoundingClientRect(), b=srcEl.getBoundingClientRect();
+      if(a.width>0&&a.height>0&&b.width>0){
+        var dx=(b.left+b.width/2)-(a.left+a.width/2);
+        var dy=(b.top+b.height/2)-(a.top+a.height/2);
+        var sc=Math.max(.12,Math.min(1,b.height/a.height));
+        inner.animate([
+          {transform:"translate("+dx+"px,"+dy+"px) scale("+sc+")",opacity:.35},
+          {transform:"translate(0,0) scale(1)",opacity:1}
+        ],{duration:460,easing:"cubic-bezier(.22,.9,.24,1)"});
+      }
+    }
+  }
+  function hideSelStage(){
+    var box=$("#selStage"); if(!box) return;
+    box.classList.remove("on");
+    box.setAttribute("aria-hidden","true");
+    clearTimeout(hideStageT);
+    hideStageT=setTimeout(function(){var i=$("#selInner");if(i&&!$("#gcard").classList.contains("on"))i.innerHTML="";},420);
+  }
+
   function selectItem(id){
     var g=findItem(id); if(!g) return;
     state.selected=id;
@@ -1050,7 +1407,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#gcModel").textContent=g.model;
     $("#gcMat").textContent=g.material;
     $("#gcWash").textContent=g.wash;
+    $("#gcWashLbl").textContent=g.chip==="신발"?"관리법":"세탁법";
+    $("#wearBtn").textContent=g.chip==="신발"?"오늘 신기":"오늘 입기";
     paintWears(g);
+    showSelStage(g, document.querySelector('[data-item="'+id+'"]'));
     $("#gcard").classList.add("on");
     updateArm();
   }
@@ -1064,6 +1424,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#gcard").classList.remove("on");
     state.selected=null;
     $$("[data-item]").forEach(function(el){el.classList.remove("sel");});
+    hideSelStage();
     updateArm();
   }
   function flyerFrom(id){
@@ -1155,17 +1516,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
 
   /* ================= fitting ================= */
-  var SLOTS=[{k:"top",label:"상의"},{k:"bottom",label:"하의"},{k:"outer",label:"아우터"},{k:"hat",label:"모자"}];
+  var SLOTS=[{k:"top",label:"상의"},{k:"bottom",label:"하의"},{k:"outer",label:"아우터"},{k:"hat",label:"모자"},{k:"shoes",label:"신발"}];
   function itemsForSlot(k){
     if(k==="top") return collect(function(it){return it.chip==="상의";});
     if(k==="bottom") return collect(function(it){return it.chip==="하의";});
     if(k==="outer") return collect(function(it){return it.chip==="아우터";});
     if(k==="hat") return collect(function(it){return it.chip==="모자";});
+    if(k==="shoes") return collect(function(it){return it.chip==="신발";});
     return [];
   }
   function thumbSVG(it){
     if(it.chip==="모자") return hatSVG(it.cut,it.color);
     if(it.chip==="가방") return bagSVG(it.cut,it.color);
+    if(it.chip==="신발") return shoeSVG(it.cut,it.color);
     return garmentSVG(it.cut,it.color);
   }
   function renderMirrorGlass(){
@@ -1183,7 +1546,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $$('#fitPresets .go').forEach(function(b){
       b.addEventListener("click",function(){
         var o=OUTFITS[b.getAttribute("data-preset")];
-        state.wear={top:o.wear.top,bottom:o.wear.bottom,outer:o.wear.outer,hat:o.wear.hat};
+        state.wear={top:o.wear.top,bottom:o.wear.bottom,outer:o.wear.outer,hat:o.wear.hat,shoes:o.wear.shoes};
         renderFit(); renderMirrorGlass();
         toast("아바타에 입혀 봤어요 · 확정을 누르면 기록돼요");
       });
@@ -1199,8 +1562,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var html=list.map(function(it){
       return '<button class="fitem'+(cur===it.id?" on":"")+'" data-pick="'+it.id+'">'+thumbSVG(it)+"<span>"+esc(it.name)+"</span></button>";
     }).join("");
-    if(state.slot==="outer"||state.slot==="hat"){
-      html='<button class="fitem none'+(cur?"":" on")+'" data-pick=""><span style="font-size:18px;line-height:46px;color:#c3b8a8">∅</span><span>안 입기</span></button>'+html;
+    if(state.slot==="outer"||state.slot==="hat"||state.slot==="shoes"){
+      html='<button class="fitem none'+(cur?"":" on")+'" data-pick=""><span style="font-size:18px;line-height:46px;color:#c3b8a8">∅</span><span>'+(state.slot==="shoes"?"안 신기":"안 입기")+'</span></button>'+html;
     }
     $("#fitStrip").innerHTML=html;
     $$("#fitStrip .fitem").forEach(function(b){
@@ -1251,8 +1614,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     src.connect(bp); bp.connect(ng); ng.connect(ctx.destination); src.start(t);
   }
 
-  /* ================= scroll / gestures ================= */
-  var suppressClick=false;
+  /* ================= 키보드 ================= */
   document.addEventListener("keydown",function(e){
     if(e.key==="ArrowRight"){nextH(1);e.preventDefault();}
     else if(e.key==="ArrowLeft"){nextH(-1);e.preventDefault();}
@@ -1341,8 +1703,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   /* ================= init ================= */
   STATIONS.forEach(renderStation);
-  stageEl.scrollTop=stageEl.clientHeight;
-  parallax();
+  setView(0,0);
   renderFit();
   setWood("oak");
   setTitle();
