@@ -16,21 +16,21 @@
 
 | 파일 | 상품 | 출처 |
 | --- | --- | --- |
-| `muji_shirt.jpg` | 무인양품 워싱 옥스포드 버튼다운 셔츠 | mujikorea.co.kr |
-| `muji_hoodie.jpg` | 무인양품 안감 기모 스웨트 집업 후디 | mujikorea.co.kr |
-| `muji_knit.jpg` | 무인양품 워셔블 울 미들 게이지 크루넥 스웨터 | mujikorea.co.kr |
-| `muji_tee.jpg` | 무인양품 남성 산뜻한 면 크루넥 반소매 티셔츠 | mujikorea.co.kr |
-| `muji_cardigan.jpg` | 무인양품 워셔블 울 미들 게이지 V넥 가디건 | mujikorea.co.kr |
-| `muji_slacks.jpg` | 무인양품 건조가 빠른 원턱 와이드 팬츠 | mujikorea.co.kr |
-| `muji_coat.jpg` | 무인양품 캐시미어 혼방 이중 편직 스텐 칼라 코트 | mujikorea.co.kr |
-| `muji_down.jpg` | 무인양품 경량다운 포케터블 스탠드 칼라 재킷 | mujikorea.co.kr |
-| `muji_tote.jpg` | 무인양품 면 2WAY 토트백 | mujikorea.co.kr |
-| `levi_denim.jpg` | 리바이스 501® 오리지널 진 | levi.co.kr |
-| `nike_af1.jpg` | 나이키 에어포스 1 '07 | nike.com/kr |
-| `nike_pegasus.jpg` | 나이키 페가수스 41 | nike.com/kr |
-| `dm_loafer.jpg` | 닥터마틴 아드리안 크레이지 호스 로퍼 | drmartens.co.kr |
-| `dm_chelsea.jpg` | 닥터마틴 2976 첼시 부츠 | drmartens.co.kr |
-| `dm_bag.jpg` | 닥터마틴 7인치 사첼백 | drmartens.co.kr |
+| `muji_shirt.webp` | 무인양품 워싱 옥스포드 버튼다운 셔츠 | mujikorea.co.kr |
+| `muji_hoodie.webp` | 무인양품 안감 기모 스웨트 집업 후디 | mujikorea.co.kr |
+| `muji_knit.webp` | 무인양품 워셔블 울 미들 게이지 크루넥 스웨터 | mujikorea.co.kr |
+| `muji_tee.webp` | 무인양품 남성 산뜻한 면 크루넥 반소매 티셔츠 | mujikorea.co.kr |
+| `muji_cardigan.webp` | 무인양품 워셔블 울 미들 게이지 V넥 가디건 | mujikorea.co.kr |
+| `muji_slacks.webp` | 무인양품 건조가 빠른 원턱 와이드 팬츠 | mujikorea.co.kr |
+| `muji_coat.webp` | 무인양품 캐시미어 혼방 이중 편직 스텐 칼라 코트 | mujikorea.co.kr |
+| `muji_down.webp` | 무인양품 경량다운 포케터블 스탠드 칼라 재킷 | mujikorea.co.kr |
+| `muji_tote.webp` | 무인양품 면 2WAY 토트백 | mujikorea.co.kr |
+| `levi_denim.webp` | 리바이스 501® 오리지널 진 | levi.co.kr |
+| `nike_af1.webp` | 나이키 에어포스 1 '07 | nike.com/kr |
+| `nike_pegasus.webp` | 나이키 페가수스 41 | nike.com/kr |
+| `dm_loafer.webp` | 닥터마틴 아드리안 크레이지 호스 로퍼 | drmartens.co.kr |
+| `dm_chelsea.webp` | 닥터마틴 2976 첼시 부츠 | drmartens.co.kr |
+| `dm_bag.webp` | 닥터마틴 7인치 사첼백 | drmartens.co.kr |
 
 ## 조작
 
@@ -65,7 +65,7 @@
 ## 구성
 
 - `index.html` — 앱 전체(HTML + CSS + JS 한 파일). 외부 라이브러리·CDN 없음.
-- `assets/clothes/` — 꺼낸 옷·신발·가방에 쓰는 실제 상품 사진 15장(JPG, 총 약 1MB).
+- `assets/clothes/` — 꺼낸 옷·신발·가방에 쓰는 실제 상품 사진 15장(배경을 지운 WebP 컷아웃, 총 약 0.9MB). 카드의 크림색 배경 위에 상품만 떠 보이게 했습니다.
 - 스테이션 6개: **기본 옷장**(2층 상의 · 1층 바지) · **외투 옷장** · **액세서리**(모자·가방) · **신발장** · **거울**(3D 아바타) · **창문**(날씨) + 아래쪽 **양말 서랍장**.
 - 옷장 내부: 상단 LED 간접등, 봉 그림자, 메탈 옷걸이 고리, 옷걸이에 걸린 **옷의 옆면 실루엣** — 옷걸이 어깨에서 좁고 아래로 갈수록 넓어지는 드레이프, 밑단 곡선·주름, 소재별 질감(면·울 골지·가죽 광·데님 스티치), 종류별 부피(티셔츠 < 셔츠 < 니트 < 후드 < 자켓 < 코트).
 - 이동은 CSS `scroll-snap` 대신 **축 잠금 드래그 + 임계치** 판정 + JS 트랜스폼, 벽·바닥 시차(parallax)로 1인칭 방 느낌.
@@ -76,7 +76,7 @@
 
 - `screens/01_main.png` — 첫 화면(닫힌 기본 옷장)
 - `screens/02_open_closet.png` — 옷장을 열었을 때(2층 상의·1층 바지, 옆면 걸이)
-- `screens/09_photo_stage.png` — v0.3: 꺼낸 옷이 실제 상품 사진 카드로 뜬 모습
-- `screens/10_photo_card.png` — v0.3: 설명 카드의 사진 띠
+- `screens/09_photo_shirt.png` — v0.3: 옥스퍼드 셔츠를 꺼냈을 때(사진 카드 + 설명 카드의 사진 띠)
+- `screens/10_photo_shoes.png` — v0.3: 화이트 스니커즈를 꺼냈을 때
 
 이 저장소는 **프로토타입**입니다. 실제 계정 연결·사진 등록·서버 동기화는 없고, 계정 연결 화면도 데모 상태까지만 동작합니다. 상품 사진은 각 브랜드 공식 스토어의 상품 이미지를 프로토타입 화면 구성 확인용으로만 사용했습니다.
