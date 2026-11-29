@@ -150,10 +150,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cab.ajar .door.r{transform:scaleX(.982)}
 .glow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;border-radius:6px;
   background:radial-gradient(58% 58% at 50% 50%,rgba(255,248,226,.30),rgba(255,248,226,0) 72%);filter:blur(3px)}
-.glow::before{content:"";position:absolute;left:50%;top:1.5%;bottom:1.5%;width:8px;margin-left:-4px;border-radius:4px;
-  background:linear-gradient(180deg,rgba(255,255,255,.35),#fff 18%,#fff 82%,rgba(255,255,255,.35));
-  box-shadow:0 0 16px 6px rgba(255,255,255,.95),0 0 46px 20px rgba(255,245,215,.6)}
-.glow::after{content:"";position:absolute;inset:-1.5%;border-radius:6px;box-shadow:0 0 24px 5px rgba(255,252,238,.9),inset 0 0 18px rgba(255,255,255,.7)}
+.glow::before{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:5px;margin-left:-2.5px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),#fff 16%,#fff 84%,rgba(255,255,255,.25));
+  box-shadow:0 0 10px 3px rgba(255,255,255,.85),0 0 30px 12px rgba(255,246,220,.42)}
+.glow::after{content:"";position:absolute;inset:-1.5%;border-radius:6px;box-shadow:0 0 16px 3px rgba(255,252,238,.55),inset 0 0 14px rgba(255,255,255,.5)}
 .cab.ajar .glow{opacity:1;animation:glowleak 2.6s ease-in-out infinite}
 .cab.open .glow{opacity:0}
 @keyframes glowleak{0%,100%{opacity:.72}50%{opacity:1}}
