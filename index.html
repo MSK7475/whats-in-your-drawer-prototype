@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.2">
-<title>what's in your drawer · 옷장 프로토타입 v0.2</title>
+<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.3">
+<title>what's in your drawer · 옷장 프로토타입 v0.3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -343,12 +343,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .gcard h2{margin:0;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
 .gcard h2 .chip{font-size:10px;font-weight:600;letter-spacing:.04em;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:3px 8px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 2px;font-size:12.5px}
-.gcard .gpic{display:none;margin:9px 0 0;height:94px;border-radius:16px;overflow:hidden;align-items:center;justify-content:center;
-  background:radial-gradient(120% 130% at 50% 0%,#fffdf8 0%,#f4ede0 60%,#ebdfcc 100%);
-  box-shadow:inset 0 0 0 1px rgba(120,100,75,.09)}
+.gcard .gpic{display:none;margin:9px 0 0;height:112px;border-radius:16px;overflow:hidden;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#ffffff 0%,#fdfaf4 60%,#f8f2e7 100%);
+  box-shadow:inset 0 0 0 1px rgba(120,100,75,.10)}
 .gcard.hasPhoto .gpic{display:flex}
-.gcard .gpic img{max-height:86px;max-width:46%;object-fit:contain;display:block;
-  filter:drop-shadow(0 6px 10px rgba(70,50,30,.16))}
+.gcard .gpic img{max-height:104px;max-width:82%;object-fit:contain;display:block}
 .meta dt{color:#9b9187;font-size:11.5px}
 .meta dd{margin:0;color:#3f382f}
 .wear{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 11px;border-radius:10px;background:#f6efe3;font-size:12px;color:#6c6152}
@@ -375,11 +374,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .selstage svg{height:100%;width:auto;max-width:78vw;overflow:visible;filter:drop-shadow(0 14px 20px rgba(70,50,30,.20))}
 /* 꺼낸 옷 실물 상품 사진 카드 */
 .selstage .pcard{height:100%;max-height:100%;aspect-ratio:3/4;max-width:74vw;border-radius:26px;
-  background:radial-gradient(120% 88% at 50% 0%,#fffdf8 0%,#f5eee2 58%,#ebe1d1 100%);
-  box-shadow:0 22px 42px -22px rgba(60,45,30,.45),inset 0 0 0 1px rgba(120,100,75,.10);
-  padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  background:linear-gradient(180deg,#ffffff 0%,#fdfaf4 62%,#f7f1e6 100%);
+  box-shadow:0 22px 42px -22px rgba(60,45,30,.45),inset 0 0 0 1px rgba(120,100,75,.12);
+  padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .selstage .pcard img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
-  border-radius:18px;display:block;filter:drop-shadow(0 10px 16px rgba(70,50,30,.16))}
+  border-radius:16px;display:block}
 
 /* ---------- ask ---------- */
 .ask{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);z-index:80;width:min(78vw,300px);
