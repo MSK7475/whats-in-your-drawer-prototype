@@ -65,70 +65,98 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .furn.window{width:min(82vw,330px);height:47vh;height:47dvh;min-height:240px}
 
 /* ---------- cabinet ---------- */
-.cab{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cab{position:relative;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cab::before{content:"";position:absolute;left:-1.5%;right:-1.5%;top:-1.2%;height:1.8%;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:0 3px 6px rgba(60,40,20,.22),inset 0 1px 0 rgba(255,255,255,.22);z-index:6}
+.cab::after{content:"";position:absolute;left:-0.8%;right:-0.8%;bottom:-1.6%;height:2.4%;border-radius:0 0 3px 3px;
+  background:linear-gradient(180deg,var(--w-d),#241a11);box-shadow:0 7px 12px rgba(60,40,20,.35);z-index:6}
 .cab-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;
-  background:linear-gradient(180deg,var(--inner) 0%,#fdfaf4 52%,var(--inner-2) 100%);
-  box-shadow:inset 0 0 0 1px rgba(120,95,70,.20),inset 0 14px 30px rgba(140,110,80,.18),inset 0 -22px 34px rgba(140,110,80,.14)}
-.cab-in::before{content:"";position:absolute;left:0;right:0;top:0;height:6%;background:linear-gradient(180deg,rgba(140,110,80,.22),rgba(140,110,80,0))}
-.cab-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10%;background:linear-gradient(180deg,rgba(140,110,80,0),rgba(140,110,80,.16))}
-.rod{position:absolute;left:5%;right:5%;top:13%;height:6px;border-radius:3px;z-index:3;
-  background:linear-gradient(180deg,#e6e0d5,#b7ada0 46%,#7d7367);box-shadow:0 3px 6px rgba(70,50,30,.26)}
-.rod::before,.rod::after{content:"";position:absolute;top:-7px;width:6px;height:19px;border-radius:3px;background:linear-gradient(180deg,#d2cabf,#8e8478)}
-.rod::before{left:-5px}.rod::after{right:-5px}
+  background:linear-gradient(180deg,#fdf9f1 0%,#faf4e9 40%,#f3ead9 100%);
+  box-shadow:inset 0 0 0 1px rgba(120,95,70,.22),inset 0 18px 30px rgba(140,110,80,.16),inset 0 -26px 34px rgba(140,110,80,.18)}
+/* 내부 벽판 질감 */
+.innerpanel{position:absolute;inset:0;background-image:var(--grain);background-size:150px 300px;opacity:.16;mix-blend-mode:multiply;z-index:1;pointer-events:none}
+.sideline{position:absolute;top:0;bottom:0;width:2.6%;z-index:2;pointer-events:none}
+.sideline.l{left:0;background:linear-gradient(90deg,rgba(120,95,70,.22),rgba(120,95,70,0))}
+.sideline.r{right:0;background:linear-gradient(270deg,rgba(120,95,70,.22),rgba(120,95,70,0))}
+/* 상단 LED 간접등 */
+.led{position:absolute;left:8%;right:8%;top:2.4%;height:2px;border-radius:2px;z-index:5;pointer-events:none;
+  background:#fff7e2;box-shadow:0 0 18px 7px rgba(255,236,186,.85),0 0 42px 16px rgba(255,226,160,.45)}
+.ledglow{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;
+  background:radial-gradient(70% 100% at 50% 0%,rgba(255,240,205,.85),rgba(255,240,205,0) 70%)}
 
-.rail{position:absolute;left:0;right:0;top:13%;bottom:3%;display:flex;align-items:flex-start;gap:2px;
-  padding:0 16px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  perspective:900px;perspective-origin:50% 24%;z-index:2;touch-action:pan-x}
+/* 층(2층 옷 / 1층 바지) */
+.tier{position:absolute;left:0;right:0;z-index:3}
+.tier.top{top:6%;height:42%}
+.tier.bottom{top:51%;height:43%}
+.cab.single .tier.top{height:86%}
+.cab.single .tier.bottom{display:none}
+.cab.single .divider{display:none}
+.divider{position:absolute;left:2.2%;right:2.2%;top:48.4%;height:6px;border-radius:2px;z-index:4;
+  background:linear-gradient(180deg,#fbf4e4,#e0d2b9 70%,#cbbaa0);box-shadow:0 4px 9px rgba(120,95,70,.24),inset 0 1px 0 rgba(255,255,255,.85)}
+.divider::after{content:"";position:absolute;left:0;right:0;top:6px;height:9px;background:linear-gradient(180deg,rgba(120,95,70,.16),rgba(120,95,70,0))}
+
+.rod{position:absolute;left:3%;right:3%;top:0;height:6px;border-radius:3px;z-index:3;
+  background:linear-gradient(180deg,#f4efe7 0%,#cdc4b4 22%,#8f8577 50%,#f2ece2 62%,#6f665b 100%);
+  box-shadow:0 5px 9px rgba(60,40,20,.32),inset 0 1px 0 rgba(255,255,255,.7)}
+.rod::before,.rod::after{content:"";position:absolute;top:-6px;width:6px;height:18px;border-radius:3px;
+  background:linear-gradient(180deg,#eae4da,#a99f92 55%,#6f665b);box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.rod::before{left:-4px}.rod::after{right:-4px}
+.rodshadow{position:absolute;left:3%;right:3%;top:6px;height:16px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(90,70,45,.20),rgba(90,70,45,0))}
+
+.rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:1px;
+  padding:0 12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x}
 .rail::-webkit-scrollbar{display:none}
 
-.door{position:absolute;top:0;bottom:0;width:50.6%;transform-style:preserve-3d;transition:transform .86s cubic-bezier(.22,.86,.24,1.03);z-index:5;will-change:transform}
+/* 걸린 옷: 기본은 세로 옆면, 탭하면 정면으로 돌아 꺼내짐 (2D 크로스페이드) */
+.garment{position:relative;flex:0 0 30px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
+.garment .plate{position:absolute;left:50%;top:0;width:30px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
+.garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
+  transition:opacity .36s ease,transform .55s var(--spring)}
+.garment .pside svg{width:27px;height:100%;overflow:visible;filter:drop-shadow(1px 3px 3px rgba(90,65,40,.26))}
+.garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
+.garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible;filter:drop-shadow(0 12px 14px rgba(90,65,40,.30))}
+.garment.sel{z-index:9}
+.garment.sel .plate{transform:translateX(-50%) scale(1.05)}
+.garment.sel .pside{opacity:0;transform:scaleX(.45)}
+.garment.sel .pfront{opacity:1;transform:scaleX(1) translateY(-6px)}
+.garment.taken .plate{opacity:.3;transform:translateX(-50%) translateY(-10px)}
+.garment.enter .pside{animation:drop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.sway{animation:sway 5.6s ease-in-out infinite;transform-origin:50% 2%}
+.garment:nth-child(2n) .sway{animation-duration:6.8s;animation-delay:-1.4s}
+.garment:nth-child(3n) .sway{animation-duration:7.6s;animation-delay:-3.1s}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+
+/* 옷장 문 (자체 perspective 한 겹만, preserve-3d 없음) */
+.door{position:absolute;top:0;bottom:0;width:50.4%;z-index:7;cursor:pointer;transform-origin:center;
+  transition:transform .9s cubic-bezier(.22,.86,.24,1.03);will-change:transform}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
-.door .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px}
-.door .face.out{background:radial-gradient(150% 70% at 24% 6%,rgba(255,255,255,.20),rgba(255,255,255,0) 56%),linear-gradient(158deg,var(--w-l),var(--w) 42%,var(--w-d));box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
-.door .face.out::before{content:"";position:absolute;inset:0;border-radius:2px;background-image:var(--grain);background-size:160px 320px;mix-blend-mode:overlay;opacity:.55;pointer-events:none}
-.door .face.out::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
-  box-shadow:inset 0 0 26px rgba(60,40,20,.26),inset 0 2px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,0,0,.18)}
-.door .face.out .pane{position:absolute;inset:7% 12%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 3px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.10);background:rgba(0,0,0,.02)}
-.door .face.in{transform:rotateY(180deg);background:linear-gradient(200deg,color-mix(in srgb,var(--w) 76%,#fff),var(--w-d));box-shadow:inset 0 0 0 1px rgba(60,40,20,.18),inset 0 0 22px rgba(60,40,20,.22)}
-.door .face.in .pane{position:absolute;inset:6% 10%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(60,40,20,.16);background:rgba(255,255,255,.08)}
+.door .face{position:absolute;inset:0;border-radius:2px;
+  background:radial-gradient(150% 70% at 24% 6%,rgba(255,255,255,.20),rgba(255,255,255,0) 56%),linear-gradient(158deg,var(--w-l),var(--w) 42%,var(--w-d));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),inset 0 0 26px rgba(60,40,20,.26),inset 0 2px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,0,0,.18)}
+.door .face::before{content:"";position:absolute;inset:0;border-radius:2px;background-image:var(--grain);background-size:160px 320px;mix-blend-mode:overlay;opacity:.55;pointer-events:none}
+.door .face::after{content:"";position:absolute;inset:7% 12%;border-radius:2px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 3px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.10);background:rgba(0,0,0,.02)}
 .knob{position:absolute;top:50%;width:9px;height:26px;margin-top:-13px;border-radius:4px;
   background:linear-gradient(90deg,var(--handle) 0%,color-mix(in srgb,var(--handle) 55%,#fff) 42%,var(--handle) 100%);
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
-.cab.ajar .door.l{transform:rotateY(-13deg)}
-.cab.ajar .door.r{transform:rotateY(13deg)}
-.cab.open .door.l{transform:rotateY(-87deg)}
-.cab.open .door.r{transform:rotateY(87deg)}
-
-.cab::before{content:"";position:absolute;left:-1.5%;right:-1.5%;top:-1.2%;height:1.8%;border-radius:3px 3px 0 0;
-  background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:0 3px 6px rgba(60,40,20,.22),inset 0 1px 0 rgba(255,255,255,.22)}
-.cab::after{content:"";position:absolute;left:-0.8%;right:-0.8%;bottom:-1.6%;height:2.4%;border-radius:0 0 3px 3px;
-  background:linear-gradient(180deg,var(--w-d),#241a11);box-shadow:0 7px 12px rgba(60,40,20,.35)}
-
-.wardrobe-shelf{position:absolute;left:3%;right:3%;top:58%;height:6px;border-radius:2px;
-  background:linear-gradient(180deg,#f4ecd9,#e2d6c0);box-shadow:0 3px 6px rgba(120,95,70,.20)}
-.wardrobe-shelf::after{content:"";position:absolute;left:4%;right:4%;top:6px;height:12px;background:linear-gradient(180deg,rgba(120,95,70,.12),rgba(120,95,70,0))}
-.foldstack{position:absolute;left:8%;right:8%;top:calc(58% + 12px);display:flex;gap:4%;align-items:flex-start}
-.foldstack i{flex:1 1 0;height:16px;border-radius:3px;background:linear-gradient(180deg,#dfe3e2,#b9c4c6);box-shadow:0 1px 2px rgba(90,70,45,.18)}
-.foldstack i:nth-child(2){background:linear-gradient(180deg,#e6dccb,#cabda6)}
-.foldstack i:nth-child(3){background:linear-gradient(180deg,#cfd8cd,#aab8a8)}
-
-/* garment art — 옷은 봉에 걸린 채 옆면(측면)으로 보이고, 탭하면 정면으로 돌아옴 */
-.garment{position:relative;flex:0 0 34px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
-.garment .plate{position:absolute;left:50%;top:0;width:clamp(86px,24vw,106px);height:100%;margin-left:calc(-1 * clamp(43px,12vw,53px));
-  transform:rotateY(72deg);transform-origin:50% 46%;transition:transform .6s var(--spring),filter .35s;will-change:transform}
-.garment .gsvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 3px rgba(90,65,40,.22));pointer-events:none}
-.garment.sel{z-index:7}
-.garment.sel .plate{transform:rotateY(0deg) translateZ(70px) scale(1.14);filter:drop-shadow(0 14px 16px rgba(90,65,40,.32))}
-.garment.taken .plate{transform:rotateY(24deg) translateZ(46px) scale(1.04);opacity:.6}
-.garment.enter .plate{animation:drop .6s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes drop{from{opacity:0;transform:rotateY(72deg) translateY(-14px)}to{opacity:1;transform:rotateY(72deg)}}
-.sway{animation:sway 5.6s ease-in-out infinite;transform-origin:50% 2%}
-.garment:nth-child(2n) .sway{animation-duration:6.8s;animation-delay:-1.4s}
-.garment:nth-child(3n) .sway{animation-duration:7.6s;animation-delay:-3.1s}
-@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.cab.ajar .door.l{transform:perspective(900px) rotateY(-2.6deg)}
+.cab.ajar .door.r{transform:perspective(900px) rotateY(2.6deg)}
+.glow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;border-radius:6px;
+  background:radial-gradient(58% 58% at 50% 50%,rgba(255,248,226,.30),rgba(255,248,226,0) 72%);filter:blur(3px)}
+.glow::before{content:"";position:absolute;left:50%;top:1.5%;bottom:1.5%;width:8px;margin-left:-4px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),#fff 18%,#fff 82%,rgba(255,255,255,.35));
+  box-shadow:0 0 16px 6px rgba(255,255,255,.95),0 0 46px 20px rgba(255,245,215,.6)}
+.glow::after{content:"";position:absolute;inset:-1.5%;border-radius:6px;box-shadow:0 0 24px 5px rgba(255,252,238,.9),inset 0 0 18px rgba(255,255,255,.7)}
+.cab.ajar .glow{opacity:1;animation:glowleak 2.6s ease-in-out infinite}
+.cab.open .glow{opacity:0}
+@keyframes glowleak{0%,100%{opacity:.72}50%{opacity:1}}
+.cab.open .door.l{transform:perspective(900px) rotateY(-88deg)}
+.cab.open .door.r{transform:perspective(900px) rotateY(88deg)}
 
 /* ---------- accessory ---------- */
 .acc-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:linear-gradient(180deg,var(--inner),var(--inner-2));
@@ -159,17 +187,21 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sdrawer .s-front .knob{position:absolute;left:50%;top:7px;margin:0;transform:translateX(-50%);width:16%;max-width:18px;height:4px}
 .sdrawer .s-front .pane{position:absolute;inset:16% 8% 9%;border-radius:2px;
   background:repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.03) 2px 8px);opacity:.7}
-.sockbox.ajar .sdrawer:first-child .s-front{transform:translateY(15%)}
+.sockbox.ajar .sdrawer .s-front{transform:translateY(4px);box-shadow:0 2px 0 rgba(255,255,255,.9),0 7px 18px rgba(255,246,220,.75),inset 0 0 0 1px rgba(0,0,0,.08)}
 .sockbox.open .sdrawer .s-front{transform:translateY(37%)}
 .sockbox.open .sdrawer .s-body{transform:translateY(10%)}
 .sockbox.open .sdrawer:nth-child(2) .s-front{transition-delay:.06s}
-.sockbox.open .sdrawer:nth-child(3) .s-front{transition-delay:.12s}
-.sock{position:relative;flex:1 1 0;height:54%;border-radius:5px;display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:4px;box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 -6px 10px rgba(0,0,0,.14)}
-.sock::before{content:"";position:absolute;left:16%;right:16%;top:12%;height:20%;border-radius:4px;background:rgba(255,255,255,.30)}
-.sock b{font-size:8.5px;color:rgba(255,255,255,.92);font-weight:600;letter-spacing:-.02em}
-.sock.light b{color:rgba(55,45,35,.9)}
-.sock.sel{outline:2px solid var(--accent);outline-offset:1px}
+.sockbox .sglow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;border-radius:8px;transition:opacity .5s ease;
+  box-shadow:0 0 30px 9px rgba(255,252,238,.9),inset 0 0 16px rgba(255,255,255,.6)}
+.sockbox.ajar .sglow{opacity:1;animation:leak 2.6s ease-in-out infinite}
+.sockbox.open .sglow{opacity:0}
+@keyframes leak{0%,100%{opacity:.7}50%{opacity:1}}
+.sock{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:2px}
+.sock .ball{display:block;width:100%}
+.sock .ball svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.sock b{font-size:8.5px;color:rgba(255,255,255,.95);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sock.light b{color:#3f382f}
+.sock.sel .ball{filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
 
 /* ---------- mirror ---------- */
 .mirrorbox{position:relative;width:100%;height:100%;border-radius:110px 110px 6px 6px;padding:5px;cursor:pointer;
@@ -192,24 +224,47 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .mirrorbox .tag{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:10px;color:#5f7480;
   background:rgba(255,255,255,.74);padding:5px 10px;border-radius:999px;white-space:nowrap;z-index:3}
 
-/* ---------- window ---------- */
-.winbox{position:relative;width:100%;height:100%;border-radius:3px;padding:8px;cursor:pointer;background:linear-gradient(150deg,#fdfbf7,#e6dccb);box-shadow:0 20px 28px -16px rgba(80,60,35,.5),inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7)}
-.winbox::before{content:"";position:absolute;inset:0;border-radius:3px;background-image:var(--grain);background-size:160px 320px;mix-blend-mode:overlay;opacity:.3;pointer-events:none}
-.winbox .glass{position:absolute;inset:8px;border-radius:2px;overflow:hidden;background:linear-gradient(172deg,#cfe6f3 0%,#eaf3f8 46%,#dbeaf2 100%);
-  box-shadow:inset 0 0 26px rgba(120,150,170,.34),inset 0 2px 0 rgba(255,255,255,.85);transition:transform .55s var(--spring)}
+/* ---------- window (벽에 박힌 창) ---------- */
+.furn.window{width:min(84vw,340px);height:54vh;min-height:260px}
+.winwrap{position:absolute;inset:0;cursor:pointer}
+/* 벽에 지는 햇살 */
+.sunbeam{position:absolute;left:-24%;right:-24%;top:62%;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,214,.62),rgba(255,246,214,.10) 55%,rgba(255,246,214,0));
+  transform:skewY(-7deg);filter:blur(3px);z-index:0}
+.sunbeam::after{content:"";position:absolute;left:34%;right:34%;top:-6%;height:16%;background:rgba(255,250,230,.55);filter:blur(6px)}
+/* 벽면 리빌(창틀 안쪽 두께) */
+.winbox{position:absolute;inset:0;border-radius:4px;cursor:pointer;
+  background:linear-gradient(180deg,#f4eee2,#e4d9c6);
+  box-shadow:inset 0 0 0 1px rgba(120,100,70,.22),inset 0 2px 0 rgba(255,255,255,.7),
+    inset 0 14px 22px rgba(60,45,25,.30),inset 0 -10px 18px rgba(60,45,25,.16),
+    0 16px 26px -16px rgba(80,60,35,.55)}
+.winbox::before{content:"";position:absolute;inset:0;border-radius:4px;background-image:var(--grain);background-size:160px 320px;mix-blend-mode:overlay;opacity:.28;pointer-events:none}
+.winbox::after{content:"";position:absolute;inset:-6%;border-radius:8px;pointer-events:none;
+  box-shadow:0 0 40px 12px rgba(120,100,70,.10)}
+/* 유리 */
+.winbox .glass{position:absolute;left:9%;right:9%;top:8%;bottom:14%;border-radius:2px;overflow:hidden;
+  background:linear-gradient(172deg,#cfe6f3 0%,#eaf3f8 46%,#dbeaf2 100%);
+  box-shadow:inset 0 0 30px rgba(120,150,170,.38),inset 0 3px 0 rgba(255,255,255,.9),inset 0 -6px 12px rgba(120,150,170,.25);
+  transition:transform .55s var(--spring)}
+.winbox .glass::before{content:"";position:absolute;width:62%;height:62%;left:16%;top:4%;border-radius:50%;background:radial-gradient(circle,rgba(255,247,216,.95),rgba(255,247,216,0) 70%)}
 .winbox .glass::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(118deg,rgba(255,255,255,.55) 0 9%,rgba(255,255,255,0) 9% 26%,rgba(255,255,255,.32) 26% 34%,rgba(255,255,255,0) 34% 60%,rgba(255,255,255,.22) 60% 66%,rgba(255,255,255,0) 66%)}
-.winbox .glass::before{content:"";position:absolute;width:62%;height:62%;left:16%;top:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,247,216,.95),rgba(255,247,216,0) 70%)}
 .winbox .cloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.85);filter:blur(1px)}
 .winbox .cloud.c1{width:34%;height:9%;left:12%;top:46%}
 .winbox .cloud.c2{width:26%;height:7%;left:44%;top:58%}
-.winbox .mull{position:absolute;background:#ebe3d4;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.winbox .mull.v{left:50%;top:8px;bottom:8px;width:4px;transform:translateX(-2px)}
-.winbox .mull.h{top:52%;left:8px;right:8px;height:4px}
-.winbox .sillbar{position:absolute;left:-3%;right:-3%;bottom:-8px;height:10px;border-radius:2px;background:linear-gradient(180deg,#f3ece0,#ded3c1);box-shadow:0 5px 8px rgba(80,60,35,.22)}
-.winbox.ajar .glass{transform:translateY(-4%)}
-.winbox .wchip{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.86);border-radius:999px;padding:6px 12px;font-size:11.5px;color:#4a5c66;white-space:nowrap;z-index:3}
+/* 창틀 살대 */
+.winbox .mull{position:absolute;background:linear-gradient(180deg,#f6efe2,#ddd1bc);box-shadow:0 0 0 1px rgba(90,70,45,.14),0 2px 3px rgba(60,45,25,.25);z-index:2}
+.winbox .mull.v{left:50%;top:8%;bottom:14%;width:5px;margin-left:-2.5px}
+.winbox .mull.h{top:50%;left:9%;right:9%;height:5px}
+/* 창대(선반) */
+.sillbar{position:absolute;left:-5%;right:-5%;bottom:6%;height:12px;border-radius:3px;z-index:3;
+  background:linear-gradient(180deg,#fbf5e9,#e2d6c2 62%,#cdbda6);
+  box-shadow:0 8px 14px rgba(70,50,28,.30),inset 0 1px 0 rgba(255,255,255,.9)}
+.sillbar::after{content:"";position:absolute;left:2%;right:2%;top:100%;height:9px;background:linear-gradient(180deg,rgba(70,50,28,.22),rgba(70,50,28,0))}
+.winbox.ajar .glass{transform:translateY(-3%)}
+.winbox .wchip{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.86);border-radius:999px;padding:6px 12px;font-size:11.5px;color:#4a5c66;white-space:nowrap;z-index:4;
+  box-shadow:0 3px 10px rgba(60,45,25,.14)}
 
 /* ---------- top UI ---------- */
 .top{position:absolute;left:0;right:0;top:calc(var(--safe-t) + 10px);z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:0 14px}
@@ -753,18 +808,59 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
 
   /* ================= render stations ================= */
-  function railHTML(st){
-    return st.items.map(function(g){
-      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" aria-label="'+esc(g.name)+' 자세히 보기"><span class="plate">'+garmentSVG(g.cut,g.color)+'</span></button>';
+  function sideSVG(it){
+    var color=it.color, cut=it.cut, gid="sd"+(uid++);
+    var defs='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.35">'+
+      '<stop offset="0" stop-color="'+shade(color,30)+'"/><stop offset="0.42" stop-color="'+color+'"/>'+
+      '<stop offset="0.78" stop-color="'+shade(color,-12)+'"/><stop offset="1" stop-color="'+shade(color,-30)+'"/></linearGradient></defs>';
+    var f='url(#'+gid+')';
+    var m=it.material||"";
+    var tex="";
+    if(m.indexOf("가죽")>=0){tex='<path d="M8 34v104" stroke="rgba(255,255,255,.42)" stroke-width="1.6" fill="none"/><path d="M17 40v92" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/>';}
+    else if(m.indexOf("울")>=0){tex='<path d="M9 36v100M12.5 34v102M16 36v100" stroke="rgba(255,255,255,.16)" stroke-width="1" fill="none"/><path d="M7.5 46c2 6-2 10 0 16" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';}
+    else if(m.indexOf("면 100")>=0){tex='<path d="M8.5 36v104" stroke="rgba(255,255,255,.24)" stroke-width="1" fill="none"/><path d="M8.5 40v96" stroke="rgba(255,255,255,.30)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>';}
+    else {tex='<path d="M9 38v100" stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"/>';}
+    var s='';
+    /* 옷걸이 메탈 고리 + 봉에 걸린 목 */
+    s+='<g fill="none" stroke="#c3b39c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
+       '<path d="M13 4.5c5 0 5 7 0 7"/><path d="M13 11.5 5.5 19h15"/></g>';
+    if(cut==="pants"){
+      s+='<rect x="6.5" y="17.5" width="13" height="4" rx="1.6" fill="#cdbca4" stroke="rgba(40,30,20,.2)" stroke-width=".6"/>';
+      s+='<path d="M7.5 21.5h11l1.2 9v102q-7.2 2.4 -14.4 0V30.5z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
+      s+='<path d="M7.6 24h11" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>';
+      s+='<path d="M9.5 32v96" stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none"/>';
+    } else {
+      var long = cut==="coat";
+      var h = long?176:150;
+      s+='<path d="M13 18.5 6 25h14z" fill="'+f+'" stroke="rgba(40,30,20,.2)" stroke-width=".9"/>';
+      s+='<path d="M6 25h14l1.6 9.5v'+h+'q-8.6 3 -17.2 0V34.5z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
+      s+='<path d="M6.4 36v'+(h-10)+'" stroke="rgba(255,255,255,.26)" stroke-width="1.2" fill="none"/>';
+      s+='<path d="M19.2 36v'+(h-14)+'" stroke="rgba(0,0,0,.16)" stroke-width="1.3" fill="none"/>';
+      s+='<path d="M6.8 34.5c4 2.6 8.6 2.6 12.6.6" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
+      s+=tex;
+    }
+    return '<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+s+'</svg>';
+  }
+  function railHTML(st,list){
+    return list.map(function(g){
+      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" aria-label="'+esc(g.name)+' 자세히 보기">'+
+        '<span class="plate"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
     }).join("");
   }
   function doorsHTML(){
-    return '<div class="door l" aria-hidden="true"><div class="face out"><span class="knob"></span><span class="pane"></span></div><div class="face in"><span class="pane"></span></div></div>'+
-      '<div class="door r" aria-hidden="true"><div class="face out"><span class="knob"></span><span class="pane"></span></div><div class="face in"><span class="pane"></span></div></div>';
+    return '<div class="door l" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>'+
+      '<div class="door r" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>';
   }
   function wardrobeHTML(st){
-    return '<div class="cab" data-cab="'+st.id+'"><div class="cab-in"><div class="rod"></div><div class="wardrobe-shelf"></div>'+
-      '<div class="rail" data-rail="'+st.id+'">'+railHTML(st)+'</div><div class="foldstack"><i></i><i></i><i></i></div></div>'+doorsHTML()+'</div>';
+    var tops=st.items.filter(function(i){return i.chip!=="하의";});
+    var bottoms=st.items.filter(function(i){return i.chip==="하의";});
+    var single=!bottoms.length;
+    return '<div class="cab'+(single?" single":"")+'" data-cab="'+st.id+'">'+
+      '<div class="cab-in"><div class="innerpanel"></div><div class="ledglow"></div>'+
+        '<span class="sideline l"></span><span class="sideline r"></span><div class="led"></div>'+
+        '<div class="tier top"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,tops)+'</div></div>'+
+        (single?"":'<div class="divider"></div><div class="tier bottom"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,bottoms)+'</div></div>')+
+      '</div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function accessoryHTML(st){
     var hats=st.items.filter(function(i){return i.chip==="모자";});
@@ -775,28 +871,41 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       }).join("")+'</div>'+
       '<div class="shelfline"></div><div class="bags">'+bags.map(function(b){
         return '<button class="bagitem" data-item="'+b.id+'" data-st="'+st.id+'" aria-label="'+esc(b.name)+'">'+bagSVG(b.cut,b.color)+'</button>';
-      }).join("")+'</div><div class="sillbase"></div></div>'+doorsHTML()+'</div>';
+      }).join("")+'</div><div class="sillbase"></div></div><div class="glow"></div>'+doorsHTML()+'</div>';
+  }
+  function sockSVG(color){
+    var gid="sk"+(uid++);
+    var defs='<defs><radialGradient id="'+gid+'" cx="0.34" cy="0.28" r="0.82">'+
+      '<stop offset="0" stop-color="'+shade(color,40)+'"/><stop offset="0.55" stop-color="'+color+'"/>'+
+      '<stop offset="1" stop-color="'+shade(color,-34)+'"/></radialGradient></defs>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">'+defs+
+      '<ellipse cx="24" cy="44" rx="15" ry="3" fill="rgba(60,40,20,.22)"/>'+
+      '<circle cx="24" cy="23" r="19" fill="url(#'+gid+')"/>'+
+      '<path d="M24 6a17 17 0 0 1 0 34" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2"/>'+
+      '<path d="M24 11a12 12 0 0 1 0 24" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/>'+
+      '<path d="M24 16a7 7 0 0 1 0 14" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/>'+
+      '<ellipse cx="19" cy="16" rx="6" ry="4.5" fill="rgba(255,255,255,.28)"/></svg>';
   }
   function socksHTML(st){
     var half=Math.max(1,Math.ceil(st.items.length/2));
     var groups=[st.items.slice(0,half),st.items.slice(half)];
     function drawer(list){
-      var socks=list.map(function(x){
-        return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" role="button" aria-label="'+esc(x.name)+'" style="background:linear-gradient(160deg,'+shade(x.color,22)+','+x.color+' 55%,'+shade(x.color,-26)+')"><b>'+esc(x.name)+'</b></span>';
-      }).join("");
-      return '<div class="sdrawer"><div class="s-body">'+socks+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
+      return '<div class="sdrawer"><div class="s-body">'+list.map(function(x){
+        return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" role="button" aria-label="'+esc(x.name)+'">'+
+          '<span class="ball">'+sockSVG(x.color)+'</span><b>'+esc(x.name)+'</b></span>';
+      }).join("")+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
     }
-    return '<div class="sockbox" data-cab="'+st.id+'">'+drawer(groups[0])+drawer(groups[1])+'</div>';
+    return '<div class="sockbox" data-cab="'+st.id+'">'+drawer(groups[0])+drawer(groups[1])+'<span class="sglow"></span></div>';
   }
   function mirrorHTML(){
     return '<div class="mirrorbox" data-mirror="1"><div class="glass" id="mirrorGlass"></div><span class="mfoot"></span><span class="tag">눌러서 3D 아바타 피팅</span></div>';
   }
   function windowHTML(){
-    return '<div class="winbox" data-window="1"><div class="glass"><span class="cloud c1"></span><span class="cloud c2"></span></div>'+
+    return '<div class="winwrap"><span class="sunbeam"></span>'+
+      '<div class="winbox" data-window="1"><div class="glass"><span class="cloud c1"></span><span class="cloud c2"></span></div>'+
       '<span class="mull v"></span><span class="mull h"></span><span class="sillbar"></span>'+
-      '<span class="wchip">☀ 6° · 맑음</span></div>';
+      '<span class="wchip">☀ 6° · 맑음</span></div></div>';
   }
-
   function renderStation(st){
     var host=$("#furn-"+st.id); if(!host) return;
     var html="";
