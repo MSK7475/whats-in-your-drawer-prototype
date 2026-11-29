@@ -54,7 +54,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .floorbg::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(180deg,#f2ebe0,#e2d7c6);box-shadow:0 3px 10px rgba(90,70,45,.16)}
 
 .furn{position:absolute;left:50%;bottom:calc(68px + var(--safe-b));transform:translateX(-50%);
-  width:min(84vw,330px);height:71vh;height:71dvh;min-height:330px;animation:rise .9s var(--ease) both}
+  width:min(84vw,330px);height:71vh;height:71dvh;min-height:330px;animation:rise .9s var(--ease) both;isolation:isolate}
 .furn::after{content:"";position:absolute;left:1%;right:1%;bottom:-16px;height:30px;border-radius:50%;pointer-events:none;
   background:radial-gradient(50% 100% at 50% 26%,rgba(78,52,26,.34),rgba(78,52,26,0) 74%);filter:blur(3px);z-index:-1}
 @keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(22px) scale(.985)}}
