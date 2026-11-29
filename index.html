@@ -872,15 +872,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     }
     return 1;
   }
-  /* 옷 종류별 실루엣: 옷걸이 어깨에서 좁고, 아래로 갈수록 넓어지는 드레이프 */
+  /* 옷 종류별 실루엣: 어깨는 좁고 아래로 갈수록 넓어지는 드레이프 + 기장 차이 */
   var SIDE_GEO={
-    tee:   {top:21,hem:166,w:[2.6,4.4,6.0,7.2],hc:2.4},
-    shirt: {top:20,hem:172,w:[2.8,5.0,6.8,8.0],hc:2.6},
-    knit:  {top:20,hem:174,w:[3.0,5.6,7.4,8.8],hc:2.8},
-    hoodie:{top:21,hem:178,w:[3.2,6.4,8.4,9.8],hc:3.0},
-    jacket:{top:20,hem:186,w:[3.4,7.0,9.2,10.6],hc:2.8},
-    coat:  {top:19,hem:194,w:[3.6,7.8,10.4,11.7],hc:2.6},
-    pants: {top:26,hem:188,w:[3.2,5.0,6.6,7.6],hc:2.0}
+    tee:   {top:22,hem:150,w:[2.4,4.2,5.8,7.0],hc:2.2},
+    shirt: {top:21,hem:164,w:[2.6,4.8,6.6,8.0],hc:2.4},
+    knit:  {top:21,hem:168,w:[2.8,5.4,7.4,8.8],hc:2.6},
+    hoodie:{top:22,hem:174,w:[3.0,6.2,8.4,9.8],hc:2.8},
+    jacket:{top:21,hem:184,w:[3.2,6.8,9.2,10.6],hc:2.6},
+    coat:  {top:20,hem:196,w:[3.4,7.6,10.2,11.6],hc:2.4},
+    pants: {top:28,hem:190,w:[3.4,6.0,7.8,9.0],hc:1.8}
   };
   function sideGeo(it){
     var base=SIDE_GEO[it.cut]||SIDE_GEO.shirt;
@@ -888,21 +888,23 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(it.cut==="pants"){
       var nm=it.name||"", m=it.material||"";
       var denim=(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
-      var k=denim?1.15:(nm.indexOf("슬랙스")>=0?0.86:1.0);
+      var k=denim?1.1:(nm.indexOf("슬랙스")>=0?0.84:1.0);
       for(var i=0;i<4;i++) g.w[i]=g.w[i]*k;
     }
     return g;
   }
   function sideWidth(it){ return 2*sideGeo(it).w[3]*1.31; }
+  /* 어깨 돔 → 아래로 벌어지는 드레이프 → 굴곡진 밑단 */
   function drapeD(g){
     var c=13,t=g.top,h=g.hem,L=h-t,w=g.w;
     function n(v){return v.toFixed(2);}
-    var d="M"+n(c-w[0])+" "+t;
-    d+="C"+n(c-w[0]-0.5)+" "+n(t+L*0.18)+" "+n(c-w[1])+" "+n(t+L*0.40)+" "+n(c-w[1])+" "+n(t+L*0.58);
-    d+="C"+n(c-w[1])+" "+n(t+L*0.74)+" "+n(c-w[2])+" "+n(t+L*0.88)+" "+n(c-w[3])+" "+h;
-    d+="Q"+c+" "+n(h+g.hc)+" "+n(c+w[3])+" "+h;
-    d+="C"+n(c+w[2])+" "+n(t+L*0.88)+" "+n(c+w[1])+" "+n(t+L*0.74)+" "+n(c+w[1])+" "+n(t+L*0.58);
-    d+="C"+n(c+w[1])+" "+n(t+L*0.40)+" "+n(c+w[0]+0.5)+" "+n(t+L*0.18)+" "+n(c+w[0])+" "+t;
+    var d="M"+n(c-w[0])+" "+n(t+2.6);
+    d+="Q"+n(c)+" "+n(t-1.8)+" "+n(c+w[0])+" "+n(t+2.6);
+    d+="C"+n(c+w[0]+0.9)+" "+n(t+L*0.20)+" "+n(c+w[1])+" "+n(t+L*0.40)+" "+n(c+w[1])+" "+n(t+L*0.57);
+    d+="C"+n(c+w[1])+" "+n(t+L*0.75)+" "+n(c+w[2])+" "+n(t+L*0.89)+" "+n(c+w[3])+" "+h;
+    d+="Q"+n(c)+" "+n(h+g.hc)+" "+n(c-w[3])+" "+h;
+    d+="C"+n(c-w[2])+" "+n(t+L*0.89)+" "+n(c-w[1])+" "+n(t+L*0.75)+" "+n(c-w[1])+" "+n(t+L*0.57);
+    d+="C"+n(c-w[1])+" "+n(t+L*0.40)+" "+n(c-w[0]-0.9)+" "+n(t+L*0.20)+" "+n(c-w[0])+" "+n(t+2.6);
     return d+"Z";
   }
   function sideSVG(it){
@@ -912,93 +914,111 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var denim=isPants&&(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
     var g=sideGeo(it), d=drapeD(g);
     var t=g.top, h=g.hem, L=h-t, W=g.w[3];
-    function n(v){return (typeof v==="number")?v.toFixed(1):v;}
+    function f1(v){return v.toFixed(1);}
+    /* 뒤로 겹친 안감/뒷소매 레이어 */
+    var gb={top:t+2.5,hem:h-6,hc:g.hc,w:[g.w[0]*0.8,g.w[1]*0.9,g.w[2]*0.92,g.w[3]*0.9]};
+    var db=drapeD(gb);
     var defs='<defs>'+
-      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.3">'+
-        '<stop offset="0" stop-color="'+shade(color,34)+'"/>'+
-        '<stop offset="0.26" stop-color="'+shade(color,14)+'"/>'+
-        '<stop offset="0.55" stop-color="'+color+'"/>'+
-        '<stop offset="0.82" stop-color="'+shade(color,-14)+'"/>'+
-        '<stop offset="1" stop-color="'+shade(color,-36)+'"/>'+
+      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.28">'+
+        '<stop offset="0" stop-color="'+shade(color,38)+'"/>'+
+        '<stop offset="0.22" stop-color="'+shade(color,16)+'"/>'+
+        '<stop offset="0.52" stop-color="'+color+'"/>'+
+        '<stop offset="0.80" stop-color="'+shade(color,-16)+'"/>'+
+        '<stop offset="1" stop-color="'+shade(color,-40)+'"/>'+
       '</linearGradient>'+
       '<clipPath id="'+cpid+'"><path d="'+d+'"/></clipPath>'+
     '</defs>';
     var f='url(#'+gid+')';
-    /* 뒤로 보이는 부분 */
-    var back='';
+    var out='';
+    /* 옷걸이: 후크 + 어깨선 (옷에 가려 절반만 보임) */
+    out+='<g fill="none" stroke="#d9ccb7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
+      '<path d="M13 2.4c1.9 0 1.9 3 0 3"/>'+
+      '<path d="M13 5.4v3.4"/>'+
+      '<path d="M13 8.8C9.4 10 6.4 12.6 4.6 16.4"/>'+
+      '<path d="M13 8.8c3.6 1.2 6.6 3.8 8.4 7.6"/></g>';
     if(cut==="hoodie"){
-      back+='<path d="M'+(13-2.2)+' '+(t+1)+'c-3.6 3-4.8 7.6-3.8 11.8.9 3.8 3.3 6 6.5 6.7 1-6.6-.2-12.9-2.7-18.5z" fill="'+shade(color,-18)+'" stroke="rgba(40,30,20,.18)" stroke-width=".7"/>';
+      out+='<path d="M'+(13-2.6)+' '+(t+2)+'c-3.8 3-5.1 7.8-4 12.1 1 3.9 3.5 6.2 6.8 6.9 1.1-6.8-.2-13.2-2.8-19z" fill="'+shade(color,-16)+'" stroke="rgba(40,30,20,.16)" stroke-width=".7"/>';
     }
-    /* 실루엣 안쪽 디테일 */
+    /* 뒤 레이어 */
+    out+='<path d="'+db+'" transform="translate(-1.7 1.6)" fill="'+shade(color,-24)+'" stroke="rgba(38,28,18,.20)" stroke-width=".7"/>';
+    /* 앞 레이어 */
+    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(38,28,18,.28)" stroke-width=".85"/>';
+    /* 안쪽 음영·주름·텍스처 */
     var inn='';
-    inn+='<path d="M13 '+(t+4)+'V'+(h-5)+'" stroke="rgba(0,0,0,.06)" stroke-width="1"/>';
-    inn+='<path d="M'+(13-W*0.8).toFixed(1)+' '+(h-9)+'Q13 '+(h-1)+' '+(13+W*0.8).toFixed(1)+' '+(h-9)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.1"/>';
-    inn+='<path d="M'+(13-W*0.45).toFixed(1)+' '+(h-15)+'Q13 '+(h-8)+' '+(13+W*0.45).toFixed(1)+' '+(h-15)+'" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+    inn+='<path d="M'+f1(13-W*0.30)+' '+(t+5)+'C'+f1(13-W*0.56)+' '+f1(t+L*0.38)+' '+f1(13-W*0.24)+' '+f1(t+L*0.68)+' '+f1(13-W*0.46)+' '+(h-6)+'" stroke="rgba(0,0,0,.11)" stroke-width="2.4" fill="none"/>';
+    inn+='<path d="M'+f1(13+W*0.32)+' '+(t+7)+'C'+f1(13+W*0.56)+' '+f1(t+L*0.40)+' '+f1(13+W*0.26)+' '+f1(t+L*0.70)+' '+f1(13+W*0.48)+' '+(h-9)+'" stroke="rgba(255,255,255,.22)" stroke-width="2.2" fill="none"/>';
+    inn+='<path d="M'+f1(13-W*0.8)+' '+(h-9)+'Q13 '+(h-1)+' '+f1(13+W*0.8)+' '+(h-9)+'" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1.2"/>';
+    inn+='<path d="M'+f1(13-W*0.45)+' '+(h-16)+'Q13 '+(h-8)+' '+f1(13+W*0.45)+' '+(h-16)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
     if(m.indexOf("가죽")>=0){
-      inn+='<path d="M'+(13-W*0.5).toFixed(1)+' '+(t+10)+'L'+(13-W*0.95).toFixed(1)+' '+(h-8)+'" stroke="rgba(255,255,255,.36)" stroke-width="1.5" fill="none"/>';
-      inn+='<path d="M'+(13-W*0.2).toFixed(1)+' '+(t+12)+'L'+(13-W*0.6).toFixed(1)+' '+(h-12)+'" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';
+      inn+='<path d="M'+f1(13-W*0.5)+' '+(t+10)+'L'+f1(13-W*0.95)+' '+(h-8)+'" stroke="rgba(255,255,255,.38)" stroke-width="1.6" fill="none"/>';
+      inn+='<path d="M'+f1(13-W*0.2)+' '+(t+12)+'L'+f1(13-W*0.6)+' '+(h-12)+'" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';
     } else if(m.indexOf("울")>=0||cut==="coat"||cut==="knit"){
       for(var q=-3;q<=3;q++){
-        var xx=(13+q*W*0.26).toFixed(1);
-        inn+='<path d="M'+xx+' '+(t+6)+'q0.9 '+(L*0.22).toFixed(1)+' 0 '+(L*0.44).toFixed(1)+'q-0.9 '+(L*0.22).toFixed(1)+' 0 '+(L*0.44).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/>';
+        inn+='<path d="M'+f1(13+q*W*0.27)+' '+(t+6)+'q0.9 '+f1(L*0.22)+' 0 '+f1(L*0.44)+'q-0.9 '+f1(L*0.22)+' 0 '+f1(L*0.44)+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';
       }
     } else if(m.indexOf("면")>=0){
-      inn+='<path d="M'+(13-W*0.32).toFixed(1)+' '+(t+8)+'q1.2 '+(L*0.3).toFixed(1)+' 0 '+(L*0.6).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
-      inn+='<path d="M'+(13+W*0.24).toFixed(1)+' '+(t+10)+'q-1.1 '+(L*0.3).toFixed(1)+' 0 '+(L*0.58).toFixed(1)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1"/>';
+      inn+='<path d="M'+f1(13-W*0.4)+' '+(t+8)+'q1.2 '+f1(L*0.3)+' 0 '+f1(L*0.6)+'" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1"/>';
+      inn+='<path d="M'+f1(13+W*0.3)+' '+(t+10)+'q-1.1 '+f1(L*0.3)+' 0 '+f1(L*0.58)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1"/>';
     } else {
-      inn+='<path d="M'+(13-W*0.38).toFixed(1)+' '+(t+8)+'q1 '+(L*0.3).toFixed(1)+' 0 '+(L*0.6).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
+      inn+='<path d="M'+f1(13-W*0.42)+' '+(t+8)+'q1 '+f1(L*0.3)+' 0 '+f1(L*0.6)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
     }
-    /* 종류별 디테일 */
     var det='';
+    /* 어깨선(옷걸이에 걸린 목 부분) */
+    det+='<path d="M'+f1(13-g.w[0]*0.95)+' '+(t+3.2)+'Q13 '+(t-0.6)+' '+f1(13+g.w[0]*0.95)+' '+(t+3.2)+'" fill="none" stroke="rgba(40,30,20,.24)" stroke-width=".9"/>';
     if(cut==="shirt"||cut==="tee"){
-      det+='<path d="M'+(13-g.w[0]*0.95).toFixed(1)+' '+(t+0.4)+'q'+(g.w[0]*0.95).toFixed(1)+' 2.8 '+(g.w[0]*1.9).toFixed(1)+' 0" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>';
+      det+='<path d="M'+f1(13-g.w[0]*0.75)+' '+(t+3)+'q'+f1(g.w[0]*0.75)+' 3.2 '+f1(g.w[0]*1.5)+' 0" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>';
     }
     if(cut==="shirt"){
-      det+='<path d="M13 '+(t+1.5)+'V'+(t+14)+'" stroke="rgba(40,30,20,.16)" stroke-width=".9" fill="none"/>';
-      det+='<path d="M'+(13-W*0.92).toFixed(1)+' '+(t+L*0.64).toFixed(1)+'Q13 '+(t+L*0.68).toFixed(1)+' '+(13+W*0.92).toFixed(1)+' '+(t+L*0.64).toFixed(1)+'" fill="none" stroke="rgba(0,0,0,.09)" stroke-width=".9"/>';
+      det+='<path d="M13 '+(t+4)+'V'+(t+16)+'" stroke="rgba(40,30,20,.16)" stroke-width=".9" fill="none"/>';
+      det+='<path d="M'+f1(13-W*0.92)+' '+f1(t+L*0.66)+'Q13 '+f1(t+L*0.70)+' '+f1(13+W*0.92)+' '+f1(t+L*0.66)+'" fill="none" stroke="rgba(0,0,0,.09)" stroke-width=".9"/>';
     }
     if(cut==="knit"){
-      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-11)+'" width="'+(W*1.9).toFixed(1)+'" height="11" fill="rgba(0,0,0,.07)"/>';
-      for(var k2=0;k2<6;k2++){det+='<path d="M'+(13-W*0.9+k2*W*0.36).toFixed(1)+' '+(h-9)+'v7" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';}
+      det+='<rect x="'+f1(13-W*0.95)+'" y="'+(h-12)+'" width="'+f1(W*1.9)+'" height="12" fill="rgba(0,0,0,.07)"/>';
+      for(var k2=0;k2<6;k2++){det+='<path d="M'+f1(13-W*0.9+k2*W*0.36)+' '+(h-10)+'v8" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';}
     }
     if(cut==="hoodie"){
-      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-12)+'" width="'+(W*1.9).toFixed(1)+'" height="12" fill="rgba(0,0,0,.08)"/>';
-      for(var k3=0;k3<5;k3++){det+='<path d="M'+(13-W*0.72+k3*W*0.36).toFixed(1)+' '+(h-10)+'v8" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';}
-      det+='<path d="M'+(13-W*0.75).toFixed(1)+' '+(t+L*0.55)+'q'+(W*0.4).toFixed(1)+' 3 '+(W*0.8).toFixed(1)+' 0" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
+      det+='<rect x="'+f1(13-W*0.95)+'" y="'+(h-13)+'" width="'+f1(W*1.9)+'" height="13" fill="rgba(0,0,0,.08)"/>';
+      for(var k3=0;k3<5;k3++){det+='<path d="M'+f1(13-W*0.72+k3*W*0.36)+' '+(h-11)+'v9" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';}
+      det+='<path d="M'+f1(13-W*0.8)+' '+f1(t+L*0.58)+'q'+f1(W*0.45)+' 3.4 '+f1(W*0.9)+' 0" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
     }
     if(cut==="jacket"){
-      det+='<path d="M13 '+(t+2)+'V'+(h-3)+'" stroke="rgba(0,0,0,.14)" stroke-width="1.1" fill="none"/>';
-      det+='<rect x="'+(13-W*0.95).toFixed(1)+'" y="'+(h-10)+'" width="'+(W*1.9).toFixed(1)+'" height="10" fill="rgba(0,0,0,.09)"/>';
+      /* 패딩 퀼팅 굴곡 */
+      for(var k4=1;k4<=5;k4++){
+        var yy=t+L*(k4/6);
+        det+='<path d="M'+f1(13-W*0.98)+' '+f1(yy)+'Q13 '+f1(yy+2.6)+' '+f1(13+W*0.98)+' '+f1(yy)+'" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1.1"/>';
+        det+='<path d="M'+f1(13-W*0.98)+' '+f1(yy+1.6)+'Q13 '+f1(yy+4.2)+' '+f1(13+W*0.98)+' '+f1(yy+1.6)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.1"/>';
+      }
+      det+='<path d="M13 '+(t+4)+'V'+(h-4)+'" stroke="rgba(0,0,0,.13)" stroke-width="1.1" fill="none"/>';
     }
     if(cut==="coat"){
-      det+='<path d="M'+(13-W*0.7).toFixed(1)+' '+(t+2)+'L13 '+(t+12)+'L'+(13+W*0.7).toFixed(1)+' '+(t+2)+'" fill="none" stroke="rgba(40,30,20,.18)" stroke-width="1"/>';
-      det+='<path d="M'+(13-W).toFixed(1)+' '+(t+L*0.52).toFixed(1)+'Q13 '+(t+L*0.56).toFixed(1)+' '+(13+W).toFixed(1)+' '+(t+L*0.52).toFixed(1)+'" fill="none" stroke="rgba(40,30,20,.16)" stroke-width="1.2"/>';
-      det+='<rect x="'+(13-W).toFixed(1)+'" y="'+(t+L*0.52).toFixed(1)+'" width="'+(W*2).toFixed(1)+'" height="3.4" fill="rgba(40,30,20,.10)"/>';
+      det+='<path d="M'+f1(13-W*0.7)+' '+(t+4)+'L13 '+(t+14)+'L'+f1(13+W*0.7)+' '+(t+4)+'" fill="none" stroke="rgba(40,30,20,.18)" stroke-width="1"/>';
+      det+='<path d="M'+f1(13-W)+' '+f1(t+L*0.54)+'Q13 '+f1(t+L*0.58)+' '+f1(13+W)+' '+f1(t+L*0.54)+'" fill="none" stroke="rgba(40,30,20,.16)" stroke-width="1.2"/>';
+      det+='<rect x="'+f1(13-W)+'" y="'+f1(t+L*0.54)+'" width="'+f1(W*2)+'" height="3.4" fill="rgba(40,30,20,.10)"/>';
     }
     if(isPants){
-      det+='<rect x="'+(13-g.w[0]*1.3).toFixed(1)+'" y="'+(t-7)+'" width="'+(g.w[0]*2.6).toFixed(1)+'" height="4" rx="2" fill="'+shade(color,-25)+'" stroke="rgba(40,30,20,.22)" stroke-width=".6"/>';
-      det+='<path d="M13 '+(t+2)+'V'+(h-6)+'" stroke="rgba(0,0,0,.13)" stroke-width="1.2" fill="none"/>';
-      det+='<path d="M'+(13-W*0.9).toFixed(1)+' '+(h-15)+'h'+(W*1.8).toFixed(1)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
-      det+='<path d="M'+(13-W*0.9).toFixed(1)+' '+(h-6)+'h'+(W*1.8).toFixed(1)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.8"/>';
+      /* 바지걸이 바 + 반 접힌 두 겹 */
+      det+='<rect x="'+f1(13-g.w[0]*1.35)+'" y="'+(t-9)+'" width="'+f1(g.w[0]*2.7)+'" height="4.2" rx="2" fill="'+shade(color,-28)+'" stroke="rgba(40,30,20,.22)" stroke-width=".6"/>';
+      det+='<path d="M'+f1(13-g.w[0]*1.05)+' '+(t-4)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
+      det+='<path d="M13 '+(t+2)+'V'+(h-6)+'" stroke="rgba(0,0,0,.14)" stroke-width="1.3" fill="none"/>';
+      det+='<path d="M'+f1(13-W*0.55)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none"/>';
+      det+='<path d="M'+f1(13-W*0.9)+' '+(h-15)+'h'+f1(W*1.8)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
+      det+='<path d="M'+f1(13-W*0.9)+' '+(h-4)+'h'+f1(W*1.8)+'" stroke="rgba(0,0,0,.20)" stroke-width="2.2"/>';
       if(denim){
-        det+='<path d="M'+(13-W*0.55).toFixed(1)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.34)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
-        det+='<path d="M'+(13+W*0.5).toFixed(1)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.28)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
+        det+='<path d="M'+f1(13-W*0.62)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.34)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
+        det+='<path d="M'+f1(13+W*0.56)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.28)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
       } else {
-        det+='<path d="M'+(13-W*0.15).toFixed(1)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(0,0,0,.10)" stroke-width="1" fill="none"/>';
+        det+='<path d="M'+f1(13-W*0.18)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(0,0,0,.10)" stroke-width="1" fill="none"/>';
       }
     }
     var svg='<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs;
-    svg+='<g fill="none" stroke="#c3b39c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
-         '<path d="M13 4.5c5 0 5 7 0 7"/><path d="M13 11.5 5.5 19h15"/></g>';
-    svg+=back;
-    svg+='<path d="'+d+'" fill="'+f+'" stroke="rgba(38,28,18,.26)" stroke-width=".85"/>';
+    svg+=out;
     svg+='<g clip-path="url(#'+cpid+')">'+inn+det+'</g>';
     svg+='</svg>';
     return svg;
   }
   function railHTML(st,list){
     return list.map(function(g){
-      var bw=Math.max(24,sideWidth(g)+7);
+      var bw=Math.max(24,sideWidth(g)+8);
       return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
         '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
     }).join("");
