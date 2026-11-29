@@ -337,6 +337,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   transition:opacity .25s,transform .25s;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+@media (min-width:600px){
+  body{background:#e7ded1}
+  #app{left:50%;right:auto;width:430px;margin-left:-215px;box-shadow:0 0 0 1px rgba(120,100,75,.10),0 30px 80px rgba(60,45,30,.18)}
+  .sheet{left:50%;right:auto;width:430px;margin-left:-215px}
+}
 @media (max-height:700px){
   .furn{height:66vh;bottom:calc(64px + var(--safe-b))}
   .furn.outer{height:68vh}
