@@ -78,8 +78,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .door .face.out .pane{position:absolute;inset:7% 12%;border-radius:2px;
   background:repeating-linear-gradient(93deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.035) 2px 8px);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);opacity:.75}
-.door .face.in{transform:rotateY(180deg);background:linear-gradient(200deg,#f7f2e8,#eee5d6);box-shadow:inset 0 0 0 1px rgba(120,95,70,.16)}
-.door .face.in .pane{position:absolute;inset:6% 10%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(120,95,70,.13);background:rgba(255,255,255,.34)}
+.door .face.in{transform:rotateY(180deg);background:linear-gradient(200deg,color-mix(in srgb,var(--w) 78%,#fff),var(--w-d));box-shadow:inset 0 0 0 1px rgba(60,40,20,.18)}
+.door .face.in .pane{position:absolute;inset:6% 10%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(60,40,20,.16);background:rgba(255,255,255,.10)}
 .knob{position:absolute;top:50%;width:9px;height:26px;margin-top:-13px;border-radius:4px;background:linear-gradient(90deg,var(--handle),rgba(255,255,255,.25));box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
@@ -96,6 +96,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wardrobe-shelf{position:absolute;left:3%;right:3%;top:66%;height:6px;border-radius:2px;
   background:linear-gradient(180deg,#f4ecd9,#e2d6c0);box-shadow:0 3px 6px rgba(120,95,70,.20)}
 .wardrobe-shelf::after{content:"";position:absolute;left:4%;right:4%;top:6px;height:12px;background:linear-gradient(180deg,rgba(120,95,70,.12),rgba(120,95,70,0))}
+.foldstack{position:absolute;left:8%;right:8%;top:calc(66% + 12px);display:flex;gap:4%;align-items:flex-start}
+.foldstack i{flex:1 1 0;height:16px;border-radius:3px;background:linear-gradient(180deg,#dfe3e2,#b9c4c6);box-shadow:0 1px 2px rgba(90,70,45,.18)}
+.foldstack i:nth-child(2){background:linear-gradient(180deg,#e6dccb,#cabda6)}
+.foldstack i:nth-child(3){background:linear-gradient(180deg,#cfd8cd,#aab8a8)}
 
 /* garment art */
 .garment{position:relative;flex:0 0 clamp(66px,20vw,96px);height:100%;scroll-snap-align:center;transition:transform .26s cubic-bezier(.2,.8,.3,1);touch-action:pan-x}
@@ -207,8 +211,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   padding:9px 15px;border-radius:999px;background:rgba(255,252,246,.9);border:1px solid rgba(120,100,75,.16);
   box-shadow:0 6px 16px rgba(80,60,35,.12);font-size:12px;color:#6b6157;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s}
-.vnav.down{bottom:calc(66px + var(--safe-b))}
-.vnav.up{bottom:calc(66px + var(--safe-b));top:auto}
+.vnav.down{bottom:calc(66px + var(--safe-b));top:calc(var(--safe-t) + 92px);bottom:auto}
+.vnav.up{bottom:auto;top:calc(var(--safe-t) + 92px)}
 .vnav svg{width:13px;height:13px}
 .vnav.hide{opacity:0;pointer-events:none}
 
@@ -348,7 +352,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .sheet{left:50%;right:auto;width:430px;margin-left:-215px}
 }
 @media (max-height:700px){
-  .furn{height:66vh;bottom:calc(64px + var(--safe-b))}
+  .furn{height:68vh;bottom:calc(64px + var(--safe-b))}
   .furn.outer{height:68vh}
   .furn.acc{height:50vh}
   .furn.socks{height:42vh}
@@ -714,7 +718,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function wardrobeHTML(st){
     return '<div class="cab" data-cab="'+st.id+'"><div class="cab-in"><div class="rod"></div><div class="wardrobe-shelf"></div>'+
-      '<div class="rail" data-rail="'+st.id+'">'+railHTML(st)+'</div></div>'+doorsHTML()+'</div>';
+      '<div class="rail" data-rail="'+st.id+'">'+railHTML(st)+'</div><div class="foldstack"><i></i><i></i><i></i></div></div>'+doorsHTML()+'</div>';
   }
   function accessoryHTML(st){
     var hats=st.items.filter(function(i){return i.chip==="모자";});
