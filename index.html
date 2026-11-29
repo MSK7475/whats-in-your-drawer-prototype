@@ -586,7 +586,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       {id:"b3",name:"스트라이프 니트",chip:"상의",cut:"knit",color:"#d7cfbe",model:"유니클로 램스울 크루넥",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:5,limit:8},
       {id:"p1",name:"데님 팬츠",chip:"하의",cut:"pants",color:"#4a5a6a",model:"리바이스 501 오리지널",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",wears:9,limit:12},
       {id:"p2",name:"블랙 슬랙스",chip:"하의",cut:"pants",color:"#33343a",model:"COS 테이퍼드 슬랙스",material:"폴리 68% · 레이온 28%",wash:"드라이클리닝 권장",wears:5,limit:10},
-      {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"무인양품 헤비웨이트 티",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10}
+      {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"무인양품 헤비웨이트 티",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10},
+      {id:"b5",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"유니클로 램스울 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:4,limit:8},
+      {id:"b6",name:"그레이 맨투맨",chip:"상의",cut:"hoodie",color:"#9a9a95",model:"챔피온 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:6,limit:10},
+      {id:"b7",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8}
     ]},
     {id:"outer",type:"wardrobe",title:"외투 옷장",sub:"아우터",state:"closed",items:[
       {id:"o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#8d7c60",model:"COS 울 블렌드 싱글 코트",material:"울 70% · 나일론 30%",wash:"드라이클리닝 전용",wears:12,limit:15},
@@ -824,17 +827,22 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
        '<path d="M13 4.5c5 0 5 7 0 7"/><path d="M13 11.5 5.5 19h15"/></g>';
     if(cut==="pants"){
       s+='<rect x="6.5" y="17.5" width="13" height="4" rx="1.6" fill="#cdbca4" stroke="rgba(40,30,20,.2)" stroke-width=".6"/>';
-      s+='<path d="M7.5 21.5h11l1.2 9v102q-7.2 2.4 -14.4 0V30.5z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
+      s+='<path d="M7 21.5h11c2 4 2 9 .8 14v96q-6.3 2.4 -12.6 0v-96c-1.2-5-1.2-10 .8-14z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
       s+='<path d="M7.6 24h11" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>';
-      s+='<path d="M9.5 32v96" stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none"/>';
+      s+='<path d="M9.4 32v94" stroke="rgba(255,255,255,.20)" stroke-width="1" fill="none"/>';
+      s+='<path d="M17 32v94" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
     } else {
       var long = cut==="coat";
-      var h = long?176:150;
-      s+='<path d="M13 18.5 6 25h14z" fill="'+f+'" stroke="rgba(40,30,20,.2)" stroke-width=".9"/>';
-      s+='<path d="M6 25h14l1.6 9.5v'+h+'q-8.6 3 -17.2 0V34.5z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
-      s+='<path d="M6.4 36v'+(h-10)+'" stroke="rgba(255,255,255,.26)" stroke-width="1.2" fill="none"/>';
-      s+='<path d="M19.2 36v'+(h-14)+'" stroke="rgba(0,0,0,.16)" stroke-width="1.3" fill="none"/>';
-      s+='<path d="M6.8 34.5c4 2.6 8.6 2.6 12.6.6" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
+      var h = long?168:140;
+      s+='<path d="M13 18.5 5.8 25.5h14.4z" fill="'+f+'" stroke="rgba(40,30,20,.2)" stroke-width=".9"/>';
+      /* 어깨 곡선 → 허리 → 밑단 */
+      s+='<path d="M5.8 25.5c-1.8 5-1.8 12 0 18v'+h+'q7.6 3.2 14.4 0v-'+h+'c1.8-6 1.8-13 0-18z" fill="'+f+'" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
+      /* 소매 실루엣 */
+      s+='<path d="M5.6 32c-1.2 6-1.2 14 0 20v34" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/>';
+      s+='<path d="M7.2 34v'+(h-10)+'" stroke="rgba(255,255,255,.28)" stroke-width="1.2" fill="none"/>';
+      s+='<path d="M18.6 34v'+(h-12)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.3" fill="none"/>';
+      s+='<path d="M6.4 30.5c4.4 2.4 8.8 2.4 12.8.4" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>';
+      s+='<path d="M6 120c4 2 8 2 12 .6" stroke="rgba(0,0,0,.08)" stroke-width="1" fill="none"/>';
       s+=tex;
     }
     return '<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+s+'</svg>';
