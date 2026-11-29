@@ -37,10 +37,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #app{position:fixed;inset:0;overflow:hidden}
 
-/* ---------- stage / grid ---------- */
-.stage{position:absolute;inset:0;overflow:hidden}
-.grid{position:absolute;inset:0;transition:transform .64s var(--ease);will-change:transform}
-.station{position:absolute;left:0;top:0;width:100%;height:100%;transform:translate(calc(var(--c,0) * 100%),calc(var(--r,0) * 100%));overflow:hidden}
+/* ---------- stage / grid (native scroll-snap) ---------- */
+.stage{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  scroll-snap-type:both mandatory;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.grid{position:relative;width:500%;height:200%}
+.station{position:absolute;width:20%;height:50%;overflow:hidden;scroll-snap-align:start}
 .wallbg{position:absolute;inset:0;background:linear-gradient(180deg,#fcfaf5 0%,var(--wall) 44%,var(--wall-2) 100%)}
 .wallbg::before{content:"";position:absolute;inset:0;background:radial-gradient(115% 68% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%)}
 .wallbg::after{content:"";position:absolute;left:50%;top:2%;width:135%;height:80%;transform:translateX(-50%);pointer-events:none;
@@ -52,19 +54,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .floorbg::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(180deg,#f2ebe0,#e2d7c6);box-shadow:0 3px 10px rgba(90,70,45,.16)}
 
 .furn{position:absolute;left:50%;bottom:calc(74px + var(--safe-b));transform:translateX(-50%);
-  width:min(84vw,330px);height:71vh;min-height:330px;perspective:1250px;perspective-origin:50% 44%;
-  filter:drop-shadow(0 30px 26px rgba(70,50,30,.18));animation:rise .9s var(--ease) both}
+  width:min(84vw,330px);height:71vh;height:71dvh;min-height:330px;perspective:1400px;perspective-origin:50% 48%;animation:rise .9s var(--ease) both}
 .furn::after{content:"";position:absolute;left:1%;right:1%;bottom:-16px;height:30px;border-radius:50%;pointer-events:none;
   background:radial-gradient(50% 100% at 50% 26%,rgba(78,52,26,.34),rgba(78,52,26,0) 74%);filter:blur(3px);z-index:-1}
 @keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(22px) scale(.985)}}
-.furn.outer{width:min(74vw,300px);height:73vh;min-height:340px}
-.furn.acc{width:min(84vw,350px);height:54vh;min-height:280px}
-.furn.socks{width:min(88vw,380px);height:46vh;min-height:250px}
-.furn.mirror{width:min(52vw,196px);height:71vh;min-height:330px}
-.furn.window{width:min(82vw,330px);height:47vh;min-height:240px}
+.furn.outer{width:min(74vw,300px);height:73vh;height:73dvh;min-height:340px}
+.furn.acc{width:min(84vw,350px);height:54vh;height:54dvh;min-height:280px}
+.furn.socks{width:min(88vw,380px);height:46vh;height:46dvh;min-height:250px}
+.furn.mirror{width:min(52vw,196px);height:71vh;height:71dvh;min-height:330px}
+.furn.window{width:min(82vw,330px);height:47vh;height:47dvh;min-height:240px}
 
 /* ---------- cabinet ---------- */
-.cab{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cab{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cab-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;
   background:linear-gradient(180deg,var(--inner) 0%,#fdfaf4 52%,var(--inner-2) 100%);
   box-shadow:inset 0 0 0 1px rgba(120,95,70,.20),inset 0 14px 30px rgba(140,110,80,.18),inset 0 -22px 34px rgba(140,110,80,.14)}
@@ -95,10 +96,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
-.cab.ajar .door.l{transform:rotateY(-14deg)}
-.cab.ajar .door.r{transform:rotateY(14deg)}
-.cab.open .door.l{transform:rotateY(-105deg)}
-.cab.open .door.r{transform:rotateY(105deg)}
+.cab.ajar .door.l{transform:rotateY(-13deg)}
+.cab.ajar .door.r{transform:rotateY(13deg)}
+.cab.open .door.l{transform:rotateY(-78deg)}
+.cab.open .door.r{transform:rotateY(78deg)}
 
 .cab::before{content:"";position:absolute;left:-1.5%;right:-1.5%;top:-1.2%;height:1.8%;border-radius:3px 3px 0 0;
   background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:0 3px 6px rgba(60,40,20,.22),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -168,7 +169,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sock.sel{outline:2px solid var(--accent);outline-offset:1px}
 
 /* ---------- mirror ---------- */
-.mirrorbox{position:relative;width:100%;height:100%;border-radius:110px 110px 6px 6px;padding:5px;
+.mirrorbox{position:relative;width:100%;height:100%;border-radius:110px 110px 6px 6px;padding:5px;cursor:pointer;
   background:linear-gradient(100deg,#bfc0c6 0%,#f7f7f9 26%,#c9cbd0 52%,#adaeb5 68%,#eceef1 86%,#b6b8be 100%);
   box-shadow:0 22px 34px -18px rgba(60,50,40,.55),inset 0 0 0 1px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 3px rgba(0,0,0,.25);
   transition:transform .55s var(--spring)}
@@ -189,7 +190,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:rgba(255,255,255,.74);padding:5px 10px;border-radius:999px;white-space:nowrap;z-index:3}
 
 /* ---------- window ---------- */
-.winbox{position:relative;width:100%;height:100%;border-radius:3px;padding:8px;background:linear-gradient(150deg,#fdfbf7,#e6dccb);box-shadow:0 20px 28px -16px rgba(80,60,35,.5),inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7)}
+.winbox{position:relative;width:100%;height:100%;border-radius:3px;padding:8px;cursor:pointer;background:linear-gradient(150deg,#fdfbf7,#e6dccb);box-shadow:0 20px 28px -16px rgba(80,60,35,.5),inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7)}
 .winbox::before{content:"";position:absolute;inset:0;border-radius:3px;background-image:var(--grain);background-size:160px 320px;mix-blend-mode:overlay;opacity:.3;pointer-events:none}
 .winbox .glass{position:absolute;inset:8px;border-radius:2px;overflow:hidden;background:linear-gradient(172deg,#cfe6f3 0%,#eaf3f8 46%,#dbeaf2 100%);
   box-shadow:inset 0 0 26px rgba(120,150,170,.34),inset 0 2px 0 rgba(255,255,255,.85);transition:transform .55s var(--spring)}
@@ -229,12 +230,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .arrow.l{left:10px;top:50%;margin-top:-21px}
 .arrow.r{right:10px;top:50%;margin-top:-21px}
 .arrow.hide{opacity:0;pointer-events:none}
-.vnav{position:absolute;left:50%;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:7px;
-  padding:9px 15px;border-radius:999px;background:rgba(255,252,246,.9);border:1px solid rgba(120,100,75,.16);
-  box-shadow:0 6px 16px rgba(80,60,35,.12);font-size:12px;color:#6b6157;
+.vnav{position:absolute;left:50%;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  padding:7px 13px;border-radius:999px;background:rgba(255,252,246,.72);border:1px solid rgba(120,100,75,.12);
+  box-shadow:0 4px 12px rgba(80,60,35,.08);font-size:11.5px;color:#8d8378;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s}
-.vnav.down{bottom:calc(66px + var(--safe-b));top:calc(var(--safe-t) + 92px);bottom:auto}
-.vnav.up{bottom:auto;top:calc(var(--safe-t) + 92px)}
+.vnav.down{top:calc(var(--safe-t) + 54px);bottom:auto}
+.vnav.up{top:calc(var(--safe-t) + 54px);bottom:auto}
 .vnav svg{width:13px;height:13px}
 .vnav.hide{opacity:0;pointer-events:none}
 
@@ -253,8 +254,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .add.on{opacity:1;pointer-events:auto;transform:none}
 .add.behind{opacity:0;pointer-events:none;transform:translateY(8px)}
 .add .plus{font-size:15px;line-height:1;margin-top:-1px}
-.taphint{position:absolute;left:50%;top:calc(var(--safe-t) + 50px);transform:translateX(-50%);z-index:19;
-  font-size:11.5px;color:#a2988c;white-space:nowrap;transition:opacity .3s}
+.taphint{position:absolute;left:50%;bottom:calc(64px + var(--safe-b));transform:translateX(-50%);z-index:19;
+  font-size:11px;color:#a2988c;white-space:nowrap;transition:opacity .4s;pointer-events:none;background:rgba(252,249,243,.72);padding:3px 10px;border-radius:999px}
 
 /* ---------- card ---------- */
 .gcard{position:absolute;left:0;right:0;bottom:0;z-index:30;transform:translateY(112%);transition:transform .5s var(--spring);
@@ -387,12 +388,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <div id="app">
   <div class="stage" id="stage">
     <div class="grid" id="grid">
-      <section class="station" data-id="basic" style="--c:0;--r:0"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
-      <section class="station" data-id="outer" style="--c:1;--r:0"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
-      <section class="station" data-id="acc" style="--c:2;--r:0"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
-      <section class="station" data-id="mirror" style="--c:3;--r:0"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
-      <section class="station" data-id="window" style="--c:4;--r:0"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
-      <section class="station" data-id="socks" style="--c:0;--r:1"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
+      <section class="station" data-id="basic" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
+      <section class="station" data-id="outer" style="left:20%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
+      <section class="station" data-id="acc" style="left:40%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
+      <section class="station" data-id="mirror" style="left:60%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
+      <section class="station" data-id="window" style="left:80%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
+      <section class="station" data-id="socks" style="left:0%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
     </div>
   </div>
 
@@ -501,6 +502,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   var $=function(s,r){return (r||document).querySelector(s);};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  var stageEl=$("#stage");
 
   function shade(hex,amt){
     var n=parseInt(hex.slice(1),16);
@@ -830,18 +832,33 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     else targetCol=Math.max(0,Math.min(4,targetCol));
     if(targetCol===state.col&&targetRow===state.row) return;
     closeCard();
+    stageEl.scrollTo({left:targetCol*stageEl.clientWidth,top:targetRow*stageEl.clientHeight,behavior:"smooth"});
+  }
+  function arriveAt(c,r){
+    if(c===state.col&&r===state.row) return;
     var leaving=currentStation();
     if(leaving&&leaving.state==="open"){leaving.state="closed";applyState(leaving);}
-    state.col=targetCol; state.row=targetRow;
-    $("#grid").style.transform="translate("+(-state.col*100)+"%,"+(-state.row*100)+"%)";
-    setTitle(); updateArm();
+    state.col=c; state.row=r;
+    closeCard();
     var st=currentStation();
-    setTimeout(function(){
-      if(st.state!=="open"){st.state="ajar";applyState(st);}
-      woodKnock(false);
-      setTitle(); updateArm();
-    },170);
+    if(st.state!=="open"){st.state="ajar";applyState(st);}
+    woodKnock(false);
+    setTitle(); updateArm();
   }
+  var scrollT=null;
+  stageEl.addEventListener("scroll",function(){
+    if(scrollT) clearTimeout(scrollT);
+    scrollT=setTimeout(function(){
+      var w=stageEl.clientWidth, h=stageEl.clientHeight;
+      var c=Math.max(0,Math.min(4,Math.round(stageEl.scrollLeft/w)));
+      var r=Math.max(0,Math.min(1,Math.round(stageEl.scrollTop/h)));
+      var tx=c*w, ty=r*h;
+      if(Math.abs(stageEl.scrollLeft-tx)>3||Math.abs(stageEl.scrollTop-ty)>3){
+        stageEl.scrollTo({left:tx,top:ty,behavior:"smooth"});
+      }
+      arriveAt(c,r);
+    },110);
+  },{passive:true});
   function nextH(dir){if(state.row===1)return; go(state.col+dir,0);}
   function nextV(dir){
     if(dir>0){if(state.row===0&&state.col===0)go(0,1);}
@@ -1040,28 +1057,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     src.connect(bp); bp.connect(ng); ng.connect(ctx.destination); src.start(t);
   }
 
-  /* ================= gestures ================= */
-  var startPt=null, suppressClick=false, suppressT=0;
-  function startGesture(x,y,target){
-    startPt={x:x,y:y,onRail:!!(target&&target.closest&&target.closest(".rail")),t:Date.now()};
-  }
-  function endGesture(x,y){
-    if(!startPt) return;
-    var dx=x-startPt.x, dy=y-startPt.y, onRail=startPt.onRail;
-    startPt=null;
-    if(Math.abs(dx)<46&&Math.abs(dy)<46) return;
-    if(onRail&&Math.abs(dx)>Math.abs(dy)) return;
-    suppressClick=true; clearTimeout(suppressT);
-    suppressT=setTimeout(function(){suppressClick=false;},420);
-    if(Math.abs(dx)>=Math.abs(dy)) nextH(dx<0?1:-1);
-    else nextV(dy>0?1:-1);
-  }
-  var stage=$("#stage");
-  stage.addEventListener("touchstart",function(e){var t=e.touches[0];startGesture(t.clientX,t.clientY,e.target);audio();},{passive:true});
-  stage.addEventListener("touchend",function(e){var t=e.changedTouches[0];endGesture(t.clientX,t.clientY);},{passive:true});
-  stage.addEventListener("mousedown",function(e){if(e.button!==0)return;startGesture(e.clientX,e.clientY,e.target);audio();});
-  stage.addEventListener("mouseup",function(e){endGesture(e.clientX,e.clientY);});
-
+  /* ================= scroll / gestures ================= */
+  var suppressClick=false;
   document.addEventListener("keydown",function(e){
     if(e.key==="ArrowRight"){nextH(1);e.preventDefault();}
     else if(e.key==="ArrowLeft"){nextH(-1);e.preventDefault();}
