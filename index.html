@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(22px) scale(.985)}}
 .furn.outer{width:min(74vw,300px);height:73vh;height:73dvh;min-height:340px}
 .furn.acc{width:min(84vw,350px);height:54vh;height:54dvh;min-height:280px}
-.furn.socks{width:min(88vw,380px);height:46vh;height:46dvh;min-height:250px}
+.furn.socks{width:min(90vw,390px);height:52vh;height:52dvh;min-height:280px}
 .furn.mirror{width:min(52vw,196px);height:71vh;height:71dvh;min-height:330px}
 .furn.window{width:min(82vw,330px);height:47vh;height:47dvh;min-height:240px}
 
@@ -110,11 +110,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rail::-webkit-scrollbar{display:none}
 
 /* 걸린 옷: 기본은 세로 옆면, 탭하면 정면으로 돌아 꺼내짐 (2D 크로스페이드) */
-.garment{position:relative;flex:0 0 30px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
-.garment .plate{position:absolute;left:50%;top:0;width:30px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
+.garment{position:relative;flex:0 0 34px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
+.garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
 .garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
   transition:opacity .36s ease,transform .55s var(--spring)}
-.garment .pside svg{width:27px;height:100%;overflow:visible}
+.garment .pside svg{width:31px;height:100%;overflow:visible}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
 .garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible}
 .garment.sel{z-index:9}
@@ -185,7 +185,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:linear-gradient(170deg,color-mix(in srgb,var(--w) 86%,#fff),var(--w) 56%,var(--w-d));
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.18);
   transition:transform .55s var(--spring)}
-.sdrawer .s-front::before{content:"";position:absolute;inset:0;border-radius:2px;background-image:var(--grain);background-size:160px 320px;opacity:.10;pointer-events:none}
+.sdrawer .s-front::before{content:"";position:absolute;inset:0;border-radius:2px;background-image:var(--grain);background-size:120px 240px;opacity:.045;pointer-events:none}
 .sdrawer .s-front .knob{position:absolute;left:50%;top:7px;margin:0;transform:translateX(-50%);width:16%;max-width:18px;height:4px}
 .sdrawer .s-front .pane{position:absolute;inset:16% 8% 9%;border-radius:2px;
   background:repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.03) 2px 8px);opacity:.7}
@@ -932,7 +932,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   function setTitle(){
     var st=currentStation();
     $("#stName").textContent=st.title;
-    $("#stIdx").textContent=state.row===1?"↓ "+st.sub:(state.col+1)+" / 5";
+    $("#stIdx").textContent=state.row===1?st.sub:(state.col+1)+" / 5";
     $("#dots").innerHTML=H_IDS.map(function(id,i){
       return '<i class="'+(state.row===0&&i===state.col?"on":"")+'"></i>';
     }).join("");
