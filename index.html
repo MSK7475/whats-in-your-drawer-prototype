@@ -130,7 +130,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 
 /* 옷장 문 (자체 perspective 한 겹만, preserve-3d 없음) */
-.door{position:absolute;top:0;bottom:0;width:50.4%;z-index:7;cursor:pointer;transform-origin:center;
+.door{position:absolute;top:0;bottom:0;width:50.4%;z-index:7;cursor:pointer;transform-origin:center;border-radius:2px;
   transition:transform .9s cubic-bezier(.22,.86,.24,1.03);will-change:transform}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
@@ -145,8 +145,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35)}
 .door.l .knob{right:9px}
 .door.r .knob{left:9px}
-.cab.ajar .door.l{transform:perspective(900px) rotateY(-2.6deg)}
-.cab.ajar .door.r{transform:perspective(900px) rotateY(2.6deg)}
+.cab.ajar .door.l{transform:scaleX(.982)}
+.cab.ajar .door.r{transform:scaleX(.982)}
 .glow{position:absolute;inset:-4%;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;border-radius:6px;
   background:radial-gradient(58% 58% at 50% 50%,rgba(255,248,226,.30),rgba(255,248,226,0) 72%);filter:blur(3px)}
 .glow::before{content:"";position:absolute;left:50%;top:1.5%;bottom:1.5%;width:8px;margin-left:-4px;border-radius:4px;
@@ -156,8 +156,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cab.ajar .glow{opacity:1;animation:glowleak 2.6s ease-in-out infinite}
 .cab.open .glow{opacity:0}
 @keyframes glowleak{0%,100%{opacity:.72}50%{opacity:1}}
-.cab.open .door.l{transform:perspective(900px) rotateY(-88deg)}
-.cab.open .door.r{transform:perspective(900px) rotateY(88deg)}
+.cab.open .door.l{transform:scaleX(.035)}
+.cab.open .door.r{transform:scaleX(.035)}
 
 /* ---------- accessory ---------- */
 .acc-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .34s ease;background:linear-gradient(180deg,var(--inner),var(--inner-2));
