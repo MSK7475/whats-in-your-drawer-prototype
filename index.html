@@ -373,13 +373,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .selstage.on .selinner{opacity:1;transform:none}
 .selstage svg{height:100%;width:auto;max-width:78vw;overflow:visible;filter:drop-shadow(0 14px 20px rgba(70,50,30,.20))}
 /* 꺼낸 옷 실물 상품 사진 카드 */
-.selstage .pcard{height:100%;max-height:100%;aspect-ratio:3/4;max-width:74vw;border-radius:26px;
+.selstage .pcard{height:100%;max-height:100%;aspect-ratio:3/4;max-width:min(74vw,300px);border-radius:26px;
   background:radial-gradient(120% 90% at 50% 8%,#fffefb 0%,#f9f3e8 55%,#eee3d1 100%);
   box-shadow:0 22px 42px -22px rgba(60,45,30,.45),inset 0 0 0 1px rgba(120,100,75,.10);
   padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .selstage .pcard img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
   border-radius:14px;display:block;filter:drop-shadow(0 12px 16px rgba(95,70,45,.22))}
-.selstage .pcard.wide{aspect-ratio:5/4;max-width:88vw}
+.selstage .pcard.wide{aspect-ratio:5/4;max-width:min(88vw,372px)}
 
 /* ---------- ask ---------- */
 .ask{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);z-index:80;width:min(78vw,300px);
