@@ -85,7 +85,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:radial-gradient(70% 100% at 50% 0%,rgba(255,240,205,.85),rgba(255,240,205,0) 70%)}
 
 /* 층(2층 옷 / 1층 바지) */
-.tier{position:absolute;left:0;right:0;z-index:3}
+.tier{position:absolute;left:0;right:0;z-index:3;pointer-events:auto}
+.tier .rail,.tier .garment{pointer-events:auto}
 .tier.top{top:6%;height:42%}
 .tier.bottom{top:51%;height:43%}
 .cab.single .tier.top{height:86%}
