@@ -343,6 +343,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .gcard h2{margin:0;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
 .gcard h2 .chip{font-size:10px;font-weight:600;letter-spacing:.04em;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:3px 8px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 2px;font-size:12.5px}
+.gcard .gpic{display:none;margin:9px 0 0;height:94px;border-radius:16px;overflow:hidden;align-items:center;justify-content:center;
+  background:radial-gradient(120% 130% at 50% 0%,#fffdf8 0%,#f4ede0 60%,#ebdfcc 100%);
+  box-shadow:inset 0 0 0 1px rgba(120,100,75,.09)}
+.gcard.hasPhoto .gpic{display:flex}
+.gcard .gpic img{max-height:86px;max-width:46%;object-fit:contain;display:block;
+  filter:drop-shadow(0 6px 10px rgba(70,50,30,.16))}
 .meta dt{color:#9b9187;font-size:11.5px}
 .meta dd{margin:0;color:#3f382f}
 .wear{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 11px;border-radius:10px;background:#f6efe3;font-size:12px;color:#6c6152}
@@ -367,6 +373,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   transition:opacity .3s ease,transform .52s var(--spring)}
 .selstage.on .selinner{opacity:1;transform:none}
 .selstage svg{height:100%;width:auto;max-width:78vw;overflow:visible;filter:drop-shadow(0 14px 20px rgba(70,50,30,.20))}
+/* 꺼낸 옷 실물 상품 사진 카드 */
+.selstage .pcard{height:100%;max-height:100%;aspect-ratio:3/4;max-width:74vw;border-radius:26px;
+  background:radial-gradient(120% 88% at 50% 0%,#fffdf8 0%,#f5eee2 58%,#ebe1d1 100%);
+  box-shadow:0 22px 42px -22px rgba(60,45,30,.45),inset 0 0 0 1px rgba(120,100,75,.10);
+  padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.selstage .pcard img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  border-radius:18px;display:block;filter:drop-shadow(0 10px 16px rgba(70,50,30,.16))}
 
 /* ---------- ask ---------- */
 .ask{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);z-index:80;width:min(78vw,300px);
@@ -506,6 +519,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   <aside class="gcard" id="gcard" aria-live="polite">
     <div class="grip"></div>
     <h2 id="gcName">—</h2>
+    <div class="gpic"><img alt="" decoding="async"></div>
     <dl class="meta">
       <dt>모델명</dt><dd id="gcModel">—</dd>
       <dt>재질</dt><dd id="gcMat">—</dd>
@@ -517,7 +531,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.2</span>
+    <span class="v">버전 v0.3</span>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       설정
@@ -553,7 +567,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
     <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.2</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.2</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.3</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.3</span></div></div>
     </div>
   </section>
 
@@ -612,33 +626,33 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* ================= data ================= */
   var STATIONS=[
     {id:"basic",type:"wardrobe",title:"기본 옷장",sub:"옷걸이 · 상의와 바지",state:"closed",items:[
-      {id:"b1",name:"옥스퍼드 셔츠",chip:"상의",cut:"shirt",color:"#f0e9dc",model:"무인양품 옥스퍼드 셔츠",material:"면 100%",wash:"찬물 단독 세탁 · 건조기 금지",wears:3,limit:6},
-      {id:"b2",name:"기모 후드",chip:"상의",cut:"hoodie",color:"#3f4757",model:"챔피온 리버스위브 후드",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제 · 뒤집어 세탁",wears:7,limit:10},
-      {id:"b3",name:"스트라이프 니트",chip:"상의",cut:"knit",color:"#d7cfbe",model:"유니클로 램스울 크루넥",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:5,limit:8},
-      {id:"p1",name:"데님 팬츠",chip:"하의",cut:"pants",color:"#4a5a6a",model:"리바이스 501 오리지널",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",wears:9,limit:12},
-      {id:"p2",name:"블랙 슬랙스",chip:"하의",cut:"pants",color:"#33343a",model:"COS 테이퍼드 슬랙스",material:"폴리 68% · 레이온 28%",wash:"드라이클리닝 권장",wears:5,limit:10},
-      {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"무인양품 헤비웨이트 티",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10},
-      {id:"b5",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"유니클로 램스울 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:4,limit:8},
+      {id:"b1",name:"옥스퍼드 셔츠",chip:"상의",cut:"shirt",color:"#f0e9dc",model:"무인양품 워싱 옥스포드 버튼다운 셔츠",material:"면 100%",wash:"찬물 단독 세탁 · 건조기 금지",wears:3,limit:6,photo:"assets/clothes/muji_shirt.jpg"},
+      {id:"b2",name:"기모 후드",chip:"상의",cut:"hoodie",color:"#6f7378",model:"무인양품 안감 기모 스웨트 집업 후디",material:"면 68% · 폴리 32%",wash:"30℃ 중성세제 · 뒤집어 세탁",wears:7,limit:10,photo:"assets/clothes/muji_hoodie.jpg"},
+      {id:"b3",name:"차콜 니트",chip:"상의",cut:"knit",color:"#4a4a4c",model:"무인양품 워셔블 울 미들 게이지 크루넥 스웨터",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:5,limit:8,photo:"assets/clothes/muji_knit.jpg"},
+      {id:"p1",name:"데님 팬츠",chip:"하의",cut:"pants",color:"#6f8bab",model:"리바이스 501 오리지널 진",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",wears:9,limit:12,photo:"assets/clothes/levi_denim.jpg"},
+      {id:"p2",name:"블랙 슬랙스",chip:"하의",cut:"pants",color:"#33343a",model:"무인양품 건조가 빠른 원턱 와이드 팬츠",material:"폴리 66% · 레이온 28% · 폴리우레탄 6%",wash:"드라이클리닝 권장",wears:5,limit:10,photo:"assets/clothes/muji_slacks.jpg"},
+      {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"무인양품 남성 산뜻한 면 크루넥 티셔츠",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10,photo:"assets/clothes/muji_tee.jpg"},
+      {id:"b5",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"무인양품 워셔블 울 미들 게이지 V넥 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:4,limit:8,photo:"assets/clothes/muji_cardigan.jpg"},
       {id:"b6",name:"그레이 맨투맨",chip:"상의",cut:"hoodie",color:"#9a9a95",model:"챔피온 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:6,limit:10},
       {id:"b7",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8}
     ]},
     {id:"outer",type:"wardrobe",title:"외투 옷장",sub:"아우터",state:"closed",items:[
-      {id:"o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#8d7c60",model:"COS 울 블렌드 싱글 코트",material:"울 70% · 나일론 30%",wash:"드라이클리닝 전용",wears:12,limit:15},
+      {id:"o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#35343a",model:"무인양품 캐시미어 혼방 이중 편직 스텐 칼라 코트",material:"캐시미어 혼방 이중 편직",wash:"드라이클리닝 전용",wears:12,limit:15,photo:"assets/clothes/muji_coat.jpg"},
       {id:"o2",name:"바람막이",chip:"아우터",cut:"jacket",color:"#6d7c6a",model:"노스페이스 플라이하이커",material:"나일론 100%",wash:"30℃ 손세탁 · 그늘 건조",wears:2,limit:6},
-      {id:"o3",name:"경량 패딩",chip:"아우터",cut:"jacket",color:"#2f333a",model:"유니클로 울트라라이트 다운",material:"나일론 100% · 덕다운 90%",wash:"중성세제 단독 세탁",wears:4,limit:8}
+      {id:"o3",name:"경량 패딩",chip:"아우터",cut:"jacket",color:"#2f333a",model:"무인양품 경량다운 포케터블 스탠드 칼라 재킷",material:"나일론 100% · 덕다운 90%",wash:"중성세제 단독 세탁",wears:4,limit:8,photo:"assets/clothes/muji_down.jpg"}
     ]},
     {id:"acc",type:"accessory",title:"액세서리",sub:"모자 · 가방",state:"closed",items:[
       {id:"a1",name:"비니",chip:"모자",cut:"beanie",color:"#c9b7a1",model:"무신사 스탠다드 비니",material:"울 50% · 아크릴 50%",wash:"찬물 손세탁",wears:6,limit:10},
       {id:"a2",name:"볼캡",chip:"모자",cut:"cap",color:"#8d9a86",model:"폴로 클래식 볼캡",material:"면 100%",wash:"손세탁 · 모양 잡아 건조",wears:8,limit:12},
       {id:"a3",name:"버킷햇",chip:"모자",cut:"bucket",color:"#d9cbb4",model:"아크네 스튜디오 버킷햇",material:"면 100%",wash:"드라이클리닝 권장",wears:1,limit:6},
-      {id:"a4",name:"캔버스 토트",chip:"가방",cut:"tote",color:"#b0917a",model:"무인양품 캔버스 토트백",material:"면 캔버스",wash:"찬물 손세탁 · 그늘 건조",wears:14,limit:20},
-      {id:"a5",name:"크로스백",chip:"가방",cut:"bag",color:"#6f6558",model:"몽블랑 사토리얼 크로스백",material:"소가죽",wash:"가죽 전용 크림 · 물 금지",wears:9,limit:20}
+      {id:"a4",name:"캔버스 토트",chip:"가방",cut:"tote",color:"#cdc1a8",model:"무인양품 면 2WAY 토트백",material:"면 100%",wash:"물세탁 금지 · 젖은 타월로 닦기",wears:14,limit:20,photo:"assets/clothes/muji_tote.jpg"},
+      {id:"a5",name:"크로스백",chip:"가방",cut:"bag",color:"#2e2c2b",model:"닥터마틴 7인치 사첼백",material:"스무스 가죽",wash:"가죽 전용 크림 · 물 금지",wears:9,limit:20,photo:"assets/clothes/dm_bag.jpg"}
     ]},
     {id:"shoes",type:"shoes",title:"신발장",sub:"신발 · 4컬레",state:"closed",items:[
-      {id:"sh1",name:"화이트 스니커즈",chip:"신발",cut:"sneaker",color:"#f1ede3",model:"나이키 에어포스 1 '07",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",wears:12,limit:30},
-      {id:"sh2",name:"그레이 러닝화",chip:"신발",cut:"runner",color:"#9aa3ad",model:"아식스 젤 카야노 30",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",wears:16,limit:30},
-      {id:"sh3",name:"브라운 로퍼",chip:"신발",cut:"loafer",color:"#7a5232",model:"닥터마틴 아드리안 로퍼",material:"폴리시드 스무스 가죽",wash:"가죽 크림 · 물 금지",wears:5,limit:20},
-      {id:"sh4",name:"블랙 첼시 부츠",chip:"신발",cut:"boot",color:"#2f2c2a",model:"닥터마틴 2976 첼시",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",wears:8,limit:25}
+      {id:"sh1",name:"화이트 스니커즈",chip:"신발",cut:"sneaker",color:"#f1ede3",model:"나이키 에어포스 1 '07",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",wears:12,limit:30,photo:"assets/clothes/nike_af1.jpg"},
+      {id:"sh2",name:"블랙 러닝화",chip:"신발",cut:"runner",color:"#33363b",model:"나이키 페가수스 41",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",wears:16,limit:30,photo:"assets/clothes/nike_pegasus.jpg"},
+      {id:"sh3",name:"브라운 로퍼",chip:"신발",cut:"loafer",color:"#7a5232",model:"닥터마틴 아드리안 크레이지 호스 로퍼",material:"폴리시드 스무스 가죽",wash:"가죽 크림 · 물 금지",wears:5,limit:20,photo:"assets/clothes/dm_loafer.jpg"},
+      {id:"sh4",name:"블랙 첼시 부츠",chip:"신발",cut:"boot",color:"#2f2c2a",model:"닥터마틴 2976 첼시 부츠",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",wears:8,limit:25,photo:"assets/clothes/dm_chelsea.jpg"}
     ]},
     {id:"mirror",type:"mirror",title:"거울",sub:"가상 피팅",state:"closed"},
     {id:"window",type:"window",title:"창문",sub:"오늘 날씨 · AI 코디",state:"closed"},
@@ -669,6 +683,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   var H_IDS=["basic","outer","acc","shoes","mirror","window"];
   var S={}; STATIONS.forEach(function(s){S[s.id]=s;});
+  /* 상품 사진 미리 받아 두기(탭했을 때 바로 뜨게) */
+  (function precachePhotos(){
+    var seen={};
+    STATIONS.forEach(function(st){(st.items||[]).forEach(function(it){
+      if(it.photo&&!seen[it.photo]){seen[it.photo]=1;var im=new Image();im.src=it.photo;}
+    });});
+  })();
 
   /* ================= garment art ================= */
   var uid=0;
@@ -1398,8 +1419,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var box=$("#selStage"), inner=$("#selInner");
     if(!box||!inner) return;
     clearTimeout(hideStageT);
-    inner.innerHTML=itemStageSVG(g);
-    box.classList.toggle("small",g.chip==="모자"||g.chip==="가방"||g.chip==="양말"||g.chip==="신발");
+    if(g.photo){
+      inner.innerHTML='<div class="pcard"><img src="'+g.photo+'" alt="'+esc(g.name)+' 상품 사진" decoding="async"></div>';
+      box.classList.remove("small");
+    } else {
+      inner.innerHTML=itemStageSVG(g);
+      box.classList.toggle("small",g.chip==="모자"||g.chip==="가방"||g.chip==="양말"||g.chip==="신발");
+    }
     box.classList.add("on");
     box.setAttribute("aria-hidden","false");
     $("#app").classList.add("hasSel");
@@ -1435,6 +1461,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#gcWash").textContent=g.wash;
     $("#gcWashLbl").textContent=g.chip==="신발"?"관리법":"세탁법";
     $("#wearBtn").textContent=g.chip==="신발"?"오늘 신기":"오늘 입기";
+    var pic=$("#gcard .gpic img");
+    if(g.photo){
+      pic.src=g.photo; pic.alt=g.name+" 상품 사진";
+      $("#gcard").classList.add("hasPhoto");
+    } else {
+      pic.removeAttribute("src"); pic.alt="";
+      $("#gcard").classList.remove("hasPhoto");
+    }
     paintWears(g);
     showSelStage(g, document.querySelector('[data-item="'+id+'"]'));
     $("#gcard").classList.add("on");
