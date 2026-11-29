@@ -88,6 +88,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cab.open .door.l{transform:rotateY(-105deg)}
 .cab.open .door.r{transform:rotateY(105deg)}
 
+.cab::before{content:"";position:absolute;left:-1.5%;right:-1.5%;top:-1.2%;height:1.8%;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--w-l),var(--w-d));box-shadow:0 3px 6px rgba(60,40,20,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+.cab::after{content:"";position:absolute;left:-0.8%;right:-0.8%;bottom:-1.6%;height:2.4%;border-radius:0 0 3px 3px;
+  background:linear-gradient(180deg,var(--w-d),#241a11);box-shadow:0 7px 12px rgba(60,40,20,.35)}
+
 .wardrobe-shelf{position:absolute;left:3%;right:3%;top:66%;height:6px;border-radius:2px;
   background:linear-gradient(180deg,#f4ecd9,#e2d6c0);box-shadow:0 3px 6px rgba(120,95,70,.20)}
 .wardrobe-shelf::after{content:"";position:absolute;left:4%;right:4%;top:6px;height:12px;background:linear-gradient(180deg,rgba(120,95,70,.12),rgba(120,95,70,0))}
@@ -203,7 +208,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   box-shadow:0 6px 16px rgba(80,60,35,.12);font-size:12px;color:#6b6157;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s}
 .vnav.down{bottom:calc(66px + var(--safe-b))}
-.vnav.up{top:calc(var(--safe-t) + 58px)}
+.vnav.up{bottom:calc(66px + var(--safe-b));top:auto}
 .vnav svg{width:13px;height:13px}
 .vnav.hide{opacity:0;pointer-events:none}
 
@@ -222,7 +227,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .add.on{opacity:1;pointer-events:auto;transform:none}
 .add.behind{opacity:0;pointer-events:none;transform:translateY(8px)}
 .add .plus{font-size:15px;line-height:1;margin-top:-1px}
-.taphint{position:absolute;left:50%;bottom:calc(116px + var(--safe-b));transform:translateX(-50%);z-index:19;
+.taphint{position:absolute;left:50%;top:calc(var(--safe-t) + 50px);transform:translateX(-50%);z-index:19;
   font-size:11.5px;color:#a2988c;white-space:nowrap;transition:opacity .3s}
 
 /* ---------- card ---------- */
