@@ -450,12 +450,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <div id="app">
   <div class="stage" id="stage">
     <div class="grid" id="grid">
-      <section class="station" data-id="basic" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
-      <section class="station" data-id="outer" style="left:20%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
-      <section class="station" data-id="acc" style="left:40%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
-      <section class="station" data-id="mirror" style="left:60%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
-      <section class="station" data-id="window" style="left:80%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
-      <section class="station" data-id="socks" style="left:0%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
+      <section class="station" data-id="basic" style="left:0%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
+      <section class="station" data-id="outer" style="left:20%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn outer" id="furn-outer"></div></section>
+      <section class="station" data-id="acc" style="left:40%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn acc" id="furn-acc"></div></section>
+      <section class="station" data-id="mirror" style="left:60%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn mirror" id="furn-mirror"></div></section>
+      <section class="station" data-id="window" style="left:80%;top:50%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn window" id="furn-window"></div></section>
+      <section class="station" data-id="socks" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn socks" id="furn-socks"></div></section>
     </div>
   </div>
 
@@ -966,19 +966,42 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     else targetCol=Math.max(0,Math.min(4,targetCol));
     if(targetCol===state.col&&targetRow===state.row) return;
     closeCard();
-    stageEl.scrollTo({left:targetCol*stageEl.clientWidth,top:targetRow*stageEl.clientHeight,behavior:"smooth"});
+    stageEl.scrollTo({left:targetCol*stageEl.clientWidth,top:(targetRow===1?0:1)*stageEl.clientHeight,behavior:"smooth"});
   }
   function arriveAt(c,r){
-    if(c===state.col&&r===state.row) return;
+    var row=(r===0)?1:0;
+    if(c===state.col&&row===state.row) return;
     var leaving=currentStation();
     if(leaving&&leaving.state==="open"){leaving.state="closed";applyState(leaving);}
-    state.col=c; state.row=r;
+    state.col=c; state.row=row;
     closeCard();
     var st=currentStation();
     if(st.state!=="open"){st.state="ajar";applyState(st);}
     woodKnock(false);
     setTitle(); updateArm();
   }
+  /* 1인칭 걷기 느낌: 벽·바닥 시차(parallax) */
+  var stationEls=$$(".station"), parPending=false;
+  function parallax(){
+    parPending=false;
+    var w=stageEl.clientWidth||1, h=stageEl.clientHeight||1;
+    var x=stageEl.scrollLeft, y=stageEl.scrollTop;
+    stationEls.forEach(function(el){
+      var left=parseFloat(el.style.left||"0")/100*w;
+      var top=parseFloat(el.style.top||"0")/100*h;
+      var dx=left-x, dy=top-y;
+      var wall=el.querySelector(".wallbg"), floor=el.querySelector(".floorbg");
+      if(wall) wall.style.transform="translate3d("+(dx*0.045).toFixed(2)+"px,"+(dy*0.035).toFixed(2)+"px,0) scale(1.05)";
+      if(floor) floor.style.transform="translate3d("+(dx*0.012).toFixed(2)+"px,"+(dy*0.018).toFixed(2)+"px,0) scale(1.04)";
+    });
+  }
+  function onScrollParallax(){
+    if(parPending) return;
+    parPending=true;
+    if(window.requestAnimationFrame) requestAnimationFrame(parallax); else parallax();
+  }
+  stageEl.addEventListener("scroll",onScrollParallax,{passive:true});
+
   var scrollT=null;
   stageEl.addEventListener("scroll",function(){
     if(scrollT) clearTimeout(scrollT);
@@ -1307,6 +1330,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   /* ================= init ================= */
   STATIONS.forEach(renderStation);
+  stageEl.scrollTop=stageEl.clientHeight;
+  parallax();
   renderFit();
   setWood("oak");
   setTitle();
