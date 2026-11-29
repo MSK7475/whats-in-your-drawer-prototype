@@ -379,6 +379,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .selstage .pcard img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
   border-radius:14px;display:block;filter:drop-shadow(0 12px 16px rgba(95,70,45,.22))}
+.selstage .pcard.wide{aspect-ratio:5/4;max-width:88vw}
 
 /* ---------- ask ---------- */
 .ask{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);z-index:80;width:min(78vw,300px);
@@ -1419,7 +1420,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(!box||!inner) return;
     clearTimeout(hideStageT);
     if(g.photo){
-      inner.innerHTML='<div class="pcard"><img src="'+g.photo+'" alt="'+esc(g.name)+' 상품 사진" decoding="async"></div>';
+      var wide=(g.chip==="신발"||g.chip==="가방");
+      inner.innerHTML='<div class="pcard'+(wide?' wide':'')+'"><img src="'+g.photo+'" alt="'+esc(g.name)+' 상품 사진" decoding="async"></div>';
       box.classList.remove("small");
     } else {
       inner.innerHTML=itemStageSVG(g);
