@@ -677,6 +677,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var b=Math.max(0,Math.min(255,(n&255)+amt));
     return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
   }
+  function mix(hex,target,amt){
+    var a=parseInt(hex.slice(1),16), b=parseInt(target.slice(1),16);
+    var r=Math.round(((a>>16)&255)*(1-amt)+((b>>16)&255)*amt);
+    var g=Math.round(((a>>8)&255)*(1-amt)+((b>>8)&255)*amt);
+    var bl=Math.round((a&255)*(1-amt)+(b&255)*amt);
+    return "#"+((1<<24)+(r<<16)+(g<<8)+bl).toString(16).slice(1);
+  }
   function isLight(hex){
     var n=parseInt(hex.slice(1),16);
     return (((n>>16)&255)*0.299+((n>>8)&255)*0.587+(n&255)*0.114)>170;
@@ -938,31 +945,31 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   /* ================= render stations ================= */
   /* ================= 옆면 걸이 아트 (v0.4) =================
-     실제 옷장 사진처럼 옷마다 부피(두께)·색·재질이 옆면에서도 구분되게 그립니다.
+     실제 옷장 사진처럼 옷마다 부피·색·재질이 옆면에서도 구분되게 그립니다.
      viewBox 26×214, 중심 cx=13.
-     - 두께: 아이템 종류·재질별 body 반폭(4.2 ~ 10.6)과 스캘럽(퀼팅)으로 표현
-     - 색   : 좌우로 밝고 어두운 5단 그라데이션 + 위에서 내려오는 빛
+     - 두께 : 종류·재질별 body 반폭 + 퀼팅 스캘럽 + 어깨 패드
+     - 색   : 흰색/검정과 섞은 6단 그라데이션 + 위에서 내려오는 빛
      - 재질 : 몸통에 클립된 텍스처(퀼팅 채널·골지·울 주름·데님 능선·스티치)
-     - 형태 : 앞으로 늘어진 소매, 어깨 돔, 밑단 처짐, 옷걸이 후크 */
+     - 형태 : 앞으로 늘어난 소매(별도 면 + 커프스), 어깨 돔, 밑단 처짐, 옷걸이 */
   var CUT_PROFILE={
-    tee:   {sh:4.2,up:4.6,w:4.5,h:4.9,  t:22,b:148,sEnd:104,sW:2.6,kind:"cotton"},
-    shirt: {sh:5.0,up:5.5,w:5.2,h:5.8,  t:21,b:164,sEnd:120,sW:2.9,kind:"cotton"},
-    knit:  {sh:5.8,up:6.3,w:6.1,h:6.8,  t:21,b:168,sEnd:122,sW:3.2,kind:"knit"},
-    hoodie:{sh:6.9,up:7.6,w:7.9,h:8.4,  t:22,b:174,sEnd:128,sW:3.6,kind:"fleece"},
-    jacket:{sh:8.7,up:9.9,w:10.6,h:10.1,t:21,b:180,sEnd:134,sW:4.2,kind:"quilt"},
-    coat:  {sh:7.9,up:8.6,w:9.2,h:10.2, t:20,b:196,sEnd:140,sW:3.9,kind:"wool"},
-    pants: {sh:6.6,up:6.8,w:7.1,h:7.6,  t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
-    none:  {sh:5.4,up:5.8,w:5.6,h:6.0,  t:22,b:160,sEnd:118,sW:3.0,kind:"cotton"}
+    tee:   {sh:5.0,up:5.4,w:5.2,h:5.6,  t:22,b:148,sEnd:104,sW:3.2,kind:"cotton"},
+    shirt: {sh:5.9,up:6.4,w:6.0,h:6.6,  t:21,b:164,sEnd:120,sW:3.5,kind:"cotton"},
+    knit:  {sh:6.7,up:7.2,w:7.0,h:7.8,  t:21,b:168,sEnd:122,sW:3.8,kind:"knit"},
+    hoodie:{sh:7.9,up:8.6,w:9.0,h:9.6,  t:22,b:174,sEnd:128,sW:4.3,kind:"fleece"},
+    jacket:{sh:9.6,up:10.9,w:11.6,h:11.0,t:21,b:180,sEnd:134,sW:4.9,kind:"quilt"},
+    coat:  {sh:9.0,up:9.8,w:10.4,h:11.6, t:20,b:196,sEnd:140,sW:4.6,kind:"wool"},
+    pants: {sh:7.5,up:7.8,w:8.1,h:8.7,  t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
+    none:  {sh:6.2,up:6.6,w:6.4,h:6.9,  t:22,b:160,sEnd:118,sW:3.5,kind:"cotton"}
   };
   function hashOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h/4294967295;}
   function profileOf(it){
     var base=CUT_PROFILE[it.cut]||CUT_PROFILE.none;
     var p={sh:base.sh,up:base.up,w:base.w,h:base.h,t:base.t,b:base.b,sEnd:base.sEnd,sW:base.sW,kind:base.kind};
     var r1=hashOf(it.id+"a"), r2=hashOf(it.id+"b"), r3=hashOf(it.id+"c");
-    var k=0.93+r1*0.16;                       /* 같은 종류라도 두께가 조금씩 */
+    var k=0.92+r1*0.18;
     p.sh*=k; p.up*=k; p.w*=k; p.h*=k; p.sW*=k;
     p.b=Math.round(p.b+(r2*10-5));
-    p.sEnd=Math.round(p.sEnd+(r2*8-4));
+    p.sEnd=Math.round(p.sEnd+(r2*10-5));
     var nm=it.name||"", mat=it.material||"";
     if(it.cut==="pants"){
       var denim=(nm.indexOf("데님")>=0||mat.indexOf("면 100")>=0||mat.indexOf("면 98")>=0);
@@ -982,9 +989,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(f<0.10){ v=s+(u-s)*(f/0.10); }
     else if(f<0.52){ var q=(f-0.10)/0.42; v=u+(w-u)*(q*q*(3-2*q)); }
     else { var q2=(f-0.52)/0.48; v=w+(h-w)*Math.pow(q2,1.7); }
-    if(p.kind==="quilt"||p.kind==="shell"){ v+=Math.sin(f*Math.PI*10)*0.30*(f>0.05?1:0.3); }
-    if(p.kind==="wool"||p.kind==="fleece"){ v+=Math.sin(f*Math.PI*3.1+p.seed*6)*0.14; }
-    v+=Math.sin(f*17+p.seed*9)*0.06;
+    if(f<0.13){ v+=0.55*Math.sin(f/0.13*Math.PI); }          /* 어깨 패드 볼록 */
+    if(p.kind==="quilt"||p.kind==="shell"){ v+=Math.sin(f*Math.PI*10)*0.34*(f>0.05?1:0.3); }
+    if(p.kind==="wool"||p.kind==="fleece"){ v+=Math.sin(f*Math.PI*3.1+p.seed*6)*0.16; }
+    v+=Math.sin(f*17+p.seed*9)*0.07;
     return v;
   }
   function qSmooth(pts,close){
@@ -999,180 +1007,171 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     return close?d+"Z":d;
   }
   function bodyPath(p,cx){
-    var t=p.t,b=p.b,N=40,loop=[];
-    for(var i=0;i<=N;i++){
-      var f=i/N, y=t+(b-t)*f, w=halfAt(p,f);
-      loop.push([cx+w,y]);
-    }
-    loop.push([cx+halfAt(p,1)*0.55, b+1.9]);
-    loop.push([cx, b+2.7]);
-    loop.push([cx-halfAt(p,1)*0.55, b+1.9]);
-    for(var j=N;j>=0;j--){
-      var f2=j/N, y2=t+(b-t)*f2, w2=halfAt(p,f2);
-      loop.push([cx-w2,y2]);
-    }
+    var t=p.t,b=p.b,N=42,loop=[];
+    for(var i=0;i<=N;i++){ var f=i/N; loop.push([cx+halfAt(p,f), t+(b-t)*f]); }
+    loop.push([cx+halfAt(p,1)*0.55, b+2.0]);
+    loop.push([cx, b+2.9]);
+    loop.push([cx-halfAt(p,1)*0.55, b+2.0]);
+    for(var j=N;j>=0;j--){ var f2=j/N; loop.push([cx-halfAt(p,f2), t+(b-t)*f2]); }
     return qSmooth(loop,true);
   }
   /* ---------- 재질 텍스처 (몸통 클립) ---------- */
   function texture(p,cx,color){
     var t=p.t,b=p.b,H=b-t,W=halfAt(p,0.6);
-    function n(v){return v.toFixed(2);}
-    var s="";
+    function n(v){return (+v).toFixed(2);}
+    var hi="rgba(255,255,255,", lo="rgba(0,0,0,", s="";
     if(p.kind==="quilt"){
-      /* 다운 채널: 밝은 이음선 + 아래 그늘 + 패널 광택 */
       for(var i=1;i<=5;i++){
-        var y=t+H*(i/5.6);
-        s+='<path d="M'+n(cx-W)+' '+n(y)+'Q'+n(cx)+' '+n(y+1.5)+' '+n(cx+W)+' '+n(y)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.5"/>';
-        s+='<path d="M'+n(cx-W)+' '+n(y-1)+'Q'+n(cx)+' '+n(y+0.5)+' '+n(cx+W)+' '+n(y-1)+'" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".8"/>';
-        s+='<path d="M'+n(cx-W*0.92)+' '+n(y-3.6)+'Q'+n(cx)+' '+n(y-1.6)+' '+n(cx+W*0.92)+' '+n(y-3.6)+'" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3"/>';
+        var y=t+H*(i/5.5);
+        s+='<path d="M'+n(cx-W)+' '+n(y)+'Q'+n(cx)+' '+n(y+1.8)+' '+n(cx+W)+' '+n(y)+'" fill="none" stroke="'+lo+'.22)" stroke-width="1.8"/>';
+        s+='<path d="M'+n(cx-W)+' '+n(y-1.4)+'Q'+n(cx)+' '+n(y+0.4)+' '+n(cx+W)+' '+n(y-1.4)+'" fill="none" stroke="'+hi+'.30)" stroke-width="1"/>';
+        s+='<path d="M'+n(cx-W*0.9)+' '+n(y-4.6)+'Q'+n(cx)+' '+n(y-2.2)+' '+n(cx+W*0.9)+' '+n(y-4.6)+'" fill="none" stroke="'+hi+'.14)" stroke-width="3.4"/>';
       }
-      s+='<path d="M'+n(cx-W*0.62)+' '+(t+4)+'C'+n(cx-W*0.74)+' '+n(t+H*0.4)+' '+n(cx-W*0.58)+' '+n(t+H*0.7)+' '+n(cx-W*0.66)+' '+n(b-4)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2.4"/>';
-      s+='<path d="M'+n(cx)+' '+(t+3)+'V'+n(b-3)+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1"/>';
+      s+='<path d="M'+n(cx-W*0.58)+' '+(t+5)+'C'+n(cx-W*0.72)+' '+n(t+H*0.4)+' '+n(cx-W*0.54)+' '+n(t+H*0.68)+' '+n(cx-W*0.62)+' '+n(b-5)+'" fill="none" stroke="'+hi+'.20)" stroke-width="2.6"/>';
+      s+='<path d="M'+n(cx+0.4)+' '+(t+4)+'V'+n(b-4)+'" fill="none" stroke="'+lo+'.18)" stroke-width="1.2"/>';
     } else if(p.kind==="shell"){
-      s+='<path d="M'+n(cx-W*0.6)+' '+(t+6)+'C'+n(cx-W*0.72)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.75)+' '+n(cx-W*0.6)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2.6"/>';
-      s+='<path d="M'+n(cx+W*0.18)+' '+(t+3)+'V'+n(b-6)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.1"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(t+H*0.62)+'h'+n(W*1.8)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
+      s+='<path d="M'+n(cx-W*0.58)+' '+(t+6)+'C'+n(cx-W*0.7)+' '+n(t+H*0.4)+' '+n(cx-W*0.48)+' '+n(t+H*0.75)+' '+n(cx-W*0.56)+' '+n(b-8)+'" fill="none" stroke="'+hi+'.34)" stroke-width="2.8"/>';
+      s+='<path d="M'+n(cx+W*0.2)+' '+(t+4)+'V'+n(b-6)+'" fill="none" stroke="'+lo+'.18)" stroke-width="1.2"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(t+H*0.62)+'h'+n(W*1.8)+'" fill="none" stroke="'+lo+'.12)" stroke-width="1.1"/>';
     } else if(p.kind==="wool"){
-      /* 울 코트: 넓고 부드러운 세로 주름 + 라펠 + 벨트선 */
       for(var k=-3;k<=3;k++){
-        var x=cx+k*W*0.28;
-        s+='<path d="M'+n(x)+' '+(t+5)+'C'+n(x-k*0.6)+' '+n(t+H*0.35)+' '+n(x+k*0.8)+' '+n(t+H*0.68)+' '+n(x+k*0.3)+' '+n(b-5)+'" fill="none" stroke="rgba('+(k%2? '255,255,255,.09':'0,0,0,.10')+')" stroke-width="'+n(1.4+Math.abs(k)*0.5)+'"/>';
+        var x=cx+k*W*0.27;
+        s+='<path d="M'+n(x)+' '+(t+6)+'C'+n(x-k*0.7)+' '+n(t+H*0.35)+' '+n(x+k*0.9)+' '+n(t+H*0.68)+' '+n(x+k*0.3)+' '+n(b-6)+'" fill="none" stroke="'+(k%2?hi:lo)+'.'+(Math.abs(k)%2?'12':'13')+')" stroke-width="'+n(1.6+Math.abs(k)*0.6)+'"/>';
       }
-      s+='<path d="M'+n(cx-W*0.72)+' '+(t+3)+'L'+n(cx-W*0.1)+' '+(t+17)+'" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1"/>';
-      s+='<path d="M'+n(cx+W*0.72)+' '+(t+3)+'L'+n(cx+W*0.08)+' '+(t+17)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.1"/>';
-      s+='<path d="M'+n(cx-W*0.95)+' '+n(t+H*0.56)+'Q'+n(cx)+' '+n(t+H*0.575)+' '+n(cx+W*0.95)+' '+n(t+H*0.56)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.6"/>';
-      s+='<path d="M'+n(cx-W)+' '+n(b-12)+'Q'+n(cx)+' '+n(b-7)+' '+n(cx+W)+' '+n(b-12)+'" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="3"/>';
+      s+='<path d="M'+n(cx-W*0.7)+' '+(t+4)+'L'+n(cx-W*0.08)+' '+(t+19)+'" fill="none" stroke="'+lo+'.22)" stroke-width="1.2"/>';
+      s+='<path d="M'+n(cx+W*0.7)+' '+(t+4)+'L'+n(cx+W*0.06)+' '+(t+19)+'" fill="none" stroke="'+lo+'.20)" stroke-width="1.2"/>';
+      s+='<path d="M'+n(cx-W*0.95)+' '+n(t+H*0.56)+'Q'+n(cx)+' '+n(t+H*0.575)+' '+n(cx+W*0.95)+' '+n(t+H*0.56)+'" fill="none" stroke="'+lo+'.12)" stroke-width="1.8"/>';
+      s+='<path d="M'+n(cx-W)+' '+n(b-13)+'Q'+n(cx)+' '+n(b-8)+' '+n(cx+W)+' '+n(b-13)+'" fill="none" stroke="'+lo+'.10)" stroke-width="3.4"/>';
     } else if(p.kind==="knit"||p.kind==="knitopen"){
-      /* 골지 세로 리브 + 밑단 시보리 */
-      for(var r=-6;r<=6;r++){
-        var xx=cx+r*W*0.15;
-        s+='<path d="M'+n(xx)+' '+(t+4)+'V'+n(b-9)+'" fill="none" stroke="rgba('+(r%2? '255,255,255,.13':'0,0,0,.11')+')" stroke-width=".9"/>';
+      for(var r=-5;r<=5;r++){
+        var xx=cx+r*W*0.18;
+        s+='<path d="M'+n(xx)+' '+(t+5)+'V'+n(b-10)+'" fill="none" stroke="'+(r%2?hi:lo)+'.'+(r%2?'17':'14')+')" stroke-width="1.05"/>';
       }
-      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-11)+'" width="'+n(W*1.94)+'" height="11" fill="rgba(0,0,0,.09)"/>';
-      for(var r2=-6;r2<=6;r2++){
-        s+='<path d="M'+n(cx+r2*W*0.15)+' '+n(b-9.5)+'V'+n(b-1)+'" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';
+      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-12)+'" width="'+n(W*1.94)+'" height="12" fill="'+lo+'.10)"/>';
+      for(var r2=-5;r2<=5;r2++){
+        s+='<path d="M'+n(cx+r2*W*0.18)+' '+n(b-10.5)+'V'+n(b-1)+'" stroke="'+hi+'.13)" stroke-width="1"/>';
       }
       if(p.kind==="knitopen"){
-        s+='<path d="M'+n(cx)+' '+(t+3)+'V'+n(b-10)+'" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>';
-        s+='<path d="M'+n(cx-0.9)+' '+n(t+6)+'V'+n(b-11)+'" stroke="rgba(255,255,255,.14)" stroke-width=".8"/>';
+        s+='<path d="M'+n(cx)+' '+(t+4)+'V'+n(b-10)+'" stroke="'+lo+'.24)" stroke-width="1.8"/>';
+        s+='<path d="M'+n(cx-1)+' '+n(t+7)+'V'+n(b-11)+'" stroke="'+hi+'.16)" stroke-width=".9"/>';
       }
     } else if(p.kind==="fleece"){
-      /* 기모 후드: 후드 덩어리 + 캥거루 포켓 + 시보리 */
-      s+='<path d="M'+n(cx-W*0.1)+' '+(t+2)+'c-4.6 1.6-6.2 6.4-4.8 10.6 1.1 3.4 3.8 5.4 7.4 5.8 1.4-5.8.4-11.6-2.6-16.4z" fill="'+shade(color,-18)+'" stroke="rgba(40,30,20,.16)" stroke-width=".7"/>';
-      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'v'+n(H*0.12)+'h'+n(-W*1.24)+'z" fill="rgba(0,0,0,.07)"/>';
-      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>';
-      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-11)+'" width="'+n(W*1.94)+'" height="11" fill="rgba(0,0,0,.08)"/>';
-      for(var r3=-5;r3<=5;r3++){
-        s+='<path d="M'+n(cx+r3*W*0.18)+' '+n(b-9.6)+'V'+n(b-1)+'" stroke="rgba(255,255,255,.09)" stroke-width="1"/>';
+      s+='<path d="M'+n(cx-W*0.08)+' '+(t+2)+'c-5 1.8-6.6 7-5.1 11.5 1.2 3.7 4.1 5.9 8 6.3 1.5-6.3.4-12.6-2.9-17.8z" fill="'+mix(color,"#000000",0.22)+'" stroke="'+lo+'.20)" stroke-width=".8"/>';
+      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'v'+n(H*0.13)+'h'+n(-W*1.24)+'z" fill="'+lo+'.09)"/>';
+      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'" fill="none" stroke="'+lo+'.14)" stroke-width="1.1"/>';
+      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-12)+'" width="'+n(W*1.94)+'" height="12" fill="'+lo+'.10)"/>';
+      for(var r3=-4;r3<=4;r3++){
+        s+='<path d="M'+n(cx+r3*W*0.22)+' '+n(b-10.5)+'V'+n(b-1)+'" stroke="'+hi+'.12)" stroke-width="1.1"/>';
       }
-      s+='<path d="M'+n(cx-W*0.6)+' '+(t+5)+'C'+n(cx-W*0.72)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.7)+' '+n(cx-W*0.58)+' '+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2.2"/>';
-    } else { /* cotton */
-      s+='<path d="M'+n(cx-W*0.55)+' '+(t+6)+'C'+n(cx-W*0.66)+' '+n(t+H*0.38)+' '+n(cx-W*0.42)+' '+n(t+H*0.66)+' '+n(cx-W*0.5)+' '+n(b-6)+'" fill="none" stroke="rgba(255,255,255,.17)" stroke-width="1.5"/>';
-      s+='<path d="M'+n(cx+W*0.3)+' '+(t+9)+'C'+n(cx+W*0.44)+' '+n(t+H*0.4)+' '+n(cx+W*0.22)+' '+n(t+H*0.7)+' '+n(cx+W*0.34)+' '+n(b-8)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/>';
-      var nm2=p.name||"";
+      s+='<path d="M'+n(cx-W*0.56)+' '+(t+6)+'C'+n(cx-W*0.7)+' '+n(t+H*0.4)+' '+n(cx-W*0.46)+' '+n(t+H*0.7)+' '+n(cx-W*0.54)+' '+n(b-15)+'" fill="none" stroke="'+hi+'.16)" stroke-width="2.4"/>';
+    } else {
+      s+='<path d="M'+n(cx-W*0.52)+' '+(t+7)+'C'+n(cx-W*0.64)+' '+n(t+H*0.38)+' '+n(cx-W*0.4)+' '+n(t+H*0.66)+' '+n(cx-W*0.48)+' '+n(b-7)+'" fill="none" stroke="'+hi+'.22)" stroke-width="1.7"/>';
+      s+='<path d="M'+n(cx+W*0.32)+' '+(t+10)+'C'+n(cx+W*0.46)+' '+n(t+H*0.4)+' '+n(cx+W*0.24)+' '+n(t+H*0.7)+' '+n(cx+W*0.36)+' '+n(b-9)+'" fill="none" stroke="'+lo+'.09)" stroke-width="1.3"/>';
       if(p.cut==="shirt"){
-        s+='<path d="M'+n(cx-W*0.02)+' '+(t+9)+'V'+n(b-8)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".9"/>';
+        s+='<path d="M'+n(cx)+' '+(t+10)+'V'+n(b-8)+'" fill="none" stroke="'+lo+'.14)" stroke-width="1"/>';
         for(var bt=0;bt<4;bt++){
-          s+='<circle cx="'+n(cx+1.4)+'" cy="'+n(t+16+bt*9)+'" r=".55" fill="rgba(0,0,0,.18)"/>';
+          s+='<circle cx="'+n(cx+1.5)+'" cy="'+n(t+17+bt*9)+'" r=".6" fill="'+lo+'.22)"/>';
         }
       }
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-3.4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-3.6)+'h'+n(W*1.8)+'" stroke="'+lo+'.14)" stroke-width="1.3"/>';
     }
     return s;
   }
-  /* 바지: 옷걸이 바에 반 접힌 두 겹 */
   function pantsTexture(p,cx,color){
     var t=p.t,b=p.b,H=b-t,W=halfAt(p,0.6),s="";
-    function n(v){return v.toFixed(2);}
+    function n(v){return (+v).toFixed(2);}
     if(p.kind==="denim"){
-      for(var i=0;i<26;i++){
-        var y=t+i*H/26;
-        s+='<path d="M'+n(cx-W)+' '+n(y)+'l'+n(W*0.28)+' '+n(H/54)+'" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>';
+      for(var i=0;i<30;i++){
+        var y=t+i*H/30;
+        s+='<path d="M'+n(cx-W)+' '+n(y)+'l'+n(W*0.3)+' '+n(H/60)+'" stroke="rgba(255,255,255,.10)" stroke-width=".65"/>';
       }
-      s+='<path d="M'+n(cx-W*0.78)+' '+(t+8)+'V'+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7" stroke-dasharray="1.6 2.4"/>';
-      s+='<path d="M'+n(cx+W*0.74)+' '+(t+8)+'V'+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".7" stroke-dasharray="1.6 2.4"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(t+H*0.4)+'q'+n(W*0.5)+' '+(H*0.03)+' '+n(W*1.8)+' 0" fill="none" stroke="rgba(0,0,0,.09)" stroke-width="1.4"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-5)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.22)" stroke-width="2.6"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-9)+'h'+n(W*1.8)+'" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';
+      s+='<path d="M'+n(cx-W*0.74)+' '+(t+9)+'V'+n(b-15)+'" fill="none" stroke="rgba(255,255,255,.42)" stroke-width=".75" stroke-dasharray="1.7 2.5"/>';
+      s+='<path d="M'+n(cx+W*0.7)+' '+(t+9)+'V'+n(b-15)+'" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".75" stroke-dasharray="1.7 2.5"/>';
+      s+='<path d="M'+n(cx-W*0.92)+' '+n(t+H*0.42)+'q'+n(W*0.5)+' '+(H*0.03)+' '+n(W*1.84)+' 0" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.5"/>';
+      s+='<path d="M'+n(cx-W*0.92)+' '+n(b-6)+'h'+n(W*1.84)+'" stroke="rgba(0,0,0,.26)" stroke-width="2.8"/>';
+      s+='<path d="M'+n(cx-W*0.92)+' '+n(b-10)+'h'+n(W*1.84)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
     } else if(p.kind==="slack"){
-      s+='<path d="M'+n(cx)+' '+(t+6)+'V'+n(b-7)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>';
-      s+='<path d="M'+n(cx-W*0.2)+' '+(t+6)+'V'+n(b-7)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".9"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.20)" stroke-width="1.6"/>';
+      s+='<path d="M'+n(cx)+' '+(t+7)+'V'+n(b-8)+'" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.3"/>';
+      s+='<path d="M'+n(cx-W*0.22)+' '+(t+7)+'V'+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.22)" stroke-width="1.7"/>';
     } else {
-      s+='<path d="M'+n(cx-W*0.6)+' '+(t+8)+'C'+n(cx-W*0.7)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.7)+' '+n(cx-W*0.58)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/>';
-      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>';
+      s+='<path d="M'+n(cx-W*0.58)+' '+(t+9)+'C'+n(cx-W*0.7)+' '+n(t+H*0.4)+' '+n(cx-W*0.48)+' '+n(t+H*0.7)+' '+n(cx-W*0.56)+' '+n(b-9)+'" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.8"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4.5)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.20)" stroke-width="1.5"/>';
     }
     return s;
   }
   function sideSVG(it){
     var p=profileOf(it), cx=13, color=it.color;
-    var gid="sd"+(uid++), cid="cp"+(uid++), vg="vt"+(uid++);
+    var gid="sd"+(uid++), cid="cp"+(uid++), vg="vt"+(uid++), sg="sv"+(uid++);
     var d=bodyPath(p,cx);
     var isPants=(it.cut==="pants");
     var W=halfAt(p,0.6);
     var defs='<defs>'+
-      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.12">'+
-        '<stop offset="0" stop-color="'+shade(color,34)+'"/>'+
-        '<stop offset="0.16" stop-color="'+shade(color,15)+'"/>'+
-        '<stop offset="0.46" stop-color="'+color+'"/>'+
-        '<stop offset="0.76" stop-color="'+shade(color,-15)+'"/>'+
-        '<stop offset="0.93" stop-color="'+shade(color,-30)+'"/>'+
-        '<stop offset="1" stop-color="'+shade(color,-44)+'"/>'+
+      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.10">'+
+        '<stop offset="0" stop-color="'+mix(color,"#ffffff",0.42)+'"/>'+
+        '<stop offset="0.13" stop-color="'+mix(color,"#ffffff",0.22)+'"/>'+
+        '<stop offset="0.42" stop-color="'+color+'"/>'+
+        '<stop offset="0.72" stop-color="'+mix(color,"#000000",0.20)+'"/>'+
+        '<stop offset="0.90" stop-color="'+mix(color,"#000000",0.38)+'"/>'+
+        '<stop offset="1" stop-color="'+mix(color,"#000000",0.55)+'"/>'+
       '</linearGradient>'+
       '<linearGradient id="'+vg+'" x1="0" y1="0" x2="0" y2="1">'+
-        '<stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>'+
-        '<stop offset="0.3" stop-color="#ffffff" stop-opacity=".04"/>'+
-        '<stop offset="0.72" stop-color="#000000" stop-opacity="0"/>'+
-        '<stop offset="1" stop-color="#000000" stop-opacity=".16"/>'+
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>'+
+        '<stop offset="0.22" stop-color="#ffffff" stop-opacity=".06"/>'+
+        '<stop offset="0.68" stop-color="#000000" stop-opacity=".02"/>'+
+        '<stop offset="1" stop-color="#000000" stop-opacity=".24"/>'+
+      '</linearGradient>'+
+      '<linearGradient id="'+sg+'" x1="0" y1="0" x2="1" y2="0">'+
+        '<stop offset="0" stop-color="'+mix(color,"#000000",0.34)+'"/>'+
+        '<stop offset="0.28" stop-color="'+mix(color,"#ffffff",0.16)+'"/>'+
+        '<stop offset="0.62" stop-color="'+color+'"/>'+
+        '<stop offset="1" stop-color="'+mix(color,"#000000",0.42)+'"/>'+
       '</linearGradient>'+
       '<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>'+
     '</defs>';
     var f='url(#'+gid+')';
     var out="";
-    /* 옷걸이 (후크 + 어깨선) */
+    /* 옷걸이 */
     out+='<g fill="none" stroke="#cdbfa8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
       '<path d="M13 2.2c1.7 0 1.7 2.9 0 2.9"/>'+
       '<path d="M13 5.1v3.6"/>'+
       '<path d="M13 8.7C9.2 10 6 12.6 4.2 16.6"/>'+
       '<path d="M13 8.7c3.8 1.3 7 3.9 8.8 7.9"/></g>';
     if(isPants){
-      out+='<rect x="'+(cx-p.h*1.35).toFixed(2)+'" y="'+(p.t-10)+'" width="'+(p.h*2.7).toFixed(2)+'" height="3.4" rx="1.7" fill="'+shade(color,-30)+'" stroke="rgba(40,30,20,.28)" stroke-width=".6"/>';
-      out+='<path d="M'+(cx-p.h*1.05).toFixed(2)+' '+(p.t-6)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.22)" stroke-width=".9"/>';
+      out+='<rect x="'+(cx-p.h*1.3).toFixed(2)+'" y="'+(p.t-10)+'" width="'+(p.h*2.6).toFixed(2)+'" height="3.4" rx="1.7" fill="'+mix(color,"#000000",0.34)+'" stroke="rgba(40,30,20,.30)" stroke-width=".6"/>';
+      out+='<path d="M'+(cx-p.h*1.02).toFixed(2)+' '+(p.t-6)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.24)" stroke-width=".9"/>';
     }
-    /* 뒤로 비치는 겹 (안감) */
-    out+='<path d="'+d+'" transform="translate(-1.4 1.2)" fill="'+shade(color,-30)+'" stroke="rgba(30,22,14,.22)" stroke-width=".6" opacity=".85"/>';
+    /* 뒤로 비치는 안감 겹 */
+    out+='<path d="'+d+'" transform="translate(-1.6 1.4)" fill="'+mix(color,"#000000",0.40)+'" stroke="rgba(30,22,14,.24)" stroke-width=".6" opacity=".9"/>';
     /* 몸통 */
-    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(32,24,16,.40)" stroke-width=".75"/>';
-    /* 소매 (앞으로 늘어짐) */
+    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(32,24,16,.45)" stroke-width=".8"/>';
+    /* 소매: 몸통 오른쪽으로 살짝 튀어나오게, 별도 면 + 커프스 */
     if(!isPants&&p.sW>0){
-      var sx=cx-p.w*0.46, top=p.t+3.2, bot=p.sEnd, sw=p.sW;
-      var sl='M'+(sx-sw*0.62).toFixed(2)+' '+top.toFixed(2)+
-        'C'+(sx-sw*0.95).toFixed(2)+' '+(top+ (bot-top)*0.5).toFixed(2)+' '+(sx-sw*0.98).toFixed(2)+' '+(bot-6).toFixed(2)+' '+(sx-sw*0.9).toFixed(2)+' '+bot.toFixed(2)+
-        'Q'+sx.toFixed(2)+' '+(bot+2.2).toFixed(2)+' '+(sx+sw*0.82).toFixed(2)+' '+bot.toFixed(2)+
-        'C'+(sx+sw*0.95).toFixed(2)+' '+(bot-8).toFixed(2)+' '+(sx+sw*0.8).toFixed(2)+' '+(top+(bot-top)*0.45).toFixed(2)+' '+(sx+sw*0.5).toFixed(2)+' '+top.toFixed(2)+'Z';
-      out+='<path d="'+sl+'" fill="'+f+'" stroke="rgba(32,24,16,.30)" stroke-width=".6" opacity=".97"/>';
-      /* 소매 그늘(몸통 위) / 커프스 */
-      out+='<path d="M'+(sx+sw*0.55).toFixed(2)+' '+top.toFixed(2)+'V'+bot.toFixed(2)+'" stroke="rgba(0,0,0,.20)" stroke-width="2.6" opacity=".55"/>';
-      out+='<path d="M'+(sx-sw*0.92).toFixed(2)+' '+(bot-3.2).toFixed(2)+'q'+(sw*0.9).toFixed(2)+' '+(1.6)+' '+(sw*1.7).toFixed(2)+' 0" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1.1"/>';
-      out+='<path d="M'+(sx-sw*0.55).toFixed(2)+' '+(top+2).toFixed(2)+'q'+(sw*0.4).toFixed(2)+' '+(bot-top)*0.12+' '+(sw*0.2).toFixed(2)+' '+(bot-top)*0.24+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
+      var sx=cx+p.w*0.30, top=p.t+4, bot=p.sEnd, sw=p.sW;
+      var sl='M'+(sx-sw*0.52).toFixed(2)+' '+top.toFixed(2)+
+        'C'+(sx-sw*0.96).toFixed(2)+' '+(top+(bot-top)*0.45).toFixed(2)+' '+(sx-sw*1.0).toFixed(2)+' '+(bot-5).toFixed(2)+' '+(sx-sw*0.86).toFixed(2)+' '+bot.toFixed(2)+
+        'Q'+sx.toFixed(2)+' '+(bot+2.4).toFixed(2)+' '+(sx+sw*0.8).toFixed(2)+' '+bot.toFixed(2)+
+        'C'+(sx+sw*1.02).toFixed(2)+' '+(bot-7).toFixed(2)+' '+(sx+sw*0.92).toFixed(2)+' '+(top+(bot-top)*0.4).toFixed(2)+' '+(sx+sw*0.44).toFixed(2)+' '+top.toFixed(2)+'Z';
+      out+='<path d="'+sl+'" fill="url(#'+sg+')" stroke="rgba(32,24,16,.34)" stroke-width=".65"/>';
+      out+='<path d="M'+(sx-sw*0.5).toFixed(2)+' '+top.toFixed(2)+'V'+bot.toFixed(2)+'" stroke="rgba(0,0,0,.22)" stroke-width="2.2" opacity=".55"/>';
+      out+='<path d="M'+(sx-sw*0.9).toFixed(2)+' '+(bot-4).toFixed(2)+'q'+(sw*0.86).toFixed(2)+' 2.2 '+(sw*1.66).toFixed(2)+' 0" fill="none" stroke="rgba(0,0,0,.24)" stroke-width="1.2"/>';
+      out+='<path d="M'+(sx+sw*0.34).toFixed(2)+' '+(top+8).toFixed(2)+'C'+(sx+sw*0.5).toFixed(2)+' '+n2(top+(bot-top)*0.4)+' '+(sx+sw*0.42).toFixed(2)+' '+n2(bot-18)+' '+(sx+sw*0.2).toFixed(2)+' '+n2(bot-8)+'" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.4"/>';
     }
     /* 몸통 텍스처 */
     out+='<g clip-path="url(#'+cid+')">'+
       '<rect x="0" y="0" width="26" height="214" fill="url(#'+vg+')"/>'+
       (isPants?pantsTexture(p,cx,color):texture(p,cx,color))+
-      /* 어깨·겨드랑이 이음선 */
-      '<path d="M'+(cx-p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'Q'+cx+' '+(p.t-0.6).toFixed(2)+' '+(cx+p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>'+
-      '<path d="M'+(cx+W*0.55).toFixed(2)+' '+(p.t+5)+'q'+(W*0.3)+' '+(p.b-p.t)*0.18+' '+(W*0.12)+' '+(p.b-p.t)*0.36+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>'+
+      '<path d="M'+(cx-p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'Q'+cx+' '+(p.t-0.6).toFixed(2)+' '+(cx+p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'" fill="none" stroke="rgba(40,30,20,.30)" stroke-width="1"/>'+
+      '<path d="M'+(cx+W*0.5).toFixed(2)+' '+(p.t+6)+'q'+(W*0.3)+' '+n2((p.b-p.t)*0.18)+' '+(W*0.1)+' '+n2((p.b-p.t)*0.36)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.3"/>'+
     '</g>';
-    /* 밑단 안쪽 그늘 */
-    out+='<g clip-path="url(#'+cid+')"><rect x="0" y="'+(p.b-7).toFixed(2)+'" width="26" height="9" fill="url(#'+vg+')" opacity=".5"/></g>';
-    var svg='<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
-    return svg;
+    out+='<g clip-path="url(#'+cid+')"><rect x="0" y="'+(p.b-8).toFixed(2)+'" width="26" height="10" fill="url(#'+vg+')" opacity=".6"/></g>';
+    return '<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
   }
-  function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.34+4; }
+  function n2(v){return v.toFixed(2);}
+  function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.3+3; }
   function railHTML(st,list){
     return list.map(function(g){
-      var bw=Math.max(22,sideWidth(g));
+      var bw=Math.max(20,sideWidth(g));
       return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
         '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
     }).join("");
