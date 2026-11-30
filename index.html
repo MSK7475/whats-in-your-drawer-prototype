@@ -107,7 +107,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:0;justify-content:center;
   padding:0 9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x}
-.rail .garment+.garment{margin-left:-7px}
+.rail .garment+.garment{margin-left:-10px}
 .rail::-webkit-scrollbar{display:none}
 
 /* 걸린 옷: 기본은 세로 옆면, 탭하면 정면으로 돌아 꺼내짐 (2D 크로스페이드) */
@@ -712,7 +712,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"무인양품 남성 산뜻한 면 크루넥 티셔츠",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10,photo:"assets/clothes/muji_tee.webp"},
       {id:"b5",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"무인양품 워셔블 울 미들 게이지 V넥 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:4,limit:8,photo:"assets/clothes/muji_cardigan.webp"},
       {id:"b6",name:"그레이 맨투맨",chip:"상의",cut:"hoodie",color:"#9a9a95",model:"챔피온 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:6,limit:10},
-      {id:"b7",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8}
+      {id:"b7",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8},
+      {id:"b8",name:"오렌지 스웨트셔츠",chip:"상의",cut:"hoodie",color:"#d98a3c",model:"챔피온 리버스 위브 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:3,limit:10},
+      {id:"b9",name:"버건디 니트",chip:"상의",cut:"knit",color:"#8e3a3f",model:"유니클로 램스울 크루넥",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:2,limit:8}
     ]},
     {id:"outer",type:"wardrobe",title:"외투 옷장",sub:"아우터",state:"closed",items:[
       {id:"o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#35343a",model:"무인양품 캐시미어 혼방 이중 편직 스텐 칼라 코트",material:"캐시미어 혼방 이중 편직",wash:"드라이클리닝 전용",wears:12,limit:15,photo:"assets/clothes/muji_coat.webp"},
@@ -978,7 +980,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var base=CUT_PROFILE[it.cut]||CUT_PROFILE.none;
     var p={sh:base.sh,up:base.up,w:base.w,h:base.h,t:base.t,b:base.b,sEnd:base.sEnd,sW:base.sW,kind:base.kind};
     var r1=hashOf(it.id+"a"), r2=hashOf(it.id+"b"), r3=hashOf(it.id+"c");
-    var k=0.95+r1*0.12;
+    var k=1.06+r1*0.14;
     p.sh*=k; p.up*=k; p.w*=k; p.h*=k; p.sW*=k;
     p.b=Math.round(p.b+(r2*10-5));
     p.sEnd=Math.round(p.sEnd+(r2*12-6));
@@ -1113,9 +1115,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var ks=[-0.66,-0.18,0.34,0.74];
     for(var i=0;i<ks.length;i++){
       var x=cx+ks[i]*W*1.42, wob=(i%2?-1:1)*(0.9+p.seed);
-      s+='<path d="M'+n(x)+' '+n(t+8)+'C'+n(x+wob*2)+' '+n(t+H*0.32)+' '+n(x-wob*2)+' '+n(t+H*0.62)+' '+n(x+wob)+' '+n(b-4)+'" fill="none" stroke="rgba(0,0,0,'+(i%2?'.09':'.13')+')" stroke-width="'+n(2.2+(i%2?1.4:0.4))+'"/>';
+      s+='<path d="M'+n(x)+' '+n(t+8)+'C'+n(x+wob*2)+' '+n(t+H*0.32)+' '+n(x-wob*2)+' '+n(t+H*0.62)+' '+n(x+wob)+' '+n(b-4)+'" fill="none" stroke="rgba(0,0,0,'+(i%2?'.11':'.17')+')" stroke-width="'+n(2.6+(i%2?1.6:0.6))+'"/>';
     }
-    s+='<path d="M'+n(cx-W*0.34)+' '+n(t+7)+'C'+n(cx-W*0.5)+' '+n(t+H*0.3)+' '+n(cx-W*0.28)+' '+n(t+H*0.58)+' '+n(cx-W*0.36)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="2.6"/>';
+    s+='<path d="M'+n(cx-W*0.34)+' '+n(t+7)+'C'+n(cx-W*0.5)+' '+n(t+H*0.3)+' '+n(cx-W*0.28)+' '+n(t+H*0.58)+' '+n(cx-W*0.36)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="3"/>';
     return s;
   }
   function pantsTexture(p,cx,color){
@@ -1186,7 +1188,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     /* 뒤 안감 겹 */
     out+='<path d="'+d+'" transform="translate(-1.7 1.5)" fill="'+mix(color,"#000000",0.42)+'" stroke="rgba(30,22,14,.22)" stroke-width=".6" opacity=".92"/>';
     /* 몸통 */
-    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(32,24,16,.46)" stroke-width=".8"/>';
+    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(32,24,16,.22)" stroke-width=".55"/>';
     /* 앞 소매 면 (몸통 안쪽, 오른쪽으로 치우쳐) + 커프스 */
     if(!isPants&&p.sW>0){
       var sx=cx+W*0.28, top=p.t+5, bot=p.sEnd, sw=p.sW*0.92;
