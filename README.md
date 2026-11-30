@@ -9,7 +9,7 @@
 ## v0.5 — 옆면은 진짜 사진으로 · 브라우저 안 AI 누끼 · 칸 단위 수납
 
 ### 1. 옆면 실사화 (1-B)
-- 걸린 옷의 옆면이 **벡터 그림이 아니라 실제 상품 사진**입니다. 누끼 사진을 옆면 실루엣(어깨→소매선→밑단) 안에 눌러 넣어, 원단 결·퀼팅·데님 능선·니트 골지가 사진 그대로 보입니다.
+- 걸린 옷의 옆면이 **벡터 그림이 아니라 실제 상품 사진**입니다. 누끼 사진을 옆면 실루엣(평평한 어깨 → 거의 평행한 몸통 → 물결 밑단) 안에 눌러 넣어, 원단 결·퀼팅·데님 능선·니트 골지가 사진 그대로 보입니다. 옷걸이도 어깨 위로 보입니다.
 - **두께**: 종류·재질에 따라 옆면 폭이 다르고(티셔츠 < 셔츠 < 니트 < 후드 < 패딩 ≈ 코트), 뒤에 어긋난 겹을 깔아 옷감 두께를 냅니다.
 - **입체 음영**: 좌우 원통 그라데이션 + 위에서 내려오는 LED 조명 + 위아래 명암 + 세로 주름을 얹었고, 밑단에는 접힌 그늘을 넣었습니다.
 - 사진이 없는 샘플 5벌(그레이 맨투맨 · 베이지 치노 · 오렌지 스웨트셔츠 · 버건디 니트 · 바람막이)은 기존 벡터 옆면 아트로 남아 있습니다.
@@ -128,17 +128,19 @@
 - **외부 의존성은 AI 누끼 하나뿐**입니다 — `@imgly/background-removal` 1.5.5 (jsDelivr ESM). 이 모듈을 못 불러오면 앱의 나머지는 그대로 동작하고 누끼만 기기 안 방식으로 후퇴합니다.
 - 날씨 값은 Apple Weather(WeatherKit) 2026-11-29 14:01 신원동 기준입니다.
 
-## 스크린샷
+## 스크린샷 (390×844 · 아이폰 크기)
 
-- `screenshots/01_closet_v05.png` — v0.5 기본 옷장(칸 구분선 + 옆면 실사)
-- `screenshots/02_pos_sheet_v05.png` — 옷 카드의 보관 위치 · 칸 바꾸기
-- `screenshots/03_register_v05.png` — 등록 1단계(배경 지우기 3가지 방식)
-- `screenshots/04_ai_progress_v05.png` — AI 모델 진행률
-- `screenshots/05_ai_result_v05.png` — AI 누끼 결과(복잡한 배경 → 옷만)
-- `screenshots/06_cells_pick_v05.png` — 등록 마지막 단계의 칸 선택
-- `screenshots/07_saved_v05.png` — 지정한 칸에 들어간 모습
-- `screenshots/08_socks_v05.png` — 양말 서랍 2칸
-- `screenshots/09_shoes_v05.png` — 신발장 선반 2층 × 2칸
+- `screenshots/01_closet_v05.png` — 기본 옷장: 칸 구분선 + 옆면 실사(사진)
+- `screenshots/02_card_v05.png` — 옷 카드의 보관 위치 표시
+- `screenshots/03_pos_sheet_v05.png` — 보관 위치 · 칸 바꾸기
+- `screenshots/04_register_v05.png` — 등록 1단계: 배경 지우기 3가지 방식
+- `screenshots/05_ai_progress_v05.png` — AI 모델 내려받기 진행률
+- `screenshots/06_ai_result_v05.png` — AI 누끼 결과(복잡한 방 배경 → 옷만)
+- `screenshots/07_cells_pick_v05.png` — 등록 마지막 단계의 칸 선택
+- `screenshots/08_saved_v05.png` — 지정한 칸에 들어간 모습
+- `screenshots/09_socks_v05.png` — 양말 서랍 2칸
+- `screenshots/10_shoes_v05.png` — 신발장 선반 2층 × 2칸
+- `screenshots/01_closet_v04.png` 등 — v0.4 기록
 
 ## 남은 것 / 다음(v0.6 · 앱화) 후보
 
