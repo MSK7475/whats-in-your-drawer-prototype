@@ -2112,9 +2112,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,
          chip:"상의",where:"basic",busy:false};
     var st=currentStation();
-    if(st&&st.items&&st.items.length){ /* 이미 열린 옷장의 종류를 기본값으로 */
-      var last=st.items[st.items.length-1];
-      if(last.chip&&CHIPS.indexOf(last.chip)>=0){REG.chip=last.chip;REG.where=CHIP_WHERE[last.chip]||"basic";}
+    if(st){
+      if(st.id==="shoes"){REG.chip="신발";}
+      else if(st.id==="socks"){REG.chip="양말";}
+      else if(st.id==="outer"){REG.chip="아우터";}
+      else if(st.id==="acc"){REG.chip="모자";}
+      REG.where=CHIP_WHERE[REG.chip]||REG.where;
     }
     openSheet("sheetReg");
     regRender();
@@ -2148,6 +2151,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         '<div class="tips"><b>이렇게 찍어 주세요</b>'+
           '① 옷걸이에 걸어 펴기<br>② 배경은 흰 벽이나 흰 이불<br>③ 옷 전체가 화면에 꽉 차게</div>'+
       '</div>'+
+      '<div class="sec" style="margin:0 0 12px"><h3>종류</h3><div class="locrow">'+CHIPS.map(function(c3){
+        return '<button class="locchip'+(REG.chip===c3?" on":"")+'" data-chip="'+c3+'">'+c3+'</button>';
+      }).join("")+'</div></div>'+
       '<div class="shots">'+
         '<label class="shotbtn"><span>📷</span>사진 찍기<input type="file" accept="image/*" capture="environment" id="regCam"></label>'+
         '<label class="shotbtn"><span>🖼</span>앨범에서 선택<input type="file" accept="image/*" id="regPick"></label>'+
@@ -2186,7 +2192,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function regStep4(){
     var c=(REG.pick>=0&&REG.pick<99)?REG.cands[REG.pick]:null;
-    var name=c?c.model.split(" ").slice(-1)[0]:($("#regName")?$("#regName").value:"");
+    var name=c?c.model:($("#regName")?$("#regName").value:"");
     var h='<p class="reglead">마지막으로 이름과 위치만 확인해 주세요.</p>';
     h+='<div class="regrow">'+
       '<label>사진</label><div class="th" style="width:56px;height:68px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center"><img style="max-width:100%;max-height:100%;object-fit:contain" src="'+(REG.cut?REG.cut.dataURL:REG.front)+'" alt=""></div>'+
@@ -2246,6 +2252,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     });
     var bk=$("#regBack");
     if(bk) bk.addEventListener("click",function(){ REG.step=Math.max(1,REG.step-1); regRender(); });
+    $$("#regBody [data-chip]").forEach(function(b4){
+      b4.addEventListener("click",function(){
+        REG.chip=b4.getAttribute("data-chip"); REG.where=CHIP_WHERE[REG.chip]||REG.where; regRender();
+      });
+    });
     $$("#regBody [data-cand]").forEach(function(b2){
       b2.addEventListener("click",function(){
         REG.pick=parseInt(b2.getAttribute("data-cand"),10);
