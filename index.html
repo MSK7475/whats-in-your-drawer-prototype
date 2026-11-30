@@ -727,6 +727,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   var $=function(s,r){return (r||document).querySelector(s);};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  /* 받침 유무로 조사를 골라 '데님 팬츠는' 처럼 자연스럽게 */
+  function part(word,a,b){
+    var c=String(word||"").trim().slice(-1), code=c.charCodeAt(0);
+    if(!code||code<0xac00||code>0xd7a3) return a+"("+b+")";
+    return (code-0xac00)%28?a:b;
+  }
   var stageEl=$("#stage");
 
   function shade(hex,amt){
@@ -1942,7 +1948,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var it=findItem(POSEDIT.id), st=findStationOf(POSEDIT.id);
     if(!it||!st) return;
     var sel={row:POSEDIT.row,col:POSEDIT.col};
-    var h='<p class="reglead"><b>'+esc(it.name)+'</b> 은(는) 지금 <b>'+esc(posLabel(st,posOf(it,st)))+"</b>에 있어요.</p>";
+    var h='<p class="reglead"><b>'+esc(it.name)+'</b>'+part(it.name,"은","는")+' 지금 <b>'+esc(posLabel(st,posOf(it,st)))+"</b>에 있어요.</p>";
     h+=cellMapHTML(st,POSEDIT.row,POSEDIT.col);
     h+='<p class="cmpick">옮길 칸 · <b>'+esc(posLabel(st,sel))+'</b></p>';
     h+='<div style="display:flex;gap:9px;margin-top:16px"><button class="ghost" id="posCancel">취소</button><button class="primary" id="posSave">이 칸으로 옮기기</button></div>';
@@ -2851,7 +2857,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(st){ st.items=st.items.filter(function(x){return x.id!==id;}); renderStation(st); }
     closeCard();
     idbDel(id).catch(function(){});
-    toast(it.name+"을(를) 지웠어요");
+    toast(it.name+part(it.name,"을","를")+" 지웠어요");
   }
 
   /* ================= init ================= */
