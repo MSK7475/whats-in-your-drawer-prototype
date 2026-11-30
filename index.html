@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.4">
-<title>what's in your drawer · 옷장 프로토타입 v0.4</title>
+<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.5">
+<title>what's in your drawer · 옷장 프로토타입 v0.5</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -517,6 +517,54 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .flyer{position:fixed;z-index:96;pointer-events:none;transform-origin:50% 12%}
 .flyer .gsvg{width:100%;height:100%;overflow:visible}
 
+/* ================= v0.5: 칸(cell) 단위 수납 ================= */
+.rail{justify-content:stretch;padding:0 3px;overflow:visible}
+.cell{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;justify-content:center;align-items:flex-start}
+.cell+.cell::before{content:"";position:absolute;left:0;top:3%;bottom:2%;width:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(120,95,70,.04),rgba(120,95,70,.32) 26%,rgba(120,95,70,.14));
+  box-shadow:1px 0 0 rgba(255,255,255,.62)}
+.cell-items{position:relative;display:flex;justify-content:center;align-items:flex-start;width:100%;height:100%;padding:0 1px}
+.cell-items .garment+.garment{margin-left:-11px}
+.cell.hot::after{content:"";position:absolute;left:1px;right:1px;top:-1px;bottom:-1px;border-radius:7px;pointer-events:none;
+  box-shadow:inset 0 0 0 1.5px rgba(168,105,60,.40),0 0 14px rgba(168,105,60,.16);
+  background:linear-gradient(180deg,rgba(255,246,226,.34),rgba(255,246,226,0) 78%)}
+.shrow .cell-items{justify-content:space-around;align-items:flex-end;gap:2px;height:100%}
+.shrow .cell+.cell::before{top:10%;bottom:8%}
+.sdrawer .s-body .cell-items{justify-content:space-around;align-items:flex-start;gap:3px}
+.sdrawer .s-body .cell+.cell::before{top:6%;bottom:6%;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.06));box-shadow:1px 0 0 rgba(255,255,255,.10)}
+.hats .cell-items{justify-content:space-around;align-items:flex-start;gap:4px}
+.bags .cell-items{justify-content:space-around;align-items:flex-end;gap:4px;height:100%}
+.hats .cell+.cell::before,.shelfline+.bags .cell+.cell::before{top:6%;bottom:6%}
+
+/* 칸 선택 지도(등록·위치 변경) */
+.cmap{display:flex;flex-direction:column;gap:6px;padding:10px 10px 9px;border-radius:14px;
+  background:linear-gradient(180deg,#f9f4ea,#f3ecdf);border:1px solid rgba(120,100,75,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.cmrow{display:flex;align-items:center;gap:8px}
+.cmlab{flex:0 0 58px;font-size:10.5px;color:#9b9187;text-align:right;letter-spacing:-.01em}
+.cmcells{flex:1 1 auto;display:flex;gap:5px}
+.cmcell{position:relative;flex:1 1 0;height:31px;border-radius:7px;background:#fffdf8;border:1px solid rgba(120,100,75,.22);
+  font-size:10.5px;color:#8b8175;display:grid;place-items:center;transition:background .18s,border-color .18s,transform .16s}
+.cmcell .n{position:absolute;right:4px;top:1px;font-size:8px;color:#bcb0a1}
+.cmcell.on{background:#2b2621;color:#fbf7f1;border-color:#2b2621;box-shadow:0 4px 10px rgba(60,45,30,.24)}
+.cmcell.on .n{color:rgba(255,255,255,.62)}
+.cmcell:active{transform:scale(.95)}
+.cmpick{margin:9px 0 0;font-size:11.5px;color:#6b6157;display:flex;align-items:center;gap:6px}
+.cmpick b{color:#3f382f;font-weight:650}
+
+/* 누끼 방식 선택 */
+.cutopts{display:flex;flex-direction:column;gap:7px}
+.cutopt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:11px 12px;border-radius:13px;
+  background:#f7f1e7;border:1.5px solid transparent;transition:border-color .18s,background .18s}
+.cutopt b{font-size:13px;color:#3f382f}
+.cutopt span{font-size:11px;color:#8b8175;line-height:1.45}
+.cutopt.on{border-color:#b98a5f;background:#fffdf8;box-shadow:0 4px 12px rgba(80,60,35,.08)}
+.cutopt .tag{font-size:9.5px;font-weight:700;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:2px 6px;margin-left:5px}
+.aibadge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#4c6446;background:#e7efe4;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.miniedit{padding:3px 8px;border-radius:8px;font-size:10.5px;font-weight:650;background:#f1e7d9;color:#8a6b4f}
+#gcPos{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.procskip{display:block;width:100%;margin-top:11px;padding:11px;border-radius:12px;background:#f2ece1;font-size:12.5px;font-weight:600;color:#6b6157}
+.posgrid{margin-top:2px}
+
 @media (min-width:600px){
   body{background:#e7ded1}
   #app{left:50%;right:auto;width:430px;margin-left:-215px;box-shadow:0 0 0 1px rgba(120,100,75,.10),0 30px 80px rgba(60,45,30,.18)}
@@ -566,6 +614,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       <dt>모델명</dt><dd id="gcModel">—</dd>
       <dt>재질</dt><dd id="gcMat">—</dd>
       <dt id="gcWashLbl">세탁법</dt><dd id="gcWash">—</dd>
+      <dt>보관 위치</dt><dd id="gcPos">—</dd>
     </dl>
     <div class="wear"><span>입은 횟수 <b id="gcWears">0</b>회</span><span class="bar-track"><span class="bar-fill" id="gcBar" style="width:0%"></span></span></div>
     <div class="row"><button class="primary" id="wearBtn">오늘 입기</button><button class="ghost" id="gcClose">닫기</button></div>
@@ -574,7 +623,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.4</span>
+    <span class="v">버전 v0.5</span>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       설정
@@ -619,7 +668,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
     <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.4</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.4</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.5</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.5</span></div></div>
     </div>
   </section>
 
@@ -658,6 +707,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       <div class="steps" id="regSteps"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
     <div id="regBody"></div>
+  </section>
+
+  <section class="sheet" id="sheetPos" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-head"><div class="grip"></div><div class="t"><h2>보관 위치 바꾸기</h2><button class="x close" aria-label="닫기">✕</button></div></div>
+    <div id="posBody"></div>
   </section>
 
   <div class="toast" id="toast"></div>
@@ -771,6 +825,83 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       if(it.photo&&!seen[it.photo]){seen[it.photo]=1;var im=new Image();im.src=it.photo;}
     });});
   })();
+
+  /* ================= v0.5: 칸(칸 단위 레이아웃) =================
+     가구마다 '층(행) × 칸(열)' 격자를 정의하고 옷마다 {row,col}을 붙입니다.
+     위치는 사람이 말하는 단위로 표기합니다 — '2층 왼쪽 3번째 칸'. */
+  var LAYOUTS={
+    basic:{rows:[{label:"2층"},{label:"1층"}],cols:[4,3],chipRow:{"하의":1}},
+    outer:{rows:[{label:"2층"}],cols:[4],chipRow:{}},
+    acc:{rows:[{label:"모자 걸이"},{label:"가방 선반"}],cols:[3,3],chipRow:{"가방":1}},
+    shoes:{rows:[{label:"윗선반"},{label:"아래선반"}],cols:[2,2],chipRow:{}},
+    socks:{rows:[{label:"서랍 1"},{label:"서랍 2"}],cols:[2,2],chipRow:{}}
+  };
+  function layoutOfId(id){return LAYOUTS[id]||LAYOUTS.basic;}
+  function layoutOf(st){return layoutOfId(st&&st.id);}
+  /* 사용자가 직접 지정한 칸 — 이 기기에 저장 */
+  var POS={};
+  try{ POS=JSON.parse(localStorage.getItem("wid_pos")||"{}")||{}; }catch(e){ POS={}; }
+  function savePOS(){ try{ localStorage.setItem("wid_pos",JSON.stringify(POS)); }catch(e){} }
+  function defaultRow(st,it){
+    var L=layoutOf(st);
+    if(L.chipRow&&L.chipRow[it.chip]!=null) return L.chipRow[it.chip];
+    if(st.id==="shoes"||st.id==="socks"){
+      var idx=(st.items||[]).indexOf(it);
+      return Math.max(0,Math.min(L.rows.length-1,Math.floor(idx/Math.max(1,L.cols[0]))));
+    }
+    return 0;
+  }
+  function posOf(it,st){
+    st=st||findStationOf(it.id);
+    if(!st) return {row:0,col:0};
+    var L=layoutOf(st), p=POS[it.id];
+    if(p&&L.rows[p.row]&&p.col!=null&&p.col>=0&&p.col<L.cols[p.row]) return {row:p.row,col:p.col};
+    var r=defaultRow(st,it);
+    var list=(st.items||[]).filter(function(x){return defaultRow(st,x)===r;});
+    var i=Math.max(0,list.indexOf(it)), n=Math.max(1,list.length), cols=L.cols[r];
+    return {row:r,col:Math.min(cols-1,Math.floor(i*cols/n))};
+  }
+  function posLabel(st,p){
+    var L=layoutOf(st);
+    if(!p||!L.rows[p.row]) return "—";
+    return L.rows[p.row].label+" 왼쪽 "+(p.col+1)+"번째 칸";
+  }
+  function cellCounts(st){
+    var L=layoutOf(st), out=[];
+    for(var r=0;r<L.rows.length;r++){ out.push([]); for(var c=0;c<L.cols[r];c++) out[r].push(0); }
+    (st.items||[]).forEach(function(it){
+      var p=posOf(it,st);
+      if(out[p.row]&&out[p.row][p.col]!=null) out[p.row][p.col]++;
+    });
+    return out;
+  }
+  function suggestCell(stId,chip){
+    var L=layoutOfId(stId), st=S[stId], r=0;
+    if(L.chipRow&&L.chipRow[chip]!=null) r=L.chipRow[chip];
+    var counts=st?cellCounts(st):null, best=0, bestN=1e9;
+    for(var c=0;c<L.cols[r];c++){ var n=counts?counts[r][c]:0; if(n<bestN){bestN=n;best=c;} }
+    return {row:r,col:best};
+  }
+  /* 칸 격자 그리기: 등록·위치 변경 화면의 미니 옷장 */
+  function cellMapHTML(st,selRow,selCol){
+    var L=layoutOf(st), counts=cellCounts(st), h='<div class="cmap">';
+    for(var r=0;r<L.rows.length;r++){
+      h+='<div class="cmrow"><span class="cmlab">'+esc(L.rows[r].label)+'</span><div class="cmcells">';
+      for(var c=0;c<L.cols[r];c++){
+        var on=(r===selRow&&c===selCol)?' on':'';
+        h+='<button class="cmcell'+on+'" data-cmrow="'+r+'" data-cmcol="'+c+'" aria-label="'+esc(L.rows[r].label+' '+(c+1)+'번째 칸')+'">'+
+           (c+1)+'번<span class="n">'+(counts[r][c]||"")+'</span></button>';
+      }
+      h+='</div></div>';
+    }
+    return h+'</div>';
+  }
+  function bindCellMap(root,fn){
+    if(!root) return;
+    $$("[data-cmrow]",root).forEach(function(b){
+      b.addEventListener("click",function(){fn(+b.getAttribute("data-cmrow"),+b.getAttribute("data-cmcol"));});
+    });
+  }
 
   /* ================= garment art ================= */
   var uid=0;
@@ -1220,40 +1351,134 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function n2(v){return (+v).toFixed(2);}
   function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.42+4; }
-  function railHTML(st,list){
-    return list.map(function(g){
-      var bw=Math.max(20,sideWidth(g));
-      var lean=((hashOf(g.id+"l")*2-1)*1.5).toFixed(2);
-      return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
-        '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside" style="transform:rotate('+lean+'deg)">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
+
+  /* ---------- v0.5 옆면 실사 ----------
+     실제 상품/내 사진(누끼)을 옆면 실루엣 안에 눌러 넣고, 좌우 원통 음영 + 위아래 조명 +
+     세로 주름을 얹어 '옆에서 본 진짜 옷'처럼 보이게 합니다. 사진이 없으면 기존 벡터 아트. */
+  function sideArt(it){ return it.photo?sidePhotoSVG(it):sideSVG(it); }
+  function photoFolds(p,cx,W){
+    var s="", t=p.t, b=p.b, H=b-t;
+    function n(v){return (+v).toFixed(2);}
+    var ks=[-0.62,-0.16,0.36,0.72];
+    for(var i=0;i<ks.length;i++){
+      var x=cx+ks[i]*W*1.5, wob=(i%2?-1:1)*(0.8+p.seed);
+      s+='<path d="M'+n(x)+' '+n(t+10)+'C'+n(x+wob*1.6)+' '+n(t+H*0.30)+' '+n(x-wob*1.8)+' '+n(t+H*0.64)+' '+n(x+wob)+' '+n(b-3)+
+        '" fill="none" stroke="rgba(0,0,0,'+(i%2?'.09':'.15')+')" stroke-width="'+n(2.1+(i%2?1.2:0.4))+'" stroke-linecap="round"/>';
+    }
+    s+='<path d="M'+n(cx-W*0.30)+' '+n(t+H*0.47)+'q'+n(W*0.85)+' '+n(H*0.02)+' '+n(W*1.72)+' 0" fill="none" stroke="rgba(0,0,0,.11)" stroke-width="1.4"/>';
+    s+='<path d="M'+n(cx-W*0.24)+' '+n(t+8)+'C'+n(cx-W*0.36)+' '+n(t+H*0.24)+' '+n(cx-W*0.26)+' '+n(t+H*0.36)+' '+n(cx-W*0.32)+' '+n(t+H*0.48)+
+      '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.8"/>';
+    return s;
+  }
+  function sidePhotoSVG(it){
+    var p=profileOf(it), cx=17;
+    var d=bodyPath(p,cx);
+    var mx=0;
+    for(var i=0;i<=24;i++){ var f=i/24; mx=Math.max(mx,halfAt(p,f,1),halfAt(p,f,-1)); }
+    var gid="pg"+(uid++), vig="pv"+(uid++), seam="ps"+(uid++), cid="pc"+(uid++);
+    var defs='<defs>'+
+      '<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>'+
+      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.04">'+
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".44"/>'+
+        '<stop offset=".14" stop-color="#ffffff" stop-opacity=".16"/>'+
+        '<stop offset=".42" stop-color="#ffffff" stop-opacity="0"/>'+
+        '<stop offset=".60" stop-color="#000000" stop-opacity=".05"/>'+
+        '<stop offset=".84" stop-color="#000000" stop-opacity=".26"/>'+
+        '<stop offset="1" stop-color="#000000" stop-opacity=".48"/>'+
+      '</linearGradient>'+
+      '<linearGradient id="'+vig+'" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>'+
+        '<stop offset=".17" stop-color="#ffffff" stop-opacity=".04"/>'+
+        '<stop offset=".70" stop-color="#000000" stop-opacity=".03"/>'+
+        '<stop offset="1" stop-color="#000000" stop-opacity=".32"/>'+
+      '</linearGradient>'+
+      '<linearGradient id="'+seam+'" x1="0" y1="0" x2="1" y2="0">'+
+        '<stop offset="0" stop-color="#000000" stop-opacity=".32"/>'+
+        '<stop offset=".45" stop-color="#000000" stop-opacity=".03"/>'+
+        '<stop offset="1" stop-color="#000000" stop-opacity=".30"/>'+
+      '</linearGradient>'+
+      '<pattern id="gzp" width="14" height="14" patternUnits="userSpaceOnUse"><image href="'+GRAIN_URL+'" width="14" height="14"/></pattern>'+
+    '</defs>';
+    var out="";
+    /* 옷걸이 */
+    out+='<g fill="none" stroke="#cdbfa8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
+      '<path d="M'+cx+' 2.2c1.7 0 1.7 2.9 0 2.9"/><path d="M'+cx+' 5.1v3.6"/>'+
+      '<path d="M'+cx+' 8.7C'+(cx-3.8)+' 10 '+(cx-7)+' 12.6 '+(cx-8.8)+' 16.6"/>'+
+      '<path d="M'+cx+' 8.7c3.8 1.3 7 3.9 8.8 7.9"/></g>';
+    /* 사진을 실루엣에 맞춰 얇게 눌러 넣기 + 음영 */
+    out+='<g clip-path="url(#'+cid+')">'+
+      '<image href="'+it.photo+'" x="'+(cx-mx-1.5).toFixed(2)+'" y="'+(p.t-3).toFixed(2)+'" width="'+(mx*2+3).toFixed(2)+'" height="'+(p.b-p.t+5).toFixed(2)+'" preserveAspectRatio="none"/>'+
+      '<rect x="'+(cx-mx-2).toFixed(2)+'" y="'+(p.t-4).toFixed(2)+'" width="'+(mx*2+4).toFixed(2)+'" height="'+(p.b-p.t+9).toFixed(2)+'" fill="url(#'+vig+')"/>'+
+      '<rect x="'+(cx-mx-2).toFixed(2)+'" y="'+(p.t-4).toFixed(2)+'" width="'+(mx*2+4).toFixed(2)+'" height="'+(p.b-p.t+9).toFixed(2)+'" fill="url(#'+gid+')"/>'+
+      '<rect x="'+(cx-mx-2).toFixed(2)+'" y="'+(p.t-4).toFixed(2)+'" width="'+(mx*2+4).toFixed(2)+'" height="'+(p.b-p.t+9).toFixed(2)+
+        '" fill="url(#gzp)" opacity=".16" style="mix-blend-mode:overlay"/>'+
+      photoFolds(p,cx,mx)+
+      '<path d="M'+(cx-mx*0.88).toFixed(2)+' '+(p.b-3.6).toFixed(2)+'h'+(mx*1.76).toFixed(2)+'" stroke="rgba(0,0,0,.34)" stroke-width="1.7"/>'+
+      '<path d="M'+(cx-mx*0.88).toFixed(2)+' '+(p.b-6.4).toFixed(2)+'h'+(mx*1.76).toFixed(2)+'" stroke="rgba(255,255,255,.14)" stroke-width=".9"/>'+
+    '</g>';
+    /* 옆선/테두리 */
+    out+='<path d="'+d+'" fill="none" stroke="rgba(32,24,16,.28)" stroke-width=".55"/>';
+    if(it.cut!=="pants"&&p.sW>0){
+      out+='<path d="M'+(cx+mx*0.58).toFixed(2)+' '+(p.t+9).toFixed(2)+'V'+(p.b-7).toFixed(2)+'" fill="none" stroke="url(#'+seam+')" stroke-width="1.1" opacity=".5"/>';
+      out+='<path d="M'+(cx-mx*0.72).toFixed(2)+' '+(p.b-9).toFixed(2)+'q'+(mx*0.66).toFixed(2)+' 1.8 '+(mx*1.34).toFixed(2)+' 0" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1.1"/>';
+    }
+    return '<svg viewBox="0 0 34 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
+  }
+
+  function garmentHTML(st,g){
+    var bw=Math.max(21,sideWidth(g));
+    var lean=((hashOf(g.id+"l")*2-1)*1.5).toFixed(2);
+    return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
+      '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside" style="transform:rotate('+lean+'deg)">'+sideArt(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
+  }
+  function cellsHTML(st,rowIdx,items,render){
+    var L=layoutOf(st), cols=L.cols[rowIdx], buckets=[], i;
+    for(i=0;i<cols;i++) buckets.push([]);
+    items.forEach(function(it){
+      var p=posOf(it,st);
+      buckets[p.row===rowIdx?Math.min(cols-1,p.col):0].push(it);
+    });
+    return buckets.map(function(list,ci){
+      return '<div class="cell" data-cell="'+rowIdx+'-'+ci+'"><div class="cell-items">'+list.map(render).join("")+'</div></div>';
     }).join("");
+  }
+  function railHTML(st,rowIdx,list){
+    return cellsHTML(st,rowIdx,list,function(g){return garmentHTML(st,g);});
   }
 
   function doorsHTML(){
     return '<div class="door l" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>'+
       '<div class="door r" aria-hidden="true"><div class="face"><span class="knob"></span></div></div>';
   }
+  function wardrobeRows(st){
+    var L=layoutOf(st), rows=[];
+    for(var r=0;r<L.rows.length;r++) rows.push([]);
+    (st.items||[]).forEach(function(it){
+      var p=posOf(it,st);
+      if(rows[p.row]) rows[p.row].push(it); else rows[0].push(it);
+    });
+    return rows;
+  }
   function wardrobeHTML(st){
-    var tops=st.items.filter(function(i){return i.chip!=="하의";});
-    var bottoms=st.items.filter(function(i){return i.chip==="하의";});
-    var single=!bottoms.length;
+    var L=layoutOf(st), rows=wardrobeRows(st);
+    var single=rows.length<2;
     return '<div class="cab'+(single?" single":"")+'" data-cab="'+st.id+'">'+
       '<div class="cab-in"><div class="innerpanel"></div><div class="ledglow"></div>'+
         '<span class="sideline l"></span><span class="sideline r"></span><div class="led"></div>'+
-        '<div class="tier top"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,tops)+'</div></div>'+
-        (single?"":'<div class="divider"></div><div class="tier bottom"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,bottoms)+'</div></div>')+
+        '<div class="tier top"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,0,rows[0])+'</div></div>'+
+        (single?"":'<div class="divider"></div><div class="tier bottom"><div class="rod"></div><div class="rodshadow"></div><div class="rail">'+railHTML(st,1,rows[1]||[])+'</div></div>')+
       '</div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function accessoryHTML(st){
-    var hats=st.items.filter(function(i){return i.chip==="모자";});
-    var bags=st.items.filter(function(i){return i.chip!=="모자";});
+    var hats=[], bags=[];
+    (st.items||[]).forEach(function(it){ (posOf(it,st).row===0?hats:bags).push(it); });
     return '<div class="cab" data-cab="'+st.id+'"><div class="acc-in">'+
-      '<div class="hatbar"></div><div class="hats">'+hats.map(function(h){
+      '<div class="hatbar"></div><div class="hats">'+cellsHTML(st,0,hats,function(h){
         return '<button class="hatitem" data-item="'+h.id+'" data-st="'+st.id+'" aria-label="'+esc(h.name)+'"><span class="hook"></span>'+hatSVG(h.cut,h.color)+'</button>';
-      }).join("")+'</div>'+
-      '<div class="shelfline"></div><div class="bags">'+bags.map(function(b){
+      })+'</div>'+
+      '<div class="shelfline"></div><div class="bags">'+cellsHTML(st,1,bags,function(b){
         return '<button class="bagitem" data-item="'+b.id+'" data-st="'+st.id+'" aria-label="'+esc(b.name)+'">'+bagSVG(b.cut,b.color)+'</button>';
-      }).join("")+'</div><div class="sillbase"></div></div><div class="glow"></div>'+doorsHTML()+'</div>';
+      })+'</div><div class="sillbase"></div></div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function sockSVG(color){
     var gid="sk"+(uid++);
@@ -1333,32 +1558,32 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     return '<svg viewBox="0 0 100 64" aria-hidden="true">'+defs+s+'</svg>';
   }
   function shoesHTML(st){
-    var half=Math.max(1,Math.ceil(st.items.length/2));
-    var rows=[st.items.slice(0,half),st.items.slice(half)];
-    function row(list,cls){
-      return '<div class="shrow '+cls+'">'+list.map(function(s){
+    var rows=[[],[]];
+    (st.items||[]).forEach(function(it){ var p=posOf(it,st); (rows[p.row]||rows[0]).push(it); });
+    function row(list,rIdx,cls){
+      return '<div class="shrow '+cls+'">'+cellsHTML(st,rIdx,list,function(s){
         return '<button class="shoeitem" data-item="'+s.id+'" data-st="'+st.id+'" aria-label="'+esc(s.name)+'">'+
           shoeSVG(s.cut,s.color)+'<span class="shname">'+esc(s.name)+'</span></button>';
-      }).join("")+'</div>';
+      })+'</div>';
     }
     return '<div class="cab shoes" data-cab="'+st.id+'"><div class="cab-in">'+
       '<div class="innerpanel"></div><div class="ledglow"></div>'+
       '<span class="sideline l"></span><span class="sideline r"></span><div class="led"></div>'+
-      row(rows[0],"r1")+'<div class="shshelf s1"></div>'+
-      row(rows[1],"r2")+'<div class="shshelf s2"></div>'+
+      row(rows[0],0,"r1")+'<div class="shshelf s1"></div>'+
+      row(rows[1],1,"r2")+'<div class="shshelf s2"></div>'+
       '</div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function socksHTML(st){
-    var half=Math.max(1,Math.ceil(st.items.length/2));
-    var groups=[st.items.slice(0,half),st.items.slice(half)];
-    function drawer(list){
-      return '<div class="sdrawer"><div class="s-body">'+list.map(function(x){
+    var groups=[[],[]];
+    (st.items||[]).forEach(function(it){ var p=posOf(it,st); (groups[p.row]||groups[0]).push(it); });
+    function drawer(list,rIdx){
+      return '<div class="sdrawer"><div class="s-body">'+cellsHTML(st,rIdx,list,function(x){
         var ball=x.photo?('<img src="'+x.photo+'" alt="" decoding="async">'):sockSVG(x.color);
         return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" role="button" aria-label="'+esc(x.name)+'">'+
           '<span class="ball">'+ball+'</span><b>'+esc(x.name)+'</b></span>';
-      }).join("")+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
+      })+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
     }
-    return '<div class="sockbox" data-cab="'+st.id+'">'+drawer(groups[0])+drawer(groups[1])+'<span class="sglow"></span></div>';
+    return '<div class="sockbox" data-cab="'+st.id+'">'+drawer(groups[0],0)+drawer(groups[1],1)+'<span class="sglow"></span></div>';
   }
   function mirrorHTML(){
     return '<div class="mirrorbox" data-mirror="1"><div class="glass" id="mirrorGlass"></div><span class="mfoot"></span><span class="tag">눌러서 3D 아바타 피팅</span></div>';
@@ -1661,6 +1886,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     }
     paintWears(g);
     $("#gcDel").style.display=g.mine?"block":"none";
+    /* v0.5: 보관 위치(칸) */
+    var stOf=findStationOf(id), p=stOf?posOf(g,stOf):null;
+    var posEl=$("#gcPos");
+    if(posEl){
+      posEl.innerHTML = p ? esc(posLabel(stOf,p))+'<button class="miniedit" id="gcPosEdit">바꾸기</button>' : "—";
+      var pe=$("#gcPosEdit");
+      if(pe) pe.addEventListener("click",function(){ openPos(id); });
+    }
+    $$(".cell.hot").forEach(function(el){el.classList.remove("hot");});
+    if(stOf&&p){
+      var cel=document.querySelector('#furn-'+stOf.id+' .cell[data-cell="'+p.row+'-'+p.col+'"]');
+      if(cel) cel.classList.add("hot");
+    }
     showSelStage(g, document.querySelector('[data-item="'+id+'"]'));
     $("#gcard").classList.add("on");
     updateArm();
@@ -1675,8 +1913,41 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     $("#gcard").classList.remove("on");
     state.selected=null;
     $$("[data-item]").forEach(function(el){el.classList.remove("sel");});
+    $$(".cell.hot").forEach(function(el){el.classList.remove("hot");});
     hideSelStage();
     updateArm();
+  }
+
+  /* ================= v0.5: 보관 위치(칸) 바꾸기 ================= */
+  var POSEDIT=null;
+  function openPos(id){
+    var it=findItem(id), st=findStationOf(id);
+    if(!it||!st) return;
+    var p=posOf(it,st);
+    POSEDIT={id:id,row:p.row,col:p.col};
+    closeCard();
+    renderPosSheet();
+    openSheet("sheetPos");
+  }
+  function renderPosSheet(){
+    if(!POSEDIT) return;
+    var it=findItem(POSEDIT.id), st=findStationOf(POSEDIT.id);
+    if(!it||!st) return;
+    var sel={row:POSEDIT.row,col:POSEDIT.col};
+    var h='<p class="reglead"><b>'+esc(it.name)+'</b> 은(는) 지금 <b>'+esc(posLabel(st,posOf(it,st)))+"</b>에 있어요.</p>";
+    h+=cellMapHTML(st,POSEDIT.row,POSEDIT.col);
+    h+='<p class="cmpick">옮길 칸 · <b>'+esc(posLabel(st,sel))+'</b></p>';
+    h+='<div style="display:flex;gap:9px;margin-top:16px"><button class="ghost" id="posCancel">취소</button><button class="primary" id="posSave">이 칸으로 옮기기</button></div>';
+    h+='<p class="regnote">같은 가구 안에서 칸만 옮길 수 있어요. 옮긴 위치는 이 기기에 저장돼요.</p>';
+    $("#posBody").innerHTML=h;
+    bindCellMap($("#posBody"),function(r,c){ POSEDIT.row=r; POSEDIT.col=c; renderPosSheet(); });
+    $("#posCancel").addEventListener("click",closeSheets);
+    $("#posSave").addEventListener("click",function(){
+      POS[POSEDIT.id]={row:POSEDIT.row,col:POSEDIT.col}; savePOS();
+      renderStation(st); updateArm(); closeSheets();
+      toast(it.name+" → "+posLabel(st,POSEDIT));
+      setTimeout(function(){ selectItem(it.id); },160);
+    });
   }
   function flyerFrom(id){
     var host=document.querySelector('[data-item="'+id+'"] .plate')||document.querySelector('[data-item="'+id+'"]');
@@ -1993,7 +2264,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     {chip:"양말",brand:"무인양품",model:"컬러 양말",material:"면 78% · 폴리 20% · 스판 2%",wash:"찬물 세탁",color:"#2e3138"},
     {chip:"양말",brand:"나이키",model:"에브리데이 쿠션 크루삭스",material:"면 70% · 나일론 26%",wash:"30℃ 세탁 · 안팎 뒤집기",color:"#c9ccd2"}
   ];
-  var REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,chip:"상의",where:"basic",busy:false};
+  var REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,chip:"상의",where:"basic",busy:false,
+    cutMode:"ai",row:0,col:0,run:0};
 
   function hexToRgb(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
   function colorDist(a,b){
@@ -2143,9 +2415,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   function myItems(){ return collect(function(it){return it.mine;}); }
 
   /* ---------- 등록 화면 ---------- */
+  function savedCutMode(){
+    var m="ai";
+    try{ m=localStorage.getItem("wid_cut")||"ai"; }catch(e){}
+    if(m==="ai"){
+      try{ if(navigator.connection&&navigator.connection.saveData) m="fast"; }catch(e){}
+    }
+    return m;
+  }
   function openRegister(){
     REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,
-         chip:"상의",where:"basic",busy:false};
+         chip:"상의",where:"basic",busy:false,cutMode:savedCutMode(),row:0,col:0,run:0};
     var st=currentStation();
     if(st){
       if(st.id==="shoes"){REG.chip="신발";}
@@ -2154,6 +2434,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       else if(st.id==="acc"){REG.chip="모자";}
       REG.where=CHIP_WHERE[REG.chip]||REG.where;
     }
+    var sc=suggestCell(REG.where,REG.chip);
+    REG.row=sc.row; REG.col=sc.col;
     openSheet("sheetReg");
     regRender();
   }
@@ -2170,6 +2452,35 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     else if(REG.step===3) b.innerHTML=regStep3();
     else b.innerHTML=regStep4();
     bindReg();
+  }
+  function connNote(){
+    try{
+      var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      if(!c) return "";
+      if(c.saveData) return " 데이터 절약 모드예요 · Wi-Fi에서 AI를 쓰는 걸 권해요.";
+      var t=c.effectiveType||"";
+      if(/2g|3g|slow/i.test(t)) return " 지금 연결이 느려요("+t+") · 빠른 누끼를 권해요.";
+      if(/4g/i.test(t)) return " 지금 모바일 데이터(4G)일 수 있어요.";
+    }catch(e){}
+    return "";
+  }
+  function cutOptsHTML(){
+    var opts=[
+      {k:"ai",t:"AI 정밀 누끼",s:"복잡한 배경도 깔끔 · 처음 한 번 약 55MB"},
+      {k:"fast",t:"기기 안 빠른 누끼",s:"흰·단색 배경이면 충분 · 다운로드 없음"},
+      {k:"none",t:"사진 그대로",s:"배경을 지우지 않고 쓴다"}
+    ];
+    return '<div class="cutopts">'+opts.map(function(o){
+      var tag=(o.k==="ai"&&AI.ready)?'<span class="tag">준비됨</span>':'';
+      return '<button class="cutopt'+(REG.cutMode===o.k?" on":"")+'" data-cut="'+o.k+'" aria-pressed="'+(REG.cutMode===o.k)+">"+
+        '<b>'+o.t+tag+'</b><span>'+o.s+'</span></button>';
+    }).join("")+'</div>';
+  }
+  function cutNoteText(){
+    if(REG.cutMode==="fast") return "이 기기 안에서 테두리 색을 보고 지워요. 서버·다운로드가 없어서 가장 빨라요.";
+    if(REG.cutMode==="none") return "배경을 지우지 않고 원본 사진을 그대로 옷장에 넣어요.";
+    if(AI.ready) return "AI 모델이 이미 이 브라우저에 저장되어 내려받기 없이 처리해요."+connNote();
+    return "처음 한 번만 AI 모델(약 55MB)을 내려받아요. 이후에는 브라우저 캐시에서 불러와요."+connNote();
   }
   function regStep1(){
     return '<p class="reglead">옷걸이에 걸고 <b>흰 벽·이불</b> 앞에서 정면으로 찍으면 배경이 깔끔하게 지워져요. 앞면 한 장이면 충분하고, 뒷면은 있어도 좋아요.</p>'+
@@ -2197,23 +2508,27 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         '<div class="pv" id="pvFront">'+(REG.front?'<img src="'+REG.front+'" alt="앞면 사진">':'앞면 사진<br>(필수)')+'</div>'+
         '<div class="pv" id="pvBack">'+(REG.back?'<img src="'+REG.back+'" alt="뒷면 사진"><span class="del" data-del="back">✕</span>':'뒷면 사진<br>(선택)')+'</div>'+
       '</div>'+
-      (REG.front?'<div class="regrow"><label>배경 지우기</label><select id="regCut"><option value="1" selected>자동으로 지우기</option><option value="0">사진 그대로 쓰기</option></select></div>':'')+
+      '<div class="sec" style="margin:2px 0 0"><h3>배경 지우기</h3>'+cutOptsHTML()+
+        '<p class="regnote" id="cutNote">'+cutNoteText()+'</p></div>'+
       '<div class="row" style="display:flex;gap:9px;margin-top:14px">'+
         '<button class="primary" id="regNext"'+(REG.front?'':' disabled style="opacity:.45"')+'>다음</button>'+
       '</div>'+
-      '<p class="regnote">사진은 기기 안에서만 처리되고 서버로 보내지 않아요. 프로토타입이라 실제 3D 생성·모델명 검색 대신 같은 순서의 화면을 보여 줍니다.</p>';
+      '<p class="regnote">사진은 기기 안에서만 처리되고 서버로 보내지 않아요. AI 모델도 브라우저 안에서 직접 돌아가요.</p>';
   }
   function regStep2(){
     return '<p class="reglead" id="procLabel">사진을 준비하고 있어요…</p>'+
       '<div class="scanwrap">'+(REG.front?'<img src="'+REG.front+'" alt="">':'')+'</div>'+
       '<div class="progbar"><i id="procBar"></i></div>'+
-      '<p class="regnote" id="procSub">배경 지우기 → 2.5D 모델 만들기 → 모델명 후보 찾기 순서로 진행해요.</p>';
+      '<p class="regnote" id="procSub">배경 지우기 → 2.5D 모델 만들기 → 모델명 후보 찾기 순서로 진행해요.</p>'+
+      (REG.cutMode==="ai"?'<button class="procskip" id="regSkip">AI 내려받기를 기다리지 않고 기기 안 누끼로</button>':'');
   }
   function regStep3(){
     var h='<p class="reglead">사진에서 <b>모델명 후보 3개</b>를 찾았어요. 맞는 것을 고르면 브랜드·재질·세탁법이 채워져요.</p>';
     if(REG.cut&&REG.cut.dataURL){
+      var kind=REG.cut.kind;
+      var ktag=kind==="ai"?'<span class="aibadge">AI 누끼</span>':(kind==="fast"?'<span class="aibadge" style="color:#7a6b57;background:#f1e7d9">기기 안 누끼</span>':'<span class="aibadge" style="color:#7a6b57;background:#f1e7d9">원본</span>');
       h+='<div class="cand on" style="padding:8px"><div class="th" style="width:64px;height:76px"><img src="'+REG.cut.dataURL+'" alt=""></div>'+
-         '<div class="tx"><b>내가 찍은 사진</b><span>누끼 · '+(REG.cut.cut?"배경 지움":"원본")+'</span></div></div>';
+         '<div class="tx"><b>내가 찍은 사진</b><span>'+ktag+'</span></div></div>';
     }
     REG.cands.forEach(function(c,i){
       h+='<button class="cand'+(REG.pick===i?" on":"")+'" data-cand="'+i+'">'+
@@ -2243,6 +2558,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       Object.keys(WHERE_NAME).map(function(k){
         return '<button class="locchip'+(REG.where===k?" on":"")+'" data-where="'+k+'">'+WHERE_NAME[k]+'</button>';
       }).join("")+'</div></div>';
+    var targetSt=S[REG.where]||S.basic;
+    h+='<div class="sec" style="margin-top:12px"><h3>몇 번째 칸에 넣을까요</h3>'+cellMapHTML(targetSt,REG.row,REG.col)+
+      '<p class="cmpick">넣을 자리 · <b>'+esc(posLabel(targetSt,{row:REG.row,col:REG.col}))+'</b></p></div>';
     h+='<div style="display:flex;gap:9px;margin-top:16px"><button class="ghost" id="regBack">이전</button><button class="primary" id="regSave">옷장에 넣기</button></div>';
     h+='<p class="regnote">저장하면 이 기기에 보관돼요. 새로고침해도 그대로 남아요.</p>';
     return h;
@@ -2298,53 +2616,176 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         regRender();
       });
     });
+    $$("#regBody [data-cut]").forEach(function(b5){
+      b5.addEventListener("click",function(){
+        REG.cutMode=b5.getAttribute("data-cut");
+        try{ localStorage.setItem("wid_cut",REG.cutMode); }catch(e){}
+        regRender();
+      });
+    });
+    bindCellMap($("#regBody"),function(r,c){ captureReg4(); REG.row=r; REG.col=c; regRender(); });
+    var sk=$("#regSkip");
+    if(sk) sk.addEventListener("click",function(){
+      REG.run++; REG.cutMode="fast"; REG.busy=false;
+      try{ localStorage.setItem("wid_cut","fast"); }catch(e){}
+      startProcess();
+    });
     $$("#regBody [data-where]").forEach(function(b3){
-      b3.addEventListener("click",function(){ captureReg4(); REG.where=b3.getAttribute("data-where"); regRender(); });
+      b3.addEventListener("click",function(){
+        captureReg4();
+        REG.where=b3.getAttribute("data-where");
+        var sc=suggestCell(REG.where,REG.chip); REG.row=sc.row; REG.col=sc.col;
+        regRender();
+      });
     });
     var ch=$("#regChip");
     if(ch) ch.addEventListener("change",function(){
-      captureReg4(); REG.chip=ch.value; REG.where=CHIP_WHERE[ch.value]||REG.where; regRender();
+      captureReg4(); REG.chip=ch.value; REG.where=CHIP_WHERE[ch.value]||REG.where;
+      var sc2=suggestCell(REG.where,REG.chip); REG.row=sc2.row; REG.col=sc2.col;
+      regRender();
     });
     var sv=$("#regSave");
     if(sv) sv.addEventListener("click",saveRegisteredItem);
   }
+  /* ---------- v0.5: 브라우저 안 AI 배경제거 ----------
+     @imgly/background-removal(ONNX + WASM)을 CDN ESM으로 불러와 복잡한 배경에서도
+     옷만 남깁니다. 모델은 한 번 받으면 브라우저 캐시에 남고, 실패·오프라인·느린 회선에서는
+     기기 안 캔버스 누끼 → 사진 그대로 순서로 안전하게 몰러납니다. */
+  var AI_ESM="https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+  var AI={mod:null,ready:(function(){try{return localStorage.getItem("wid_ai_ready")==="1";}catch(e){return false;}})()};
+  function importAI(){
+    if(AI.mod) return Promise.resolve(AI.mod);
+    return import(AI_ESM).then(function(m){ if(!m||!m.removeBackground) throw new Error("no-api"); AI.mod=m; return m; });
+  }
+  function dataURLToBlob(u){
+    var parts=String(u).split(","), mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/jpeg";
+    var bin=atob(parts[1]||""), arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return new Blob([arr],{type:mime});
+  }
+  function blobToCanvas(blob,maxSide){
+    return new Promise(function(res,rej){
+      var url=URL.createObjectURL(blob), im=new Image();
+      im.onload=function(){
+        try{
+          var w0=im.naturalWidth||im.width, h0=im.naturalHeight||im.height;
+          var sc=Math.min(1,(maxSide||900)/Math.max(1,Math.max(w0,h0)));
+          var cv=document.createElement("canvas");
+          cv.width=Math.max(1,Math.round(w0*sc)); cv.height=Math.max(1,Math.round(h0*sc));
+          cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+          URL.revokeObjectURL(url); res(cv);
+        }catch(e){ URL.revokeObjectURL(url); rej(e); }
+      };
+      im.onerror=function(){ URL.revokeObjectURL(url); rej(new Error("image-decode")); };
+      im.src=url;
+    });
+  }
+  /* 알파 기준으로 잘라내고 옷 대표색 뽑기 (AI·캔버스 공통) */
+  function trimAlphaCanvas(cv){
+    var w=cv.width, h=cv.height, ctx=cv.getContext("2d");
+    var d=ctx.getImageData(0,0,w,h).data;
+    var minX=w,minY=h,maxX=-1,maxY=-1,sr=0,sg=0,sb=0,n=0;
+    for(var y=0;y<h;y++) for(var x=0;x<w;x++){
+      var i=(y*w+x)*4;
+      if(d[i+3]>190){
+        if(x<minX)minX=x; if(x>maxX)maxX=x;
+        if(y<minY)minY=y; if(y>maxY)maxY=y;
+        sr+=d[i]; sg+=d[i+1]; sb+=d[i+2]; n++;
+      }
+    }
+    if(n<80||maxX<=minX||maxY<=minY) return null;
+    var pad=2;
+    minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad);
+    maxX=Math.min(w-1,maxX+pad); maxY=Math.min(h-1,maxY+pad);
+    var cw=maxX-minX+1, ch=maxY-minY+1;
+    var out=document.createElement("canvas");
+    var s2=Math.min(1,520/Math.max(cw,ch));
+    out.width=Math.max(1,Math.round(cw*s2)); out.height=Math.max(1,Math.round(ch*s2));
+    out.getContext("2d").drawImage(cv,minX,minY,cw,ch,0,0,out.width,out.height);
+    return {canvas:out,color:normalizeColor(sr/n,sg/n,sb/n)};
+  }
+  var AI_TIMEOUT=180000;
+  function aiRemove(blob,onProgress){
+    return new Promise(function(res,rej){
+      var done=false;
+      var to=setTimeout(function(){ if(!done){done=true; rej(new Error("timeout"));} },AI_TIMEOUT);
+      importAI().then(function(mod){
+        return mod.removeBackground(blob,{
+          model:"isnet_quint8",
+          output:{format:"image/png"},
+          progress:function(key,cur,tot){ if(!done) onProgress(key,cur,tot); }
+        });
+      }).then(function(b){ if(done) return; done=true; clearTimeout(to); res(b); })
+        .catch(function(e){ if(done) return; done=true; clearTimeout(to); rej(e); });
+    });
+  }
   function startProcess(){
     if(REG.busy) return;
-    var sel=$("#regCut");
-    var useCut=sel?sel.value==="1":true;
-    REG.busy=true; REG.step=2; regRender();
+    REG.busy=true; REG.step=2; REG.run++; var run=REG.run;
+    regRender();
     var bar=$("#procBar"), lab=$("#procLabel"), sub=$("#procSub");
     function setp(p,text,note){
+      if(run!==REG.run) return;
       if(bar) bar.style.width=p+"%";
       if(lab&&text) lab.textContent=text;
-      if(sub&&note) sub.textContent=note;
+      if(sub&&note!=null) sub.textContent=note;
     }
-    setTimeout(function(){
-      /* A3 누끼 */
-      var res=null;
-      try{
-        res=cutoutFromImage(REG.frontImg,900);
-      }catch(e){ res=null; }
-      var cutOK=!!(res&&!res.tooBusy&&res.canvas);
-      var dataURL,color;
-      if(cutOK&&useCut){ dataURL=encodeCanvas(res.canvas); color=res.color; }
-      else { dataURL=REG.front; color=REG.color; }
-      REG.cut={dataURL:dataURL,cut:!!(cutOK&&useCut)};
-      if(cutOK) REG.color=color;
-      setp(52,"누끼를 땄어요","배경을 지우고 옷만 남겼어요.");
+    function finish(dataURL,color,kind){
+      if(run!==REG.run) return;
+      REG.cut={dataURL:dataURL,cut:kind!=="none",kind:kind};
+      if(color) REG.color=color;
+      setp(100, kind==="ai"?"AI 누끼 완료":(kind==="fast"?"기기 안 누끼 완료":"사진 그대로 사용"),"");
       setTimeout(function(){
-        setp(74,"3D 옷 모델을 만드는 중…","2.5D 빌보드로 옷장에 세울 모델을 만들고 있어요.");
-        setTimeout(function(){
-          setp(90,"모델명 후보를 찾는 중…","");
-          setTimeout(function(){
-            REG.cands=matchCandidates(REG.color,REG.chip);
-            REG.pick=REG.cands.length?0:99;
-            setp(100,"후보를 찾았어요","");
-            REG.busy=false; REG.step=3; regRender();
-          },520);
-        },760);
-      },560);
-    },120);
+        if(run!==REG.run) return;
+        REG.cands=matchCandidates(REG.color,REG.chip);
+        REG.pick=REG.cands.length?0:99;
+        REG.busy=false; REG.step=3; regRender();
+      },430);
+    }
+    function canvasFallback(note){
+      if(run!==REG.run) return;
+      setp(58,"기기 안에서 배경을 지우는 중…",note||"테두리 색을 배경으로 보고 지워요.");
+      setTimeout(function(){
+        if(run!==REG.run) return;
+        var res=null;
+        try{ res=cutoutFromImage(REG.frontImg,900); }catch(e){ res=null; }
+        if(res&&!res.tooBusy&&res.canvas) finish(encodeCanvas(res.canvas),res.color,"fast");
+        else finish(REG.front,null,"none");
+      },240);
+    }
+    if(REG.cutMode==="none"){ finish(REG.front,null,"none"); return; }
+    if(REG.cutMode==="fast"){ canvasFallback(); return; }
+    /* ---- AI 경로 ---- */
+    setp(5,"AI 모델을 준비하는 중…", AI.ready?"저장된 모델을 불러와요.":"처음 한 번은 모델(약 55MB)을 내려받아요.");
+    var blob;
+    try{ blob=dataURLToBlob(REG.front); }
+    catch(e){ canvasFallback("사진을 읽지 못해 기기 안 누끼로 처리해요."); return; }
+    var lastPct=5;
+    aiRemove(blob,function(key,cur,tot){
+      if(/^fetch/i.test(key)){
+        var pct=tot?Math.round(6+(cur/tot)*58):24;
+        if(pct>lastPct) lastPct=pct;
+        setp(lastPct,"AI 모델 내려받는 중… "+((cur/1e6).toFixed(1))+" / "+((tot/1e6).toFixed(1))+"MB",
+          "이후에는 다시 받지 않아요(브라우저 캐시).");
+      } else if(/inference|decode/i.test(key)){
+        setp(76,"AI가 배경을 지우는 중…","복잡한 배경에서도 옷만 남겨요.");
+      }
+    }).then(function(outBlob){
+      if(run!==REG.run) return;
+      setp(92,"옷 모양을 다듬는 중…","");
+      return blobToCanvas(outBlob,1000).then(function(cv){
+        var tr=trimAlphaCanvas(cv);
+        if(!tr) throw new Error("empty");
+        try{ localStorage.setItem("wid_ai_ready","1"); }catch(e){}
+        AI.ready=true;
+        finish(encodeCanvas(tr.canvas),tr.color,"ai");
+      });
+    }).catch(function(e){
+      if(run!==REG.run) return;
+      if(String(e&&e.message)==="timeout") toast("AI가 너무 오래 걸렸어요 · 기기 안 누끼로 처리할게요");
+      else toast("AI 누끼를 쓰지 못했어요 · 기기 안 누끼로 처리할게요");
+      canvasFallback("AI 대신 이 기기 안에서 배경을 지워요.");
+    });
   }
   function matchCandidates(color,chip){
     var pool=CATALOG.filter(function(c){return c.chip===chip;});
@@ -2364,11 +2805,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var it={id:id,name:name||"내 옷",chip:chip,cut:CHIP_CUT[chip]||"shirt",color:REG.color,
       model:model||name,brand:brand,material:material||"—",wash:wash||"—",
       wears:0,limit:limit,mine:true,photo:REG.cut?REG.cut.dataURL:REG.front,
-      backPhoto:REG.back||null,createdAt:new Date().toISOString(),where:REG.where};
+      backPhoto:REG.back||null,createdAt:new Date().toISOString(),where:REG.where,
+      cell:{row:REG.row,col:REG.col}};
     var st=S[REG.where]||S.basic;
+    var L=layoutOf(st);
+    if(L.cols[REG.row]==null||REG.col>=L.cols[REG.row]){ var sc=suggestCell(REG.where,chip); REG.row=sc.row; REG.col=sc.col; }
+    it.cell={row:REG.row,col:REG.col};
+    POS[id]={row:REG.row,col:REG.col}; savePOS();
     st.items.push(it);
     st.state="open"; renderStation(st); updateArm();
-    toast(name+" · "+WHERE_NAME[REG.where]+"에 넣었어요");
+    toast(name+" · "+posLabel(st,it.cell)+"에 넣었어요");
     closeSheets();
     setTimeout(function(){ goToStation(st); setTimeout(function(){ selectItem(id); },520); },260);
     idbPut(it).catch(function(err){
@@ -2384,6 +2830,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         var st=S[rec.where]||S.basic;
         if(!st||!st.items) return;
         if(findItem(rec.id)) return;
+        if(rec.cell&&rec.cell.col!=null) POS[rec.id]={row:rec.cell.row||0,col:rec.cell.col};
         st.items.push(rec); dirty[st.id]=1;
       });
       Object.keys(dirty).forEach(function(k){ renderStation(S[k]); });
