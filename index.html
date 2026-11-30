@@ -963,14 +963,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
      - 앞쪽에 소매 면 + 커프스, 뒤쪽에 안감 겹 → 두께감
      - 재질: 퀼팅 채널 / 골지 리브 / 울 주름 / 데님 능선·스티치 / 기모 후드 */
   var CUT_PROFILE={
-    tee:   {sh:3.2,up:6.0,w:6.1,h:6.4,  t:22,b:148,sEnd:104,sW:3.4,kind:"cotton"},
-    shirt: {sh:3.6,up:7.0,w:7.1,h:7.6,  t:21,b:164,sEnd:120,sW:3.9,kind:"cotton"},
-    knit:  {sh:4.0,up:8.0,w:8.1,h:8.8,  t:21,b:168,sEnd:122,sW:4.2,kind:"knit"},
-    hoodie:{sh:4.6,up:9.2,w:9.6,h:10.2, t:22,b:174,sEnd:128,sW:4.8,kind:"fleece"},
-    jacket:{sh:5.6,up:11.2,w:11.8,h:11.4,t:21,b:180,sEnd:134,sW:5.6,kind:"quilt"},
-    coat:  {sh:5.2,up:10.4,w:10.8,h:11.8, t:20,b:196,sEnd:140,sW:5.2,kind:"wool"},
-    pants: {sh:7.4,up:9.6,w:9.8,h:10.4, t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
-    none:  {sh:4.4,up:8.0,w:8.2,h:8.6,  t:22,b:160,sEnd:118,sW:4.2,kind:"cotton"}
+    tee:   {sh:3.2,up:6.0,w:6.1,h:6.4,  t:14,b:150,sEnd:106,sW:3.4,kind:"cotton"},
+    shirt: {sh:3.6,up:7.0,w:7.1,h:7.6,  t:13,b:166,sEnd:122,sW:3.9,kind:"cotton"},
+    knit:  {sh:4.0,up:8.0,w:8.1,h:8.8,  t:13,b:170,sEnd:124,sW:4.2,kind:"knit"},
+    hoodie:{sh:4.6,up:9.2,w:9.6,h:10.2, t:14,b:176,sEnd:130,sW:4.8,kind:"fleece"},
+    jacket:{sh:5.6,up:11.2,w:11.8,h:11.4,t:13,b:182,sEnd:136,sW:5.6,kind:"quilt"},
+    coat:  {sh:5.2,up:10.4,w:10.8,h:11.8, t:12,b:198,sEnd:142,sW:5.2,kind:"wool"},
+    pants: {sh:7.4,up:9.6,w:9.8,h:10.4, t:40,b:192,sEnd:0,  sW:0,  kind:"denim"},
+    none:  {sh:4.4,up:8.0,w:8.2,h:8.6,  t:14,b:162,sEnd:120,sW:4.2,kind:"cotton"}
   };
   var GRAIN_URL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='14' height='14' filter='url(%23n)'/%3E%3C/svg%3E";
   function hashOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h/4294967295;}
@@ -1018,17 +1018,29 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     d+="L"+l[0].toFixed(2)+" "+l[1].toFixed(2);
     return close?d+"Z":d;
   }
+  function sideCurve(pts){
+    if(pts.length<2) return "";
+    var d="L"+((pts[0][0]+pts[1][0])/2).toFixed(2)+" "+((pts[0][1]+pts[1][1])/2).toFixed(2);
+    for(var i=1;i<pts.length-1;i++){
+      var a=pts[i], b2=pts[i+1];
+      d+="Q"+a[0].toFixed(2)+" "+a[1].toFixed(2)+" "+((a[0]+b2[0])/2).toFixed(2)+" "+((a[1]+b2[1])/2).toFixed(2);
+    }
+    var l=pts[pts.length-1];
+    d+="L"+l[0].toFixed(2)+" "+l[1].toFixed(2);
+    return d;
+  }
   function bodyPath(p,cx){
-    var t=p.t,b=p.b,N=40,loop=[];
-    for(var i=0;i<=N;i++){ var f=i/N; loop.push([cx+halfAt(p,f,1), t+(b-t)*f]); }
+    var t=p.t,b=p.b,N=30,R=[],L=[];
+    for(var i=0;i<=N;i++){ var f=i/N; R.push([cx+halfAt(p,f,1), t+(b-t)*f]); L.push([cx-halfAt(p,f,-1), t+(b-t)*f]); }
     var hwR=halfAt(p,1,1), hwL=halfAt(p,1,-1);
-    loop.push([cx+hwR*0.70, b+0.9]);
-    loop.push([cx+hwR*0.28, b+0.2]);
-    loop.push([cx-hwL*0.10, b+1.6]);
-    loop.push([cx-hwL*0.50, b+0.3]);
-    loop.push([cx-hwL*0.86, b+1.1]);
-    for(var j=N;j>=0;j--){ var f2=j/N; loop.push([cx-halfAt(p,f2,-1), t+(b-t)*f2]); }
-    return qSmooth(loop,true);
+    /* 밑단: 천이 접힌 물결 */
+    var hem=[[cx+hwR*0.72,b+1.0],[cx+hwR*0.30,b+0.2],[cx-hwL*0.08,b+1.7],[cx-hwL*0.48,b+0.3],[cx-hwL*0.86,b+1.2]];
+    var d="M"+(cx-p.sh*0.96).toFixed(2)+" "+t.toFixed(2);
+    d+="L"+(cx+p.sh*0.96).toFixed(2)+" "+t.toFixed(2);
+    d+=sideCurve(R);
+    for(var k=0;k<hem.length;k++){ d+="L"+hem[k][0].toFixed(2)+" "+hem[k][1].toFixed(2); }
+    d+=sideCurve(L.slice().reverse());
+    return d+"Z";
   }
   /* ---------- 몸통 텍스처 (몸통 안쪽 클립) ---------- */
   function texture(p,cx,color){
