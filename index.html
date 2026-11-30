@@ -1383,7 +1383,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* 옆면 사진용 실루엣 — 어깨는 평평하고 몸통은 거의 평행한 '걸린 옷' 모양 */
   function photoPath(p,cx,topY){
     var t=topY, b=p.b, N=22, R=[], L=[], i;
-    var hwR=halfAt(p,0.18,1)*1.06, hwL=halfAt(p,0.18,-1)*1.06;
+    var hwR=halfAt(p,0.18,1)*1.18, hwL=halfAt(p,0.18,-1)*1.18;
     for(i=0;i<=N;i++){
       var f=i/N, y=t+(b-t)*f, g=1+0.075*Math.pow(f,1.8);
       R.push([cx+hwR*g, y]); L.push([cx-hwL*g, y]);
@@ -1404,7 +1404,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var p=profileOf(it), cx=17;
     var top=Math.max(8,p.t+5);
     var d=photoPath(p,cx,top);
-    var hwR=halfAt(p,0.18,1)*1.06, hwL=halfAt(p,0.18,-1)*1.06;
+    var hwR=halfAt(p,0.18,1)*1.18, hwL=halfAt(p,0.18,-1)*1.18;
     var mx=Math.max(hwR,hwL)*1.075;
     var gid="pg"+(uid++), vig="pv"+(uid++), seam="ps"+(uid++), cid="pc"+(uid++);
     var boxX=(cx-mx-2).toFixed(2), boxW=(mx*2+4).toFixed(2), boxY=(top-2).toFixed(2), boxH=(p.b-top+5).toFixed(2);
