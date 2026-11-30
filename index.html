@@ -105,8 +105,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rodshadow{position:absolute;left:3%;right:3%;top:6px;height:16px;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(90,70,45,.20),rgba(90,70,45,0))}
 
-.rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:1px;justify-content:space-between;
-  padding:0 12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x}
+.rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:0;justify-content:center;
+  padding:0 9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x}
+.rail .garment+.garment{margin-left:-7px}
 .rail::-webkit-scrollbar{display:none}
 
 /* 걸린 옷: 기본은 세로 옆면, 탭하면 정면으로 돌아 꺼내짐 (2D 크로스페이드) */
@@ -114,7 +115,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
 .garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
   transition:opacity .36s ease,transform .55s var(--spring)}
-.garment .pside svg{width:46px;height:100%;overflow:visible}
+.garment .pside svg{width:46px;height:100%;overflow:visible;filter:drop-shadow(2.5px 1px 2px rgba(58,42,26,.30))}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
 .garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible}
 .garment.sel{z-index:9}
@@ -1068,7 +1069,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         s+='<path d="M'+n(cx-1.1)+' '+n(t+7)+'V'+n(b-12)+'" stroke="'+hi+'.18)" stroke-width=".9"/>';
       }
     } else if(p.kind==="fleece"){
-      s+='<path d="M'+n(cx-W*0.06)+' '+(t+1.5)+'c-5.6 2-7.4 7.8-5.7 12.8 1.3 4.1 4.6 6.6 9 7 1.7-7 .4-14-3.3-19.8z" fill="'+mix(color,"#000000",0.24)+'" stroke="'+lo+'.22)" stroke-width=".8"/>';
+      s+='<path d="M'+n(cx-W*0.02)+' '+(t+2.2)+'c-6.2 2.4-8 8.4-6.2 13.6 1.4 4.4 5 7 9.8 7.4 1.8-7.4.4-14.8-3.6-21z" fill="'+mix(color,"#000000",0.14)+'" stroke="'+lo+'.14)" stroke-width=".7"/>';
+      s+='<path d="M'+n(cx-W*0.02)+' '+(t+4)+'c-4 2-5.4 6.2-4.4 10" fill="none" stroke="'+hi+'.14)" stroke-width="1.3"/>';
       s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'v'+n(H*0.13)+'h'+n(-W*1.24)+'z" fill="'+lo+'.10)"/>';
       s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'" fill="none" stroke="'+lo+'.15)" stroke-width="1.1"/>';
       s+='<rect x="'+n(cx-W*0.98)+'" y="'+n(b-13)+'" width="'+n(W*1.96)+'" height="13" fill="'+lo+'.11)"/>';
@@ -1134,10 +1136,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         '<stop offset="1" stop-color="#000000" stop-opacity=".26"/>'+
       '</linearGradient>'+
       '<linearGradient id="'+sg+'" x1="0" y1="0" x2="1" y2="0">'+
-        '<stop offset="0" stop-color="'+mix(color,"#000000",0.30)+'"/>'+
-        '<stop offset="0.22" stop-color="'+mix(color,"#ffffff",0.20)+'"/>'+
-        '<stop offset="0.66" stop-color="'+color+'"/>'+
-        '<stop offset="1" stop-color="'+mix(color,"#000000",0.34)+'"/>'+
+        '<stop offset="0" stop-color="'+mix(color,"#000000",0.32)+'"/>'+
+        '<stop offset="0.24" stop-color="'+mix(color,"#ffffff",0.12)+'"/>'+
+        '<stop offset="0.68" stop-color="'+color+'"/>'+
+        '<stop offset="1" stop-color="'+mix(color,"#000000",0.36)+'"/>'+
       '</linearGradient>'+
       '<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>'+
     '</defs>';
