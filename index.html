@@ -219,7 +219,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sock{position:relative;flex:1 1 0;max-width:74px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:1px}
 .sock .ball{display:block;width:100%;max-width:66px}
 .sock .ball svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.sock .ball img{width:100%;height:auto;display:block;border-radius:50%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.42)) saturate(1.02)}
+.sock .ball img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
 .sock b{font-size:8.5px;color:rgba(255,255,255,.95);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
 .sock.light b{color:#3f382f}
 .sock.sel .ball{filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
@@ -972,6 +972,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     pants: {sh:7.4,up:9.6,w:9.8,h:10.4, t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
     none:  {sh:4.4,up:8.0,w:8.2,h:8.6,  t:22,b:160,sEnd:118,sW:4.2,kind:"cotton"}
   };
+  var GRAIN_URL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='14' height='14' filter='url(%23n)'/%3E%3C/svg%3E";
   function hashOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h/4294967295;}
   function profileOf(it){
     var base=CUT_PROFILE[it.cut]||CUT_PROFILE.none;
@@ -1142,6 +1143,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         '<stop offset="1" stop-color="'+mix(color,"#000000",0.36)+'"/>'+
       '</linearGradient>'+
       '<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>'+
+      '<pattern id="gzp" width="14" height="14" patternUnits="userSpaceOnUse"><image href="'+GRAIN_URL+'" width="14" height="14"/></pattern>'+
     '</defs>';
     var f='url(#'+gid+')';
     var out="";
@@ -1174,6 +1176,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     /* 텍스처 */
     out+='<g clip-path="url(#'+cid+')">'+
       '<rect x="0" y="0" width="34" height="214" fill="url(#'+vg+')"/>'+
+      '<rect x="0" y="0" width="34" height="214" fill="url(#gzp)" opacity=".16" style="mix-blend-mode:overlay"/>'+
       (isPants?pantsTexture(p,cx,color):texture(p,cx,color))+
       '<path d="M'+(cx-p.sh*0.96).toFixed(2)+' '+(p.t+3.4).toFixed(2)+'Q'+cx+' '+(p.t-0.4).toFixed(2)+' '+(cx+p.sh*0.96).toFixed(2)+' '+(p.t+3.4).toFixed(2)+'" fill="none" stroke="rgba(40,30,20,.32)" stroke-width="1"/>'+
       '<path d="M'+(cx+W*0.42).toFixed(2)+' '+(p.t+7)+'q'+(W*0.34)+' '+n2((p.b-p.t)*0.16)+' '+(W*0.12)+' '+n2((p.b-p.t)*0.34)+'" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1.3"/>'+
