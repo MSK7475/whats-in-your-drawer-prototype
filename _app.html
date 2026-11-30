@@ -14,6 +14,9 @@ fetch(base+'index.html').then(function(r){return r.text();}).then(function(txt){
   document.body.appendChild(holder);
   var code=Array.prototype.map.call(doc.querySelectorAll('script'),function(s){return s.textContent;}).join('\n');
   try{ (0,eval)(code); }catch(e){ document.getElementById('err').textContent='JS ERROR: '+e; }
+  var st=document.createElement('style');
+  st.textContent='.shotbtn input[type=file]{position:static!important;width:120px!important;height:26px!important;opacity:1!important;margin-top:4px}';
+  document.head.appendChild(st);
   document.title='QA app (sha '+sha+')';
 }).catch(function(e){document.getElementById('err').textContent='FETCH FAIL '+e;});
 </script>
