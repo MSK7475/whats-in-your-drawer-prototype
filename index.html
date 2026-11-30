@@ -114,7 +114,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
 .garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
   transition:opacity .36s ease,transform .55s var(--spring)}
-.garment .pside svg{width:34px;height:100%;overflow:visible}
+.garment .pside svg{width:46px;height:100%;overflow:visible}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
 .garment .pfront svg{width:clamp(86px,23vw,106px);height:100%;overflow:visible}
 .garment.sel{z-index:9}
@@ -963,14 +963,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
      - 재질 : 몸통에 클립된 텍스처(퀼팅 채널·골지·울 주름·데님 능선·스티치)
      - 형태 : 앞으로 늘어난 소매(별도 면 + 커프스), 어깨 돔, 밑단 처짐, 옷걸이 */
   var CUT_PROFILE={
-    tee:   {sh:5.0,up:5.4,w:5.2,h:5.6,  t:22,b:148,sEnd:104,sW:3.2,kind:"cotton"},
-    shirt: {sh:5.9,up:6.4,w:6.0,h:6.6,  t:21,b:164,sEnd:120,sW:3.5,kind:"cotton"},
-    knit:  {sh:6.7,up:7.2,w:7.0,h:7.8,  t:21,b:168,sEnd:122,sW:3.8,kind:"knit"},
-    hoodie:{sh:7.9,up:8.6,w:9.0,h:9.6,  t:22,b:174,sEnd:128,sW:4.3,kind:"fleece"},
-    jacket:{sh:9.6,up:10.9,w:11.6,h:11.0,t:21,b:180,sEnd:134,sW:4.9,kind:"quilt"},
-    coat:  {sh:9.0,up:9.8,w:10.4,h:11.6, t:20,b:196,sEnd:140,sW:4.6,kind:"wool"},
-    pants: {sh:7.5,up:7.8,w:8.1,h:8.7,  t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
-    none:  {sh:6.2,up:6.6,w:6.4,h:6.9,  t:22,b:160,sEnd:118,sW:3.5,kind:"cotton"}
+    tee:   {sh:6.4,up:6.9,w:6.7,h:7.2,  t:22,b:148,sEnd:104,sW:4.1,kind:"cotton"},
+    shirt: {sh:7.6,up:8.2,w:7.7,h:8.5,  t:21,b:164,sEnd:120,sW:4.5,kind:"cotton"},
+    knit:  {sh:8.6,up:9.2,w:9.0,h:10.0, t:21,b:168,sEnd:122,sW:4.9,kind:"knit"},
+    hoodie:{sh:10.1,up:11.0,w:11.5,h:12.3,t:22,b:174,sEnd:128,sW:5.5,kind:"fleece"},
+    jacket:{sh:12.3,up:14.0,w:14.9,h:14.1,t:21,b:180,sEnd:134,sW:6.3,kind:"quilt"},
+    coat:  {sh:11.5,up:12.5,w:13.3,h:14.9,t:20,b:196,sEnd:140,sW:5.9,kind:"wool"},
+    pants: {sh:9.6,up:9.9,w:10.4,h:11.2, t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
+    none:  {sh:8.0,up:8.5,w:8.2,h:8.9,  t:22,b:160,sEnd:118,sW:4.5,kind:"cotton"}
   };
   function hashOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h/4294967295;}
   function profileOf(it){
@@ -1122,7 +1122,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     return s;
   }
   function sideSVG(it){
-    var p=profileOf(it), cx=13, color=vivid(it.color,0.16);
+    var p=profileOf(it), cx=17, color=it.color;
     var gid="sd"+(uid++), cid="cp"+(uid++), vg="vt"+(uid++), sg="sv"+(uid++);
     var d=bodyPath(p,cx);
     var isPants=(it.cut==="pants");
@@ -1154,10 +1154,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var out="";
     /* 옷걸이 */
     out+='<g fill="none" stroke="#cdbfa8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
-      '<path d="M13 2.2c1.7 0 1.7 2.9 0 2.9"/>'+
-      '<path d="M13 5.1v3.6"/>'+
-      '<path d="M13 8.7C9.2 10 6 12.6 4.2 16.6"/>'+
-      '<path d="M13 8.7c3.8 1.3 7 3.9 8.8 7.9"/></g>';
+      '<path d="M'+cx+' 2.2c1.7 0 1.7 2.9 0 2.9"/>'+
+      '<path d="M'+cx+' 5.1v3.6"/>'+
+      '<path d="M'+cx+' 8.7C'+(cx-3.8)+' 10 '+(cx-7)+' 12.6 '+(cx-8.8)+' 16.6"/>'+
+      '<path d="M'+cx+' 8.7c3.8 1.3 7 3.9 8.8 7.9"/></g>';
     if(isPants){
       out+='<rect x="'+(cx-p.h*1.3).toFixed(2)+'" y="'+(p.t-10)+'" width="'+(p.h*2.6).toFixed(2)+'" height="3.4" rx="1.7" fill="'+mix(color,"#000000",0.34)+'" stroke="rgba(40,30,20,.30)" stroke-width=".6"/>';
       out+='<path d="M'+(cx-p.h*1.02).toFixed(2)+' '+(p.t-6)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.24)" stroke-width=".9"/>';
@@ -1180,16 +1180,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     }
     /* 몸통 텍스처 */
     out+='<g clip-path="url(#'+cid+')">'+
-      '<rect x="0" y="0" width="26" height="214" fill="url(#'+vg+')"/>'+
+      '<rect x="0" y="0" width="34" height="214" fill="url(#'+vg+')"/>'+
       (isPants?pantsTexture(p,cx,color):texture(p,cx,color))+
       '<path d="M'+(cx-p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'Q'+cx+' '+(p.t-0.6).toFixed(2)+' '+(cx+p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'" fill="none" stroke="rgba(40,30,20,.30)" stroke-width="1"/>'+
       '<path d="M'+(cx+W*0.5).toFixed(2)+' '+(p.t+6)+'q'+(W*0.3)+' '+n2((p.b-p.t)*0.18)+' '+(W*0.1)+' '+n2((p.b-p.t)*0.36)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.3"/>'+
     '</g>';
     out+='<g clip-path="url(#'+cid+')"><rect x="0" y="'+(p.b-8).toFixed(2)+'" width="26" height="10" fill="url(#'+vg+')" opacity=".6"/></g>';
-    return '<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
+    return '<svg viewBox="0 0 34 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
   }
   function n2(v){return v.toFixed(2);}
-  function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.3+3; }
+  function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.24+5; }
   function railHTML(st,list){
     return list.map(function(g){
       var bw=Math.max(20,sideWidth(g));
