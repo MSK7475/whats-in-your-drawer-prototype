@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.3">
-<title>what's in your drawer · 옷장 프로토타입 v0.3</title>
+<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.4">
+<title>what's in your drawer · 옷장 프로토타입 v0.4</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -218,6 +218,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sock{position:relative;flex:1 1 0;max-width:74px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:1px}
 .sock .ball{display:block;width:100%;max-width:66px}
 .sock .ball svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.sock .ball img{width:100%;height:auto;display:block;border-radius:50%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.42)) saturate(1.02)}
 .sock b{font-size:8.5px;color:rgba(255,255,255,.95);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
 .sock.light b{color:#3f382f}
 .sock.sel .ball{filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
@@ -393,6 +394,46 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ask .y{background:#2b2621;color:#fbf7f1}
 .ask .n{background:#f0e9dd;color:#6b6157}
 
+/* ---------- 내 사진으로 등록 ---------- */
+.steps{display:flex;gap:5px;margin:2px 0 8px}
+.steps i{height:3px;flex:1;border-radius:2px;background:#e7ddcd;display:block;transition:background .3s}
+.steps i.on{background:#a8693c}
+.reglead{font-size:12.5px;color:#8b8175;line-height:1.6;margin:0 0 12px}
+.reglead b{color:#5c5349}
+.guidebox{display:flex;gap:14px;align-items:center;padding:13px;border-radius:16px;background:#f7f1e7;margin-bottom:13px}
+.guidebox svg{width:92px;height:106px;flex:0 0 auto}
+.guidebox .tips{font-size:11.5px;color:#6b6157;line-height:1.75}
+.guidebox .tips b{display:block;font-size:12.5px;color:#3f382f;margin-bottom:5px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.shotbtn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 8px;border-radius:15px;background:#fffdf8;border:1.5px dashed rgba(120,100,75,.35);font-size:12.5px;font-weight:650;color:#5c5349}
+.shotbtn span{font-size:19px;line-height:1}
+.shotbtn input{display:none}
+.previews{display:flex;gap:9px;margin-top:11px}
+.pv{position:relative;flex:1;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#f2ece1;display:grid;place-items:center;font-size:11px;color:#a89d90;text-align:center;padding:6px;line-height:1.4}
+.pv img{width:100%;height:100%;object-fit:contain;background-image:repeating-conic-gradient(#f8f4ec 0% 25%,#efe7da 0% 50%);background-size:12px 12px}
+.pv .del{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:rgba(38,32,26,.72);color:#fff;font-size:11px;display:grid;place-items:center}
+.regrow{display:grid;grid-template-columns:82px 1fr;gap:8px 10px;align-items:center;margin-top:12px;font-size:12.5px}
+.regrow label{color:#9b9187;font-size:11.5px}
+.regrow input,.regrow select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(120,100,75,.2);background:#fffdf8;font:inherit;font-size:12.5px;color:#3f382f;-webkit-appearance:none;appearance:none}
+.regrow input[type=number]{max-width:90px}
+.cand{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:11px;border-radius:15px;background:#f7f1e7;margin-bottom:8px;border:1.5px solid transparent}
+.cand.on{border-color:#b98a5f;background:#fffdf8;box-shadow:0 4px 12px rgba(80,60,35,.08)}
+.cand .th{width:54px;height:64px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:17px;color:#b3a89a}
+.cand .th img{width:100%;height:100%;object-fit:contain}
+.cand .tx{flex:1;min-width:0}
+.cand .tx b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .tx span{font-size:11.5px;color:#8b8175}
+.progbar{height:6px;border-radius:3px;background:#ece2d2;overflow:hidden;margin:12px 0 8px}
+.progbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c08a55,#a2632f);transition:width .4s ease}
+.scanwrap{position:relative;border-radius:16px;overflow:hidden;background:#f2ece1;display:grid;place-items:center;padding:10px;height:196px}
+.scanwrap img{max-height:100%;max-width:100%;object-fit:contain}
+.scanwrap::after{content:"";position:absolute;left:0;right:0;height:34%;top:-40%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));animation:scan 1.5s linear infinite}
+@keyframes scan{to{top:112%}}
+.locrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.locchip{padding:9px 12px;border-radius:11px;background:#f2ece1;font-size:12px;font-weight:600;color:#6b6157}
+.locchip.on{background:#2b2621;color:#fbf7f1}
+.regnote{font-size:10.5px;color:#a89d90;line-height:1.55;margin:11px 0 0}
+
 /* ---------- sheets ---------- */
 .backdrop{position:fixed;inset:0;z-index:50;background:rgba(38,30,22,.34);opacity:0;pointer-events:none;transition:opacity .3s;
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -512,7 +553,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   <div class="vnav down" id="vDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>위로 밀면 아래 양말 서랍장</div>
   <div class="vnav up hide" id="vUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>아래로 밀면 기본 옷장</div>
 
-  <button class="add" id="addBtn"><span class="plus">＋</span>옷 더 걸기</button>
+  <button class="add" id="addBtn"><span class="plus">＋</span>옷 등록</button>
   <div class="taphint" id="tapHint"></div>
   <div class="selstage" id="selStage" aria-hidden="true"><div class="selinner" id="selInner"></div></div>
 
@@ -527,11 +568,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </dl>
     <div class="wear"><span>입은 횟수 <b id="gcWears">0</b>회</span><span class="bar-track"><span class="bar-fill" id="gcBar" style="width:0%"></span></span></div>
     <div class="row"><button class="primary" id="wearBtn">오늘 입기</button><button class="ghost" id="gcClose">닫기</button></div>
-    <button class="addlink" id="addBtn2">＋ 옷 더 걸기</button>
+    <button class="addlink" id="addBtn2">＋ 옷 등록</button>
+    <button class="addlink" id="gcDel" style="display:none;color:#b4685a">내 사진 · 이 옷 지우기</button>
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.3</span>
+    <span class="v">버전 v0.4</span>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       설정
@@ -539,9 +581,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
 
   <div class="ask" id="ask" role="dialog" aria-modal="true">
-    <h3>새 옷을 걸까요?</h3>
-    <p>샘플 옷 하나가 여기에 추가돼요.</p>
-    <div class="yn"><button class="y" id="askY">Y</button><button class="n" id="askN">N</button></div>
+    <h3>옷을 등록할까요?</h3>
+    <p>내가 찍은 사진으로 등록하거나,<br>샘플 옷을 하나 넣을 수 있어요.</p>
+    <div class="yn"><button class="y" id="askY">내 사진으로</button><button class="n" id="askN">샘플로</button></div>
+    <button class="addlink" id="askC" style="margin-top:6px">닫기</button>
   </div>
 
   <div class="backdrop" id="backdrop"></div>
@@ -566,8 +609,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       <p class="attr" style="margin-top:10px">고른 색은 모든 가구에 바로 적용돼요.</p>
     </div>
     <div class="sec">
+      <h3>내 옷</h3>
+      <div class="opt">
+        <div><div class="lbl">사진으로 등록</div><div class="sub" id="myCount">이 기기에 저장돼요 · 새로고침해도 유지</div></div>
+        <div class="right"><button class="mini" id="settingsReg">＋ 등록</button></div>
+      </div>
+      <p class="attr" style="margin-top:8px">옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요.</p>
+    </div>
+    <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.3</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.3</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.4</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.4</span></div></div>
     </div>
   </section>
 
@@ -598,6 +649,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       <div style="width:100%;margin-top:14px"><button class="primary" id="fitWear" style="width:100%">이 코디로 확정 · 오늘 입기</button></div>
       <p class="fitnote">코디를 눌러도 <b>미리보기</b>만 해요. 착용 횟수는 <b>확정</b>을 누를 때만 올라가요.</p>
     </div>
+  </section>
+
+  <section class="sheet" id="sheetReg" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-head"><div class="grip"></div>
+      <div class="t"><h2>내 옷 등록</h2><button class="x close" aria-label="닫기">✕</button></div>
+      <div class="steps" id="regSteps"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="regBody"></div>
   </section>
 
   <div class="toast" id="toast"></div>
@@ -657,10 +716,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     {id:"mirror",type:"mirror",title:"거울",sub:"가상 피팅",state:"closed"},
     {id:"window",type:"window",title:"창문",sub:"오늘 날씨 · AI 코디",state:"closed"},
     {id:"socks",type:"socks",title:"양말 서랍장",sub:"서랍 · 양말",state:"closed",row:1,items:[
-      {id:"s1",name:"검정 무지 양말",chip:"양말",color:"#2e3138",model:"무인양품 컬러 양말",material:"면 78% · 폴리 20% · 스판 2%",wash:"찬물 세탁 · 5켤레까지",wears:9,limit:12},
-      {id:"s2",name:"스포츠 양말",chip:"양말",color:"#c9ccd2",model:"나이키 에브리데이 쿠션",material:"면 70% · 나일론 26%",wash:"30℃ 세탁 · 안팎 뒤집기",wears:6,limit:10},
-      {id:"s3",name:"울 니트 양말",chip:"양말",color:"#8a6f4e",model:"코치 울 크루삭스",material:"울 60% · 나일론 40%",wash:"찬물 울 전용세제",wears:3,limit:8},
-      {id:"s4",name:"줄무늬 양말",chip:"양말",color:"#a8564f",model:"해피삭스 스트라이프",material:"면 82% · 스판 3%",wash:"찬물 손세탁",wears:2,limit:8}
+      {id:"s1",name:"차콜 무지 양말",chip:"양말",color:"#2e3138",model:"무인양품 컬러 양말",material:"면 78% · 폴리 20% · 스판 2%",wash:"찬물 세탁 · 5켤레까지",wears:9,limit:12,photo:"assets/socks/sock_charcoal.webp"},
+      {id:"s2",name:"스포츠 양말",chip:"양말",color:"#c9ccd2",model:"나이키 에브리데이 쿠션",material:"면 70% · 나일론 26%",wash:"30℃ 세탁 · 안팎 뒤집기",wears:6,limit:10,photo:"assets/socks/sock_oat.webp"},
+      {id:"s3",name:"울 니트 양말",chip:"양말",color:"#8a6f4e",model:"코치 울 크루삭스",material:"울 60% · 나일론 40%",wash:"찬물 울 전용세제",wears:3,limit:8,photo:"assets/socks/sock_brown.webp"},
+      {id:"s4",name:"줄무늬 양말",chip:"양말",color:"#a8564f",model:"해피삭스 스트라이프",material:"면 82% · 스판 3%",wash:"찬물 손세탁",wears:2,limit:8,photo:"assets/socks/sock_striped.webp"}
     ]}
   ];
 
@@ -669,6 +728,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
            {id:"x2",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:0,limit:8}],
     outer:[{id:"x3",name:"트렌치 재킷",chip:"아우터",cut:"coat",color:"#b8a184",model:"버버리 켄싱턴 트렌치",material:"면 100%",wash:"드라이클리닝 전용",wears:0,limit:10}],
     acc:[{id:"x5",name:"레더 벨트",chip:"가방",cut:"bag",color:"#4b3a2b",model:"무인양품 레더 벨트",material:"소가죽",wash:"가죽 전용 크림",wears:0,limit:20}],
+    shoes:[{id:"x7",name:"그레이 스니커즈",chip:"신발",cut:"sneaker",color:"#b9b6b0",model:"뉴발란스 574",material:"스웨이드 · 메쉬",wash:"전용 클리너 · 그늘 건조",wears:0,limit:30}],
     socks:[{id:"x6",name:"파일 양말",chip:"양말",color:"#d8d3c6",model:"무인양품 파일 삭스",material:"면 90% · 스판 2%",wash:"찬물 세탁",wears:0,limit:10}]
   };
 
@@ -877,169 +937,242 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
 
   /* ================= render stations ================= */
-  /* 옷 종류별 실제 부피(두께) 비율 — 옆면 폭과 봉에서 차지하는 폭에 반영 */
-  function thickOf(it){
-    var c=it.cut, m=it.material||"", n=it.name||"";
-    if(c==="tee") return 0.62;
-    if(c==="shirt") return 0.8;
-    if(c==="knit") return 1.06;
-    if(c==="hoodie") return 1.24;
-    if(c==="jacket") return 1.42;
-    if(c==="coat") return 1.6;
-    if(c==="pants"){
-      if(n.indexOf("데님")>=0||(m.indexOf("면 100")>=0&&n.indexOf("슬랙스")<0)) return 0.94;
-      if(n.indexOf("슬랙스")>=0) return 0.56;
-      return 0.74;
-    }
-    return 1;
-  }
-  /* 옷 종류별 실루엣: 어깨는 좁고 아래로 갈수록 넓어지는 드레이프 + 기장 차이 */
-  var SIDE_GEO={
-    tee:   {top:22,hem:150,w:[4.4,5.4,6.4,7.2],hc:2.2},
-    shirt: {top:21,hem:164,w:[4.8,6.2,7.3,8.2],hc:2.4},
-    knit:  {top:21,hem:168,w:[5.0,6.8,8.0,9.0],hc:2.6},
-    hoodie:{top:22,hem:174,w:[5.2,7.4,8.8,10.0],hc:2.8},
-    jacket:{top:21,hem:184,w:[5.4,8.0,9.6,10.8],hc:2.6},
-    coat:  {top:20,hem:196,w:[5.6,8.6,10.4,11.8],hc:2.4},
-    pants: {top:28,hem:190,w:[4.6,6.6,8.0,9.2],hc:1.8}
+  /* ================= 옆면 걸이 아트 (v0.4) =================
+     실제 옷장 사진처럼 옷마다 부피(두께)·색·재질이 옆면에서도 구분되게 그립니다.
+     viewBox 26×214, 중심 cx=13.
+     - 두께: 아이템 종류·재질별 body 반폭(4.2 ~ 10.6)과 스캘럽(퀼팅)으로 표현
+     - 색   : 좌우로 밝고 어두운 5단 그라데이션 + 위에서 내려오는 빛
+     - 재질 : 몸통에 클립된 텍스처(퀼팅 채널·골지·울 주름·데님 능선·스티치)
+     - 형태 : 앞으로 늘어진 소매, 어깨 돔, 밑단 처짐, 옷걸이 후크 */
+  var CUT_PROFILE={
+    tee:   {sh:4.2,up:4.6,w:4.5,h:4.9,  t:22,b:148,sEnd:104,sW:2.6,kind:"cotton"},
+    shirt: {sh:5.0,up:5.5,w:5.2,h:5.8,  t:21,b:164,sEnd:120,sW:2.9,kind:"cotton"},
+    knit:  {sh:5.8,up:6.3,w:6.1,h:6.8,  t:21,b:168,sEnd:122,sW:3.2,kind:"knit"},
+    hoodie:{sh:6.9,up:7.6,w:7.9,h:8.4,  t:22,b:174,sEnd:128,sW:3.6,kind:"fleece"},
+    jacket:{sh:8.7,up:9.9,w:10.6,h:10.1,t:21,b:180,sEnd:134,sW:4.2,kind:"quilt"},
+    coat:  {sh:7.9,up:8.6,w:9.2,h:10.2, t:20,b:196,sEnd:140,sW:3.9,kind:"wool"},
+    pants: {sh:6.6,up:6.8,w:7.1,h:7.6,  t:46,b:190,sEnd:0,  sW:0,  kind:"denim"},
+    none:  {sh:5.4,up:5.8,w:5.6,h:6.0,  t:22,b:160,sEnd:118,sW:3.0,kind:"cotton"}
   };
-  function sideGeo(it){
-    var base=SIDE_GEO[it.cut]||SIDE_GEO.shirt;
-    var g={top:base.top,hem:base.hem,hc:base.hc,w:base.w.slice(0)};
+  function hashOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h/4294967295;}
+  function profileOf(it){
+    var base=CUT_PROFILE[it.cut]||CUT_PROFILE.none;
+    var p={sh:base.sh,up:base.up,w:base.w,h:base.h,t:base.t,b:base.b,sEnd:base.sEnd,sW:base.sW,kind:base.kind};
+    var r1=hashOf(it.id+"a"), r2=hashOf(it.id+"b"), r3=hashOf(it.id+"c");
+    var k=0.93+r1*0.16;                       /* 같은 종류라도 두께가 조금씩 */
+    p.sh*=k; p.up*=k; p.w*=k; p.h*=k; p.sW*=k;
+    p.b=Math.round(p.b+(r2*10-5));
+    p.sEnd=Math.round(p.sEnd+(r2*8-4));
+    var nm=it.name||"", mat=it.material||"";
     if(it.cut==="pants"){
-      var nm=it.name||"", m=it.material||"";
-      var denim=(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
-      var k=denim?1.1:(nm.indexOf("슬랙스")>=0?0.84:1.0);
-      for(var i=0;i<4;i++) g.w[i]=g.w[i]*k;
+      var denim=(nm.indexOf("데님")>=0||mat.indexOf("면 100")>=0||mat.indexOf("면 98")>=0);
+      if(denim){p.kind="denim";}
+      else if(nm.indexOf("슬랙스")>=0){p.kind="slack";p.w*=0.9;p.h*=0.9;}
+      else {p.kind="chino";}
     }
-    return g;
+    if(it.cut==="jacket"){
+      p.kind=(mat.indexOf("나일론")>=0||mat.indexOf("덕다운")>=0||nm.indexOf("패딩")>=0)?"quilt":"shell";
+    }
+    if(it.cut==="knit"&&nm.indexOf("가디건")>=0){p.kind="knitopen";}
+    p.seed=r3;
+    return p;
   }
-  function sideWidth(it){ return 2*sideGeo(it).w[3]*1.31; }
-  /* 어깨 돔 → 아래로 벌어지는 드레이프 → 굴곡진 밑단 */
-  function drapeD(g){
-    var c=13,t=g.top,h=g.hem,L=h-t,w=g.w;
+  function halfAt(p,f){
+    var s=p.sh,u=p.up,w=p.w,h=p.h,v;
+    if(f<0.10){ v=s+(u-s)*(f/0.10); }
+    else if(f<0.52){ var q=(f-0.10)/0.42; v=u+(w-u)*(q*q*(3-2*q)); }
+    else { var q2=(f-0.52)/0.48; v=w+(h-w)*Math.pow(q2,1.7); }
+    if(p.kind==="quilt"||p.kind==="shell"){ v+=Math.sin(f*Math.PI*10)*0.30*(f>0.05?1:0.3); }
+    if(p.kind==="wool"||p.kind==="fleece"){ v+=Math.sin(f*Math.PI*3.1+p.seed*6)*0.14; }
+    v+=Math.sin(f*17+p.seed*9)*0.06;
+    return v;
+  }
+  function qSmooth(pts,close){
+    if(!pts.length) return "";
+    var d="M"+pts[0][0].toFixed(2)+" "+pts[0][1].toFixed(2);
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1], b=pts[i];
+      d+="Q"+a[0].toFixed(2)+" "+a[1].toFixed(2)+" "+((a[0]+b[0])/2).toFixed(2)+" "+((a[1]+b[1])/2).toFixed(2);
+    }
+    var l=pts[pts.length-1];
+    d+="L"+l[0].toFixed(2)+" "+l[1].toFixed(2);
+    return close?d+"Z":d;
+  }
+  function bodyPath(p,cx){
+    var t=p.t,b=p.b,N=40,loop=[];
+    for(var i=0;i<=N;i++){
+      var f=i/N, y=t+(b-t)*f, w=halfAt(p,f);
+      loop.push([cx+w,y]);
+    }
+    loop.push([cx+halfAt(p,1)*0.55, b+1.9]);
+    loop.push([cx, b+2.7]);
+    loop.push([cx-halfAt(p,1)*0.55, b+1.9]);
+    for(var j=N;j>=0;j--){
+      var f2=j/N, y2=t+(b-t)*f2, w2=halfAt(p,f2);
+      loop.push([cx-w2,y2]);
+    }
+    return qSmooth(loop,true);
+  }
+  /* ---------- 재질 텍스처 (몸통 클립) ---------- */
+  function texture(p,cx,color){
+    var t=p.t,b=p.b,H=b-t,W=halfAt(p,0.6);
     function n(v){return v.toFixed(2);}
-    var d="M"+n(c-w[0])+" "+n(t+2.6);
-    d+="Q"+n(c)+" "+n(t-1.8)+" "+n(c+w[0])+" "+n(t+2.6);
-    d+="C"+n(c+w[0]+0.9)+" "+n(t+L*0.20)+" "+n(c+w[1])+" "+n(t+L*0.40)+" "+n(c+w[1])+" "+n(t+L*0.57);
-    d+="C"+n(c+w[1])+" "+n(t+L*0.75)+" "+n(c+w[2])+" "+n(t+L*0.89)+" "+n(c+w[3])+" "+h;
-    d+="Q"+n(c)+" "+n(h+g.hc)+" "+n(c-w[3])+" "+h;
-    d+="C"+n(c-w[2])+" "+n(t+L*0.89)+" "+n(c-w[1])+" "+n(t+L*0.75)+" "+n(c-w[1])+" "+n(t+L*0.57);
-    d+="C"+n(c-w[1])+" "+n(t+L*0.40)+" "+n(c-w[0]-0.9)+" "+n(t+L*0.20)+" "+n(c-w[0])+" "+n(t+2.6);
-    return d+"Z";
+    var s="";
+    if(p.kind==="quilt"){
+      /* 다운 채널: 밝은 이음선 + 아래 그늘 + 패널 광택 */
+      for(var i=1;i<=5;i++){
+        var y=t+H*(i/5.6);
+        s+='<path d="M'+n(cx-W)+' '+n(y)+'Q'+n(cx)+' '+n(y+1.5)+' '+n(cx+W)+' '+n(y)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.5"/>';
+        s+='<path d="M'+n(cx-W)+' '+n(y-1)+'Q'+n(cx)+' '+n(y+0.5)+' '+n(cx+W)+' '+n(y-1)+'" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".8"/>';
+        s+='<path d="M'+n(cx-W*0.92)+' '+n(y-3.6)+'Q'+n(cx)+' '+n(y-1.6)+' '+n(cx+W*0.92)+' '+n(y-3.6)+'" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3"/>';
+      }
+      s+='<path d="M'+n(cx-W*0.62)+' '+(t+4)+'C'+n(cx-W*0.74)+' '+n(t+H*0.4)+' '+n(cx-W*0.58)+' '+n(t+H*0.7)+' '+n(cx-W*0.66)+' '+n(b-4)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2.4"/>';
+      s+='<path d="M'+n(cx)+' '+(t+3)+'V'+n(b-3)+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1"/>';
+    } else if(p.kind==="shell"){
+      s+='<path d="M'+n(cx-W*0.6)+' '+(t+6)+'C'+n(cx-W*0.72)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.75)+' '+n(cx-W*0.6)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2.6"/>';
+      s+='<path d="M'+n(cx+W*0.18)+' '+(t+3)+'V'+n(b-6)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.1"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(t+H*0.62)+'h'+n(W*1.8)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
+    } else if(p.kind==="wool"){
+      /* 울 코트: 넓고 부드러운 세로 주름 + 라펠 + 벨트선 */
+      for(var k=-3;k<=3;k++){
+        var x=cx+k*W*0.28;
+        s+='<path d="M'+n(x)+' '+(t+5)+'C'+n(x-k*0.6)+' '+n(t+H*0.35)+' '+n(x+k*0.8)+' '+n(t+H*0.68)+' '+n(x+k*0.3)+' '+n(b-5)+'" fill="none" stroke="rgba('+(k%2? '255,255,255,.09':'0,0,0,.10')+')" stroke-width="'+n(1.4+Math.abs(k)*0.5)+'"/>';
+      }
+      s+='<path d="M'+n(cx-W*0.72)+' '+(t+3)+'L'+n(cx-W*0.1)+' '+(t+17)+'" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1"/>';
+      s+='<path d="M'+n(cx+W*0.72)+' '+(t+3)+'L'+n(cx+W*0.08)+' '+(t+17)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.1"/>';
+      s+='<path d="M'+n(cx-W*0.95)+' '+n(t+H*0.56)+'Q'+n(cx)+' '+n(t+H*0.575)+' '+n(cx+W*0.95)+' '+n(t+H*0.56)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.6"/>';
+      s+='<path d="M'+n(cx-W)+' '+n(b-12)+'Q'+n(cx)+' '+n(b-7)+' '+n(cx+W)+' '+n(b-12)+'" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="3"/>';
+    } else if(p.kind==="knit"||p.kind==="knitopen"){
+      /* 골지 세로 리브 + 밑단 시보리 */
+      for(var r=-6;r<=6;r++){
+        var xx=cx+r*W*0.15;
+        s+='<path d="M'+n(xx)+' '+(t+4)+'V'+n(b-9)+'" fill="none" stroke="rgba('+(r%2? '255,255,255,.13':'0,0,0,.11')+')" stroke-width=".9"/>';
+      }
+      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-11)+'" width="'+n(W*1.94)+'" height="11" fill="rgba(0,0,0,.09)"/>';
+      for(var r2=-6;r2<=6;r2++){
+        s+='<path d="M'+n(cx+r2*W*0.15)+' '+n(b-9.5)+'V'+n(b-1)+'" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';
+      }
+      if(p.kind==="knitopen"){
+        s+='<path d="M'+n(cx)+' '+(t+3)+'V'+n(b-10)+'" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>';
+        s+='<path d="M'+n(cx-0.9)+' '+n(t+6)+'V'+n(b-11)+'" stroke="rgba(255,255,255,.14)" stroke-width=".8"/>';
+      }
+    } else if(p.kind==="fleece"){
+      /* 기모 후드: 후드 덩어리 + 캥거루 포켓 + 시보리 */
+      s+='<path d="M'+n(cx-W*0.1)+' '+(t+2)+'c-4.6 1.6-6.2 6.4-4.8 10.6 1.1 3.4 3.8 5.4 7.4 5.8 1.4-5.8.4-11.6-2.6-16.4z" fill="'+shade(color,-18)+'" stroke="rgba(40,30,20,.16)" stroke-width=".7"/>';
+      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'v'+n(H*0.12)+'h'+n(-W*1.24)+'z" fill="rgba(0,0,0,.07)"/>';
+      s+='<path d="M'+n(cx-W*0.62)+' '+n(t+H*0.52)+'h'+n(W*1.24)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>';
+      s+='<rect x="'+n(cx-W*0.97)+'" y="'+n(b-11)+'" width="'+n(W*1.94)+'" height="11" fill="rgba(0,0,0,.08)"/>';
+      for(var r3=-5;r3<=5;r3++){
+        s+='<path d="M'+n(cx+r3*W*0.18)+' '+n(b-9.6)+'V'+n(b-1)+'" stroke="rgba(255,255,255,.09)" stroke-width="1"/>';
+      }
+      s+='<path d="M'+n(cx-W*0.6)+' '+(t+5)+'C'+n(cx-W*0.72)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.7)+' '+n(cx-W*0.58)+' '+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2.2"/>';
+    } else { /* cotton */
+      s+='<path d="M'+n(cx-W*0.55)+' '+(t+6)+'C'+n(cx-W*0.66)+' '+n(t+H*0.38)+' '+n(cx-W*0.42)+' '+n(t+H*0.66)+' '+n(cx-W*0.5)+' '+n(b-6)+'" fill="none" stroke="rgba(255,255,255,.17)" stroke-width="1.5"/>';
+      s+='<path d="M'+n(cx+W*0.3)+' '+(t+9)+'C'+n(cx+W*0.44)+' '+n(t+H*0.4)+' '+n(cx+W*0.22)+' '+n(t+H*0.7)+' '+n(cx+W*0.34)+' '+n(b-8)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/>';
+      var nm2=p.name||"";
+      if(p.cut==="shirt"){
+        s+='<path d="M'+n(cx-W*0.02)+' '+(t+9)+'V'+n(b-8)+'" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".9"/>';
+        for(var bt=0;bt<4;bt++){
+          s+='<circle cx="'+n(cx+1.4)+'" cy="'+n(t+16+bt*9)+'" r=".55" fill="rgba(0,0,0,.18)"/>';
+        }
+      }
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-3.4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>';
+    }
+    return s;
+  }
+  /* 바지: 옷걸이 바에 반 접힌 두 겹 */
+  function pantsTexture(p,cx,color){
+    var t=p.t,b=p.b,H=b-t,W=halfAt(p,0.6),s="";
+    function n(v){return v.toFixed(2);}
+    if(p.kind==="denim"){
+      for(var i=0;i<26;i++){
+        var y=t+i*H/26;
+        s+='<path d="M'+n(cx-W)+' '+n(y)+'l'+n(W*0.28)+' '+n(H/54)+'" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>';
+      }
+      s+='<path d="M'+n(cx-W*0.78)+' '+(t+8)+'V'+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7" stroke-dasharray="1.6 2.4"/>';
+      s+='<path d="M'+n(cx+W*0.74)+' '+(t+8)+'V'+n(b-14)+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".7" stroke-dasharray="1.6 2.4"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(t+H*0.4)+'q'+n(W*0.5)+' '+(H*0.03)+' '+n(W*1.8)+' 0" fill="none" stroke="rgba(0,0,0,.09)" stroke-width="1.4"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-5)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.22)" stroke-width="2.6"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-9)+'h'+n(W*1.8)+'" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';
+    } else if(p.kind==="slack"){
+      s+='<path d="M'+n(cx)+' '+(t+6)+'V'+n(b-7)+'" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>';
+      s+='<path d="M'+n(cx-W*0.2)+' '+(t+6)+'V'+n(b-7)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".9"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.20)" stroke-width="1.6"/>';
+    } else {
+      s+='<path d="M'+n(cx-W*0.6)+' '+(t+8)+'C'+n(cx-W*0.7)+' '+n(t+H*0.4)+' '+n(cx-W*0.5)+' '+n(t+H*0.7)+' '+n(cx-W*0.58)+' '+n(b-8)+'" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/>';
+      s+='<path d="M'+n(cx-W*0.9)+' '+n(b-4)+'h'+n(W*1.8)+'" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>';
+    }
+    return s;
   }
   function sideSVG(it){
-    var color=it.color, cut=it.cut, gid="sd"+(uid++), cpid="kc"+(uid++);
-    var m=it.material||"", nm=it.name||"";
-    var isPants=(cut==="pants");
-    var denim=isPants&&(nm.indexOf("데님")>=0||m.indexOf("면 100")>=0);
-    var g=sideGeo(it), d=drapeD(g);
-    var t=g.top, h=g.hem, L=h-t, W=g.w[3];
-    function f1(v){return v.toFixed(1);}
-    /* 뒤로 겹친 안감/뒷소매 레이어 */
-    var gb={top:t+2.5,hem:h-6,hc:g.hc,w:[g.w[0]*0.8,g.w[1]*0.9,g.w[2]*0.92,g.w[3]*0.9]};
-    var db=drapeD(gb);
+    var p=profileOf(it), cx=13, color=it.color;
+    var gid="sd"+(uid++), cid="cp"+(uid++), vg="vt"+(uid++);
+    var d=bodyPath(p,cx);
+    var isPants=(it.cut==="pants");
+    var W=halfAt(p,0.6);
     var defs='<defs>'+
-      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.28">'+
-        '<stop offset="0" stop-color="'+shade(color,38)+'"/>'+
-        '<stop offset="0.22" stop-color="'+shade(color,16)+'"/>'+
-        '<stop offset="0.52" stop-color="'+color+'"/>'+
-        '<stop offset="0.80" stop-color="'+shade(color,-16)+'"/>'+
-        '<stop offset="1" stop-color="'+shade(color,-40)+'"/>'+
+      '<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0.12">'+
+        '<stop offset="0" stop-color="'+shade(color,34)+'"/>'+
+        '<stop offset="0.16" stop-color="'+shade(color,15)+'"/>'+
+        '<stop offset="0.46" stop-color="'+color+'"/>'+
+        '<stop offset="0.76" stop-color="'+shade(color,-15)+'"/>'+
+        '<stop offset="0.93" stop-color="'+shade(color,-30)+'"/>'+
+        '<stop offset="1" stop-color="'+shade(color,-44)+'"/>'+
       '</linearGradient>'+
-      '<clipPath id="'+cpid+'"><path d="'+d+'"/></clipPath>'+
+      '<linearGradient id="'+vg+'" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>'+
+        '<stop offset="0.3" stop-color="#ffffff" stop-opacity=".04"/>'+
+        '<stop offset="0.72" stop-color="#000000" stop-opacity="0"/>'+
+        '<stop offset="1" stop-color="#000000" stop-opacity=".16"/>'+
+      '</linearGradient>'+
+      '<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>'+
     '</defs>';
     var f='url(#'+gid+')';
-    var out='';
-    /* 옷걸이: 후크 + 어깨선 (옷에 가려 절반만 보임) */
-    out+='<g fill="none" stroke="#d9ccb7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
-      '<path d="M13 2.4c1.9 0 1.9 3 0 3"/>'+
-      '<path d="M13 5.4v3.4"/>'+
-      '<path d="M13 8.8C9.4 10 6.4 12.6 4.6 16.4"/>'+
-      '<path d="M13 8.8c3.6 1.2 6.6 3.8 8.4 7.6"/></g>';
-    if(cut==="hoodie"){
-      out+='<path d="M'+(13-2.6)+' '+(t+2)+'c-3.8 3-5.1 7.8-4 12.1 1 3.9 3.5 6.2 6.8 6.9 1.1-6.8-.2-13.2-2.8-19z" fill="'+shade(color,-16)+'" stroke="rgba(40,30,20,.16)" stroke-width=".7"/>';
-    }
-    /* 뒤 레이어 */
-    out+='<path d="'+db+'" transform="translate(-1.7 1.6)" fill="'+shade(color,-24)+'" stroke="rgba(38,28,18,.20)" stroke-width=".7"/>';
-    /* 앞 레이어 */
-    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(38,28,18,.28)" stroke-width=".85"/>';
-    /* 안쪽 음영·주름·텍스처 */
-    var inn='';
-    inn+='<path d="M'+f1(13-W*0.30)+' '+(t+5)+'C'+f1(13-W*0.56)+' '+f1(t+L*0.38)+' '+f1(13-W*0.24)+' '+f1(t+L*0.68)+' '+f1(13-W*0.46)+' '+(h-6)+'" stroke="rgba(0,0,0,.11)" stroke-width="2.4" fill="none"/>';
-    inn+='<path d="M'+f1(13+W*0.32)+' '+(t+7)+'C'+f1(13+W*0.56)+' '+f1(t+L*0.40)+' '+f1(13+W*0.26)+' '+f1(t+L*0.70)+' '+f1(13+W*0.48)+' '+(h-9)+'" stroke="rgba(255,255,255,.22)" stroke-width="2.2" fill="none"/>';
-    inn+='<path d="M'+f1(13-W*0.8)+' '+(h-9)+'Q13 '+(h-1)+' '+f1(13+W*0.8)+' '+(h-9)+'" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1.2"/>';
-    inn+='<path d="M'+f1(13-W*0.45)+' '+(h-16)+'Q13 '+(h-8)+' '+f1(13+W*0.45)+' '+(h-16)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
-    if(m.indexOf("가죽")>=0){
-      inn+='<path d="M'+f1(13-W*0.5)+' '+(t+10)+'L'+f1(13-W*0.95)+' '+(h-8)+'" stroke="rgba(255,255,255,.38)" stroke-width="1.6" fill="none"/>';
-      inn+='<path d="M'+f1(13-W*0.2)+' '+(t+12)+'L'+f1(13-W*0.6)+' '+(h-12)+'" stroke="rgba(0,0,0,.10)" stroke-width="1.2" fill="none"/>';
-    } else if(m.indexOf("울")>=0||cut==="coat"||cut==="knit"){
-      for(var q=-3;q<=3;q++){
-        inn+='<path d="M'+f1(13+q*W*0.27)+' '+(t+6)+'q0.9 '+f1(L*0.22)+' 0 '+f1(L*0.44)+'q-0.9 '+f1(L*0.22)+' 0 '+f1(L*0.44)+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';
-      }
-    } else if(m.indexOf("면")>=0){
-      inn+='<path d="M'+f1(13-W*0.4)+' '+(t+8)+'q1.2 '+f1(L*0.3)+' 0 '+f1(L*0.6)+'" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1"/>';
-      inn+='<path d="M'+f1(13+W*0.3)+' '+(t+10)+'q-1.1 '+f1(L*0.3)+' 0 '+f1(L*0.58)+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="1"/>';
-    } else {
-      inn+='<path d="M'+f1(13-W*0.42)+' '+(t+8)+'q1 '+f1(L*0.3)+' 0 '+f1(L*0.6)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
-    }
-    var det='';
-    /* 어깨선(옷걸이에 걸린 목 부분) */
-    det+='<path d="M'+f1(13-g.w[0]*0.95)+' '+(t+3.2)+'Q13 '+(t-0.6)+' '+f1(13+g.w[0]*0.95)+' '+(t+3.2)+'" fill="none" stroke="rgba(40,30,20,.24)" stroke-width=".9"/>';
-    if(cut==="shirt"||cut==="tee"){
-      det+='<path d="M'+f1(13-g.w[0]*0.75)+' '+(t+3)+'q'+f1(g.w[0]*0.75)+' 3.2 '+f1(g.w[0]*1.5)+' 0" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>';
-    }
-    if(cut==="shirt"){
-      det+='<path d="M13 '+(t+4)+'V'+(t+16)+'" stroke="rgba(40,30,20,.16)" stroke-width=".9" fill="none"/>';
-      det+='<path d="M'+f1(13-W*0.92)+' '+f1(t+L*0.66)+'Q13 '+f1(t+L*0.70)+' '+f1(13+W*0.92)+' '+f1(t+L*0.66)+'" fill="none" stroke="rgba(0,0,0,.09)" stroke-width=".9"/>';
-    }
-    if(cut==="knit"){
-      det+='<rect x="'+f1(13-W*0.95)+'" y="'+(h-12)+'" width="'+f1(W*1.9)+'" height="12" fill="rgba(0,0,0,.07)"/>';
-      for(var k2=0;k2<6;k2++){det+='<path d="M'+f1(13-W*0.9+k2*W*0.36)+' '+(h-10)+'v8" stroke="rgba(255,255,255,.12)" stroke-width="1"/>';}
-    }
-    if(cut==="hoodie"){
-      det+='<rect x="'+f1(13-W*0.95)+'" y="'+(h-13)+'" width="'+f1(W*1.9)+'" height="13" fill="rgba(0,0,0,.08)"/>';
-      for(var k3=0;k3<5;k3++){det+='<path d="M'+f1(13-W*0.72+k3*W*0.36)+' '+(h-11)+'v9" stroke="rgba(255,255,255,.10)" stroke-width="1"/>';}
-      det+='<path d="M'+f1(13-W*0.8)+' '+f1(t+L*0.58)+'q'+f1(W*0.45)+' 3.4 '+f1(W*0.9)+' 0" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1"/>';
-    }
-    if(cut==="jacket"){
-      /* 패딩 퀼팅 굴곡 */
-      for(var k4=1;k4<=5;k4++){
-        var yy=t+L*(k4/6);
-        det+='<path d="M'+f1(13-W*0.98)+' '+f1(yy)+'Q13 '+f1(yy+2.6)+' '+f1(13+W*0.98)+' '+f1(yy)+'" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1.1"/>';
-        det+='<path d="M'+f1(13-W*0.98)+' '+f1(yy+1.6)+'Q13 '+f1(yy+4.2)+' '+f1(13+W*0.98)+' '+f1(yy+1.6)+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.1"/>';
-      }
-      det+='<path d="M13 '+(t+4)+'V'+(h-4)+'" stroke="rgba(0,0,0,.13)" stroke-width="1.1" fill="none"/>';
-    }
-    if(cut==="coat"){
-      det+='<path d="M'+f1(13-W*0.7)+' '+(t+4)+'L13 '+(t+14)+'L'+f1(13+W*0.7)+' '+(t+4)+'" fill="none" stroke="rgba(40,30,20,.18)" stroke-width="1"/>';
-      det+='<path d="M'+f1(13-W)+' '+f1(t+L*0.54)+'Q13 '+f1(t+L*0.58)+' '+f1(13+W)+' '+f1(t+L*0.54)+'" fill="none" stroke="rgba(40,30,20,.16)" stroke-width="1.2"/>';
-      det+='<rect x="'+f1(13-W)+'" y="'+f1(t+L*0.54)+'" width="'+f1(W*2)+'" height="3.4" fill="rgba(40,30,20,.10)"/>';
-    }
+    var out="";
+    /* 옷걸이 (후크 + 어깨선) */
+    out+='<g fill="none" stroke="#cdbfa8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">'+
+      '<path d="M13 2.2c1.7 0 1.7 2.9 0 2.9"/>'+
+      '<path d="M13 5.1v3.6"/>'+
+      '<path d="M13 8.7C9.2 10 6 12.6 4.2 16.6"/>'+
+      '<path d="M13 8.7c3.8 1.3 7 3.9 8.8 7.9"/></g>';
     if(isPants){
-      /* 바지걸이 바 + 반 접힌 두 겹 */
-      det+='<rect x="'+f1(13-g.w[0]*1.35)+'" y="'+(t-9)+'" width="'+f1(g.w[0]*2.7)+'" height="4.2" rx="2" fill="'+shade(color,-28)+'" stroke="rgba(40,30,20,.22)" stroke-width=".6"/>';
-      det+='<path d="M'+f1(13-g.w[0]*1.05)+' '+(t-4)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.24)" stroke-width="1"/>';
-      det+='<path d="M13 '+(t+2)+'V'+(h-6)+'" stroke="rgba(0,0,0,.14)" stroke-width="1.3" fill="none"/>';
-      det+='<path d="M'+f1(13-W*0.55)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none"/>';
-      det+='<path d="M'+f1(13-W*0.9)+' '+(h-15)+'h'+f1(W*1.8)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';
-      det+='<path d="M'+f1(13-W*0.9)+' '+(h-4)+'h'+f1(W*1.8)+'" stroke="rgba(0,0,0,.20)" stroke-width="2.2"/>';
-      if(denim){
-        det+='<path d="M'+f1(13-W*0.62)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.34)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
-        det+='<path d="M'+f1(13+W*0.56)+' '+(t+10)+'V'+(h-18)+'" stroke="rgba(255,255,255,.28)" stroke-width=".9" stroke-dasharray="2 3" fill="none"/>';
-      } else {
-        det+='<path d="M'+f1(13-W*0.18)+' '+(t+8)+'V'+(h-16)+'" stroke="rgba(0,0,0,.10)" stroke-width="1" fill="none"/>';
-      }
+      out+='<rect x="'+(cx-p.h*1.35).toFixed(2)+'" y="'+(p.t-10)+'" width="'+(p.h*2.7).toFixed(2)+'" height="3.4" rx="1.7" fill="'+shade(color,-30)+'" stroke="rgba(40,30,20,.28)" stroke-width=".6"/>';
+      out+='<path d="M'+(cx-p.h*1.05).toFixed(2)+' '+(p.t-6)+'c-1 4-1 8 0 12" fill="none" stroke="rgba(40,30,20,.22)" stroke-width=".9"/>';
     }
-    var svg='<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs;
-    svg+=out;
-    svg+='<g clip-path="url(#'+cpid+')">'+inn+det+'</g>';
-    svg+='</svg>';
+    /* 뒤로 비치는 겹 (안감) */
+    out+='<path d="'+d+'" transform="translate(-1.4 1.2)" fill="'+shade(color,-30)+'" stroke="rgba(30,22,14,.22)" stroke-width=".6" opacity=".85"/>';
+    /* 몸통 */
+    out+='<path d="'+d+'" fill="'+f+'" stroke="rgba(32,24,16,.40)" stroke-width=".75"/>';
+    /* 소매 (앞으로 늘어짐) */
+    if(!isPants&&p.sW>0){
+      var sx=cx-p.w*0.46, top=p.t+3.2, bot=p.sEnd, sw=p.sW;
+      var sl='M'+(sx-sw*0.62).toFixed(2)+' '+top.toFixed(2)+
+        'C'+(sx-sw*0.95).toFixed(2)+' '+(top+ (bot-top)*0.5).toFixed(2)+' '+(sx-sw*0.98).toFixed(2)+' '+(bot-6).toFixed(2)+' '+(sx-sw*0.9).toFixed(2)+' '+bot.toFixed(2)+
+        'Q'+sx.toFixed(2)+' '+(bot+2.2).toFixed(2)+' '+(sx+sw*0.82).toFixed(2)+' '+bot.toFixed(2)+
+        'C'+(sx+sw*0.95).toFixed(2)+' '+(bot-8).toFixed(2)+' '+(sx+sw*0.8).toFixed(2)+' '+(top+(bot-top)*0.45).toFixed(2)+' '+(sx+sw*0.5).toFixed(2)+' '+top.toFixed(2)+'Z';
+      out+='<path d="'+sl+'" fill="'+f+'" stroke="rgba(32,24,16,.30)" stroke-width=".6" opacity=".97"/>';
+      /* 소매 그늘(몸통 위) / 커프스 */
+      out+='<path d="M'+(sx+sw*0.55).toFixed(2)+' '+top.toFixed(2)+'V'+bot.toFixed(2)+'" stroke="rgba(0,0,0,.20)" stroke-width="2.6" opacity=".55"/>';
+      out+='<path d="M'+(sx-sw*0.92).toFixed(2)+' '+(bot-3.2).toFixed(2)+'q'+(sw*0.9).toFixed(2)+' '+(1.6)+' '+(sw*1.7).toFixed(2)+' 0" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1.1"/>';
+      out+='<path d="M'+(sx-sw*0.55).toFixed(2)+' '+(top+2).toFixed(2)+'q'+(sw*0.4).toFixed(2)+' '+(bot-top)*0.12+' '+(sw*0.2).toFixed(2)+' '+(bot-top)*0.24+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
+    }
+    /* 몸통 텍스처 */
+    out+='<g clip-path="url(#'+cid+')">'+
+      '<rect x="0" y="0" width="26" height="214" fill="url(#'+vg+')"/>'+
+      (isPants?pantsTexture(p,cx,color):texture(p,cx,color))+
+      /* 어깨·겨드랑이 이음선 */
+      '<path d="M'+(cx-p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'Q'+cx+' '+(p.t-0.6).toFixed(2)+' '+(cx+p.sh*0.94).toFixed(2)+' '+(p.t+3).toFixed(2)+'" fill="none" stroke="rgba(40,30,20,.26)" stroke-width=".9"/>'+
+      '<path d="M'+(cx+W*0.55).toFixed(2)+' '+(p.t+5)+'q'+(W*0.3)+' '+(p.b-p.t)*0.18+' '+(W*0.12)+' '+(p.b-p.t)*0.36+'" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>'+
+    '</g>';
+    /* 밑단 안쪽 그늘 */
+    out+='<g clip-path="url(#'+cid+')"><rect x="0" y="'+(p.b-7).toFixed(2)+'" width="26" height="9" fill="url(#'+vg+')" opacity=".5"/></g>';
+    var svg='<svg viewBox="0 0 26 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
     return svg;
   }
+  function sideWidth(it){ return 2*halfAt(profileOf(it),0.62)*1.34+4; }
   function railHTML(st,list){
     return list.map(function(g){
-      var bw=Math.max(24,sideWidth(g)+8);
+      var bw=Math.max(22,sideWidth(g));
       return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
         '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside">'+sideSVG(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
     }).join("");
@@ -1169,8 +1302,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     var groups=[st.items.slice(0,half),st.items.slice(half)];
     function drawer(list){
       return '<div class="sdrawer"><div class="s-body">'+list.map(function(x){
+        var ball=x.photo?('<img src="'+x.photo+'" alt="" decoding="async">'):sockSVG(x.color);
         return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" role="button" aria-label="'+esc(x.name)+'">'+
-          '<span class="ball">'+sockSVG(x.color)+'</span><b>'+esc(x.name)+'</b></span>';
+          '<span class="ball">'+ball+'</span><b>'+esc(x.name)+'</b></span>';
       }).join("")+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
     }
     return '<div class="sockbox" data-cab="'+st.id+'">'+drawer(groups[0])+drawer(groups[1])+'<span class="sglow"></span></div>';
@@ -1225,7 +1359,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   function updateArm(){
     var st=currentStation(); if(!st) return;
     var isOpen=st.state==="open";
-    var canAdd=isOpen&&(st.type==="wardrobe"||st.type==="accessory"||st.type==="socks");
+    var canAdd=isOpen&&(st.type==="wardrobe"||st.type==="accessory"||st.type==="socks"||st.type==="shoes");
     $("#addBtn").classList.toggle("on",canAdd);
     $("#addBtn").classList.toggle("behind",$("#gcard").classList.contains("on"));
     $("#backBtn").classList.toggle("on",isOpen);
@@ -1475,6 +1609,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       $("#gcard").classList.remove("hasPhoto");
     }
     paintWears(g);
+    $("#gcDel").style.display=g.mine?"block":"none";
     showSelStage(g, document.querySelector('[data-item="'+id+'"]'));
     $("#gcard").classList.add("on");
     updateArm();
@@ -1736,11 +1871,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   $("#backBtn").addEventListener("click",function(){var st=currentStation();if(st)closeStation(st);});
   $("#addBtn").addEventListener("click",askAdd);
   $("#addBtn2").addEventListener("click",askAdd);
-  $("#askY").addEventListener("click",addItem);
-  $("#askN").addEventListener("click",closeAsk);
+  $("#askY").addEventListener("click",function(){closeAsk();openRegister();});
+  $("#askN").addEventListener("click",addItem);
+  $("#askC").addEventListener("click",closeAsk);
+  $("#settingsReg").addEventListener("click",function(){closeSheets();openRegister();});
+  $("#gcDel").addEventListener("click",function(){if(state.selected)removeMyItem(state.selected);});
   $("#gcClose").addEventListener("click",closeCard);
   $("#wearBtn").addEventListener("click",function(){if(state.selected)wearItem(state.selected);});
-  $("#settingsBtn").addEventListener("click",function(){openSheet("sheetSettings");});
+  $("#settingsBtn").addEventListener("click",function(){
+    var n=myItems().length;
+    $("#myCount").textContent=n?("내가 등록한 옷 "+n+"벌 · 이 기기에 저장"):"이 기기에 저장돼요 · 새로고침해도 유지";
+    openSheet("sheetSettings");
+  });
   $("#backdrop").addEventListener("click",closeSheets);
   $$(".sheet .close").forEach(function(b){b.addEventListener("click",closeSheets);});
   $("#fitWear").addEventListener("click",function(){
@@ -1766,6 +1908,435 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     });
   });
 
+  /* ================= 내 사진으로 등록 (v0.4) =================
+     문서 「what's in your drawer 개발 명세서」 FLOW-A / SC-10 / SC-14 순서를 그대로 따릅니다.
+     A1 촬영 가이드 → A2 사진 1~2장 → A3 기기 내 누끼(캔버스) → A4 저장(IndexedDB)
+     → A5 3D(2.5D 빌보드) 생성 → A6 모델명 후보 3개 → A7 정보 자동 채움
+     → A8 저장 → A9 옷장 위치 지정 */
+  var WEBP=(function(){try{var c=document.createElement("canvas");c.width=c.height=1;return c.toDataURL("image/webp").indexOf("webp")>0;}catch(e){return false;}})();
+  var CHIPS=["상의","하의","아우터","모자","가방","신발","양말"];
+  var CHIP_CUT={상의:"shirt",하의:"pants",아우터:"jacket",모자:"cap",가방:"tote",신발:"sneaker",양말:"sock"};
+  var CHIP_WHERE={상의:"basic",하의:"basic",아우터:"outer",모자:"acc",가방:"acc",신발:"shoes",양말:"socks"};
+  var WHERE_NAME={basic:"기본 옷장",outer:"외투 옷장",acc:"액세서리",shoes:"신발장",socks:"양말 서랍"};
+  /* A6 모델명 후보 매칭용 로컬 상품 목록 (프로토타입) */
+  var CATALOG=[
+    {chip:"상의",brand:"무인양품",model:"워싱 옥스포드 버튼다운 셔츠",material:"면 100%",wash:"찬물 단독 세탁 · 건조기 금지",color:"#f0e9dc"},
+    {chip:"상의",brand:"유니클로",model:"슈프림 크루넥 티셔츠",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",color:"#f7f2e7"},
+    {chip:"상의",brand:"무인양품",model:"워셔블 울 미들 게이지 크루넥 스웨터",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",color:"#4a4a4c"},
+    {chip:"상의",brand:"챔피온",model:"리버스 위브 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",color:"#9a9a95"},
+    {chip:"상의",brand:"무인양품",model:"안감 기모 스웨트 집업 후디",material:"면 68% · 폴리 32%",wash:"30℃ 중성세제 · 뒤집어 세탁",color:"#6f7378"},
+    {chip:"상의",brand:"자라",model:"베이직 크루넥 니트",material:"아크릴 70% · 울 30%",wash:"찬물 손세탁",color:"#b9a480"},
+    {chip:"하의",brand:"리바이스",model:"501 오리지널 진",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",color:"#6f8bab"},
+    {chip:"하의",brand:"무인양품",model:"건조가 빠른 원턱 와이드 팬츠",material:"폴리 66% · 레이온 28%",wash:"드라이클리닝 권장",color:"#33343a"},
+    {chip:"하의",brand:"무인양품",model:"치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",color:"#b9a480"},
+    {chip:"아우터",brand:"무인양품",model:"캐시미어 혼방 스텐 칼라 코트",material:"캐시미어 혼방",wash:"드라이클리닝 전용",color:"#35343a"},
+    {chip:"아우터",brand:"노스페이스",model:"플라이하이커 자켓",material:"나일론 100%",wash:"30℃ 손세탁 · 그늘 건조",color:"#6d7c6a"},
+    {chip:"아우터",brand:"무인양품",model:"경량다운 포케터블 스탠드 칼라 재킷",material:"나일론 100% · 덕다운 90%",wash:"중성세제 단독 세탁",color:"#2f333a"},
+    {chip:"모자",brand:"무신사 스탠다드",model:"비니",material:"울 50% · 아크릴 50%",wash:"찬물 손세탁",color:"#c9b7a1"},
+    {chip:"모자",brand:"폴로",model:"클래식 볼캡",material:"면 100%",wash:"손세탁 · 모양 잡아 건조",color:"#8d9a86"},
+    {chip:"가방",brand:"무인양품",model:"면 2WAY 토트백",material:"면 100%",wash:"물세탁 금지 · 젖은 타월로 닦기",color:"#cdc1a8"},
+    {chip:"가방",brand:"닥터마틴",model:"7인치 사첼백",material:"스무스 가죽",wash:"가죽 전용 크림 · 물 금지",color:"#2e2c2b"},
+    {chip:"신발",brand:"나이키",model:"에어포스 1 '07",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",color:"#f1ede3"},
+    {chip:"신발",brand:"나이키",model:"페가수스 41",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",color:"#33363b"},
+    {chip:"신발",brand:"닥터마틴",model:"2976 첼시 부츠",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",color:"#2f2c2a"},
+    {chip:"양말",brand:"무인양품",model:"컬러 양말",material:"면 78% · 폴리 20% · 스판 2%",wash:"찬물 세탁",color:"#2e3138"},
+    {chip:"양말",brand:"나이키",model:"에브리데이 쿠션 크루삭스",material:"면 70% · 나일론 26%",wash:"30℃ 세탁 · 안팎 뒤집기",color:"#c9ccd2"}
+  ];
+  var REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,chip:"상의",where:"basic",busy:false};
+
+  function hexToRgb(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+  function colorDist(a,b){
+    var A=hexToRgb(a),B=hexToRgb(b);
+    var rm=(A[0]+B[0])/2;
+    var dr=A[0]-B[0],dg=A[1]-B[1],db=A[2]-B[2];
+    return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db);
+  }
+  function normalizeColor(r,g,b){
+    var max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2/255;
+    var h=0,s=0;
+    if(max!==min){
+      var d=max-min;
+      s=l>0.5?d/(2-max/255-min/255):d/(max/255+min/255);
+      if(max===r) h=((g-b)/d+(g<b?6:0))/6;
+      else if(max===g) h=((b-r)/d+2)/6;
+      else h=((r-g)/d+4)/6;
+    }
+    s=Math.max(0.12,Math.min(0.62,s*0.95));
+    l=Math.max(0.22,Math.min(0.74,l));
+    var q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q;
+    function ch(t){t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p;}
+    return "#"+[ch(h+1/3),ch(h),ch(h-1/3)].map(function(v){
+      var x=Math.round(v*255).toString(16);return x.length<2?"0"+x:x;
+    }).join("");
+  }
+  /* A3 기기 내 누끼: 테두리 색을 배경으로 보고 색 거리로 알파를 만든 뒤 가장자리를 다듬습니다 */
+  function cutoutFromImage(img,maxSide){
+    var w0=img.naturalWidth||img.width, h0=img.naturalHeight||img.height;
+    var sc=Math.min(1,maxSide/Math.max(w0,h0));
+    var w=Math.max(1,Math.round(w0*sc)), h=Math.max(1,Math.round(h0*sc));
+    var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+    var ctx=cv.getContext("2d");
+    ctx.drawImage(img,0,0,w,h);
+    var id=ctx.getImageData(0,0,w,h), px=id.data;
+    var rs=[],gs=[],bs=[];
+    function sample(x,y){var i=(y*w+x)*4;rs.push(px[i]);gs.push(px[i+1]);bs.push(px[i+2]);}
+    var stepX=Math.max(1,Math.floor(w/50)), stepY=Math.max(1,Math.floor(h/50));
+    for(var x=0;x<w;x+=stepX){sample(x,1);sample(x,h-2);}
+    for(var y=0;y<h;y+=stepY){sample(1,y);sample(w-2,y);}
+    function med(a){a.sort(function(p,q){return p-q;});return a[Math.floor(a.length/2)];}
+    var br=med(rs), bg2=med(gs), bb=med(bs);
+    var lightBg=(br+bg2+bb)/3>120;
+    if(!lightBg){ return {tooBusy:true,w:w,h:h,canvas:cv}; }
+    var t0=16, t1=54;
+    for(var i2=0;i2<px.length;i2+=4){
+      var dr=px[i2]-br, dg=px[i2+1]-bg2, db=px[i2+2]-bb;
+      var d=Math.sqrt(dr*dr+dg*dg+db*db);
+      var a=d<=t0?0:d>=t1?255:Math.round((d-t0)/(t1-t0)*255);
+      px[i2+3]=Math.min(px[i2+3],a);
+    }
+    ctx.putImageData(id,0,0);
+    /* 가장자리 알파 살짝 부드럽게 */
+    try{
+      ctx.globalCompositeOperation="source-atop";
+      ctx.filter="blur(0.6px)";
+      ctx.drawImage(cv,0,0);
+      ctx.filter="none";
+      ctx.globalCompositeOperation="source-over";
+    }catch(e){}
+    /* 알파 기준으로 잘라내기 + 색 뽑기 */
+    var minX=w,minY=h,maxX=0,maxY=0,sr=0,sg=0,sb=0,n=0;
+    var d2=ctx.getImageData(0,0,w,h).data;
+    for(var yy=0;yy<h;yy++){
+      for(var xx=0;xx<w;xx++){
+        var idx=(yy*w+xx)*4;
+        if(d2[idx+3]>190){
+          if(xx<minX)minX=xx; if(xx>maxX)maxX=xx;
+          if(yy<minY)minY=yy; if(yy>maxY)maxY=yy;
+          var wgt=1;
+          sr+=d2[idx]*wgt; sg+=d2[idx+1]*wgt; sb+=d2[idx+2]*wgt; n++;
+        }
+      }
+    }
+    if(n<50||maxX<=minX||maxY<=minY){ return {tooBusy:true,w:w,h:h,canvas:cv}; }
+    var pad=2;
+    minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad);
+    maxX=Math.min(w-1,maxX+pad); maxY=Math.min(h-1,maxY+pad);
+    var cw=maxX-minX+1, ch2=maxY-minY+1;
+    var out=document.createElement("canvas");
+    var scale2=Math.min(1,440/Math.max(cw,ch2));
+    out.width=Math.round(cw*scale2); out.height=Math.round(ch2*scale2);
+    var o=out.getContext("2d");
+    o.drawImage(cv,minX,minY,cw,ch2,0,0,out.width,out.height);
+    var color=normalizeColor(sr/n,sg/n,sb/n);
+    return {canvas:out,color:color,tooBusy:false};
+  }
+  function encodeCanvas(cv){
+    if(WEBP) return cv.toDataURL("image/webp",0.86);
+    return cv.toDataURL("image/png");
+  }
+  function encodePhoto(img,maxSide){
+    var w0=img.naturalWidth||img.width,h0=img.naturalHeight||img.height;
+    var sc=Math.min(1,maxSide/Math.max(w0,h0));
+    var cv=document.createElement("canvas");
+    cv.width=Math.round(w0*sc); cv.height=Math.round(h0*sc);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    return encodeCanvas(cv);
+  }
+  /* ---------- IndexedDB (내가 등록한 옷) ---------- */
+  var IDB={db:null};
+  function openIDB(){
+    return new Promise(function(res,rej){
+      if(IDB.db) return res(IDB.db);
+      if(!window.indexedDB) return rej(new Error("no-idb"));
+      var rq=indexedDB.open("whats-in-your-drawer",1);
+      rq.onupgradeneeded=function(){ rq.result.createObjectStore("items",{keyPath:"id"}); };
+      rq.onsuccess=function(){ IDB.db=rq.result; res(IDB.db); };
+      rq.onerror=function(){ rej(rq.error||new Error("idb")); };
+    });
+  }
+  function idbPut(rec){
+    return openIDB().then(function(db){
+      return new Promise(function(res,rej){
+        var tx=db.transaction("items","readwrite");
+        tx.objectStore("items").put(rec);
+        tx.oncomplete=function(){res(true);};
+        tx.onerror=function(){rej(tx.error);};
+        tx.onabort=function(){rej(tx.error||new Error("abort"));};
+      });
+    });
+  }
+  function idbAll(){
+    return openIDB().then(function(db){
+      return new Promise(function(res,rej){
+        var out=[], tx=db.transaction("items","readonly");
+        var rq=tx.objectStore("items").openCursor();
+        rq.onsuccess=function(){
+          var c=rq.result;
+          if(c){out.push(c.value);c.continue();}
+          else res(out);
+        };
+        rq.onerror=function(){rej(rq.error);};
+      });
+    });
+  }
+  function idbDel(id){
+    return openIDB().then(function(db){
+      return new Promise(function(res,rej){
+        var tx=db.transaction("items","readwrite");
+        tx.objectStore("items").delete(id);
+        tx.oncomplete=function(){res(true);};
+        tx.onerror=function(){rej(tx.error);};
+      });
+    });
+  }
+  function myItems(){ return collect(function(it){return it.mine;}); }
+
+  /* ---------- 등록 화면 ---------- */
+  function openRegister(){
+    REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,
+         chip:"상의",where:"basic",busy:false};
+    var st=currentStation();
+    if(st&&st.items&&st.items.length){ /* 이미 열린 옷장의 종류를 기본값으로 */
+      var last=st.items[st.items.length-1];
+      if(last.chip&&CHIPS.indexOf(last.chip)>=0){REG.chip=last.chip;REG.where=CHIP_WHERE[last.chip]||"basic";}
+    }
+    openSheet("sheetReg");
+    regRender();
+  }
+  function regSteps(){
+    var h="";
+    for(var i=1;i<=4;i++){h+='<i class="'+(i<=REG.step?"on":"")+'"></i>';}
+    var el=$("#regSteps"); if(el) el.innerHTML=h;
+  }
+  function regRender(){
+    regSteps();
+    var b=$("#regBody"); if(!b) return;
+    if(REG.step===1) b.innerHTML=regStep1();
+    else if(REG.step===2) b.innerHTML=regStep2();
+    else if(REG.step===3) b.innerHTML=regStep3();
+    else b.innerHTML=regStep4();
+    bindReg();
+  }
+  function regStep1(){
+    return '<p class="reglead">옷걸이에 걸고 <b>흰 벽·이불</b> 앞에서 정면으로 찍으면 배경이 깔끔하게 지워져요. 앞면 한 장이면 충분하고, 뒷면은 있어도 좋아요.</p>'+
+      '<div class="guidebox">'+
+        '<svg viewBox="0 0 96 110" aria-hidden="true">'+
+          '<rect x="4" y="4" width="88" height="102" rx="6" fill="#fffdf8" stroke="#ded2bf" stroke-dasharray="4 4"/>'+
+          '<path d="M48 16c4 0 4 6 0 6" fill="none" stroke="#c3b49c" stroke-width="2.4" stroke-linecap="round"/>'+
+          '<path d="M48 22 22 44h52z" fill="none" stroke="#c3b49c" stroke-width="2.4" stroke-linejoin="round"/>'+
+          '<path d="M34 40c-1 0-2 2-2 4v40c0 3 3 4 6 4h20c3 0 6-1 6-4V44c0-2-1-4-2-4" fill="#efe7da" stroke="#cbbda6" stroke-width="1.6"/>'+
+          '<path d="M42 40l6 9 6-9" fill="none" stroke="#cbbda6" stroke-width="1.6"/>'+
+          '<path d="M30 58c0 6 0 20 2 26M66 58c0 6 0 20-2 26" fill="none" stroke="#d9cbb5" stroke-width="1.4"/>'+
+          '<text x="48" y="102" text-anchor="middle" font-size="7" fill="#b3a89a">정면 · 흰 배경</text>'+
+        '</svg>'+
+        '<div class="tips"><b>이렇게 찍어 주세요</b>'+
+          '① 옷걸이에 걸어 펴기<br>② 배경은 흰 벽이나 흰 이불<br>③ 옷 전체가 화면에 꽉 차게</div>'+
+      '</div>'+
+      '<div class="shots">'+
+        '<label class="shotbtn"><span>📷</span>사진 찍기<input type="file" accept="image/*" capture="environment" id="regCam"></label>'+
+        '<label class="shotbtn"><span>🖼</span>앨범에서 선택<input type="file" accept="image/*" id="regPick"></label>'+
+      '</div>'+
+      '<div class="previews">'+
+        '<div class="pv" id="pvFront">'+(REG.front?'<img src="'+REG.front+'" alt="앞면 사진">':'앞면 사진<br>(필수)')+'</div>'+
+        '<div class="pv" id="pvBack">'+(REG.back?'<img src="'+REG.back+'" alt="뒷면 사진"><span class="del" data-del="back">✕</span>':'뒷면 사진<br>(선택)')+'</div>'+
+      '</div>'+
+      (REG.front?'<div class="regrow"><label>배경 지우기</label><select id="regCut"><option value="1" selected>자동으로 지우기</option><option value="0">사진 그대로 쓰기</option></select></div>':'')+
+      '<div class="row" style="display:flex;gap:9px;margin-top:14px">'+
+        '<button class="primary" id="regNext"'+(REG.front?'':' disabled style="opacity:.45"')+'>다음</button>'+
+      '</div>'+
+      '<p class="regnote">사진은 기기 안에서만 처리되고 서버로 보내지 않아요. 프로토타입이라 실제 3D 생성·모델명 검색 대신 같은 순서의 화면을 보여 줍니다.</p>';
+  }
+  function regStep2(){
+    return '<p class="reglead" id="procLabel">사진을 준비하고 있어요…</p>'+
+      '<div class="scanwrap">'+(REG.front?'<img src="'+REG.front+'" alt="">':'')+'</div>'+
+      '<div class="progbar"><i id="procBar"></i></div>'+
+      '<p class="regnote" id="procSub">배경 지우기 → 2.5D 모델 만들기 → 모델명 후보 찾기 순서로 진행해요.</p>';
+  }
+  function regStep3(){
+    var h='<p class="reglead">사진에서 <b>모델명 후보 3개</b>를 찾았어요. 맞는 것을 고르면 브랜드·재질·세탁법이 채워져요.</p>';
+    if(REG.cut&&REG.cut.dataURL){
+      h+='<div class="cand on" style="padding:8px"><div class="th" style="width:64px;height:76px"><img src="'+REG.cut.dataURL+'" alt=""></div>'+
+         '<div class="tx"><b>내가 찍은 사진</b><span>누끼 · '+(REG.cut.cut?"배경 지움":"원본")+'</span></div></div>';
+    }
+    REG.cands.forEach(function(c,i){
+      h+='<button class="cand'+(REG.pick===i?" on":"")+'" data-cand="'+i+'">'+
+        '<div class="th"><img src="'+(REG.cut&&REG.cut.dataURL?REG.cut.dataURL:"")+'" alt=""></div>'+
+        '<div class="tx"><b>'+esc(c.model)+'</b><span>'+esc(c.brand)+' · '+esc(c.material)+'</span></div>'+
+      '</button>';
+    });
+    h+='<button class="cand'+(REG.pick===99?" on":"")+'" data-cand="99"><div class="th">✎</div><div class="tx"><b>직접 입력</b><span>목록에 없으면 이름만 적고 저장</span></div></button>';
+    h+='<div style="display:flex;gap:9px;margin-top:14px"><button class="ghost" id="regBack">이전</button><button class="primary" id="regNext"'+(REG.pick<0?' disabled style="opacity:.45"':'')+'>다음</button></div>';
+    return h;
+  }
+  function regStep4(){
+    var c=(REG.pick>=0&&REG.pick<99)?REG.cands[REG.pick]:null;
+    var name=c?c.model.split(" ").slice(-1)[0]:($("#regName")?$("#regName").value:"");
+    var h='<p class="reglead">마지막으로 이름과 위치만 확인해 주세요.</p>';
+    h+='<div class="regrow">'+
+      '<label>사진</label><div class="th" style="width:56px;height:68px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center"><img style="max-width:100%;max-height:100%;object-fit:contain" src="'+(REG.cut?REG.cut.dataURL:REG.front)+'" alt=""></div>'+
+      '<label for="regName">이름</label><input id="regName" value="'+esc(REG.name||name||"내 옷")+'">'+
+      '<label for="regChip">종류</label><select id="regChip">'+CHIPS.map(function(c2){return '<option'+(REG.chip===c2?" selected":"")+'>'+c2+'</option>';}).join("")+'</select>'+
+      '<label for="regModel">모델명</label><input id="regModel" value="'+esc(REG.model||(c?c.model:""))+'">'+
+      '<label for="regBrand">브랜드</label><input id="regBrand" value="'+esc(REG.brand||(c?c.brand:""))+'">'+
+      '<label for="regMat">재질</label><input id="regMat" value="'+esc(REG.material||(c?c.material:""))+'">'+
+      '<label for="regWash">세탁법</label><input id="regWash" value="'+esc(REG.wash||(c?c.wash:""))+'">'+
+      '<label>입을 횟수</label><input id="regLimit" type="number" min="1" max="60" value="'+(REG.limit||10)+'">'+
+    '</div>';
+    h+='<div class="sec" style="margin-top:14px"><h3>어디에 넣을까요</h3><div class="locrow">'+
+      Object.keys(WHERE_NAME).map(function(k){
+        return '<button class="locchip'+(REG.where===k?" on":"")+'" data-where="'+k+'">'+WHERE_NAME[k]+'</button>';
+      }).join("")+'</div></div>';
+    h+='<div style="display:flex;gap:9px;margin-top:16px"><button class="ghost" id="regBack">이전</button><button class="primary" id="regSave">옷장에 넣기</button></div>';
+    h+='<p class="regnote">저장하면 이 기기에 보관돼요. 새로고침해도 그대로 남아요.</p>';
+    return h;
+  }
+  function captureReg4(){
+    if(REG.step!==4) return;
+    if($("#regName")) REG.name=$("#regName").value;
+    if($("#regModel")) REG.model=$("#regModel").value;
+    if($("#regBrand")) REG.brand=$("#regBrand").value;
+    if($("#regMat")) REG.material=$("#regMat").value;
+    if($("#regWash")) REG.wash=$("#regWash").value;
+    if($("#regLimit")) REG.limit=parseInt($("#regLimit").value||"10",10)||10;
+  }
+  function bindReg(){
+    var cam=$("#regCam"), pick=$("#regPick");
+    function onFile(inp){
+      inp.addEventListener("change",function(){
+        var f=inp.files&&inp.files[0]; if(!f) return;
+        var rd=new FileReader();
+        rd.onload=function(){
+          var im=new Image();
+          im.onload=function(){
+            if(!REG.front){ REG.frontImg=im; REG.front=encodePhoto(im,900); }
+            else { REG.back=encodePhoto(im,900); }
+            regRender();
+          };
+          im.src=rd.result;
+        };
+        rd.readAsDataURL(f);
+        inp.value="";
+      });
+    }
+    if(cam) onFile(cam);
+    if(pick) onFile(pick);
+    $$("#regBody [data-del]").forEach(function(el){
+      el.addEventListener("click",function(){ REG.back=null; regRender(); });
+    });
+    var nx=$("#regNext");
+    if(nx) nx.addEventListener("click",function(){
+      if(REG.step===1){ if(!REG.front){toast("앞면 사진을 먼저 넣어 주세요");return;} startProcess(); }
+      else if(REG.step===3){ if(REG.pick<0){toast("모델명 후보를 골라 주세요");return;} REG.step=4; regRender(); }
+    });
+    var bk=$("#regBack");
+    if(bk) bk.addEventListener("click",function(){ REG.step=Math.max(1,REG.step-1); regRender(); });
+    $$("#regBody [data-cand]").forEach(function(b2){
+      b2.addEventListener("click",function(){
+        REG.pick=parseInt(b2.getAttribute("data-cand"),10);
+        regRender();
+      });
+    });
+    $$("#regBody [data-where]").forEach(function(b3){
+      b3.addEventListener("click",function(){ captureReg4(); REG.where=b3.getAttribute("data-where"); regRender(); });
+    });
+    var ch=$("#regChip");
+    if(ch) ch.addEventListener("change",function(){
+      captureReg4(); REG.chip=ch.value; REG.where=CHIP_WHERE[ch.value]||REG.where; regRender();
+    });
+    var sv=$("#regSave");
+    if(sv) sv.addEventListener("click",saveRegisteredItem);
+  }
+  function startProcess(){
+    if(REG.busy) return;
+    var sel=$("#regCut");
+    var useCut=sel?sel.value==="1":true;
+    REG.busy=true; REG.step=2; regRender();
+    var bar=$("#procBar"), lab=$("#procLabel"), sub=$("#procSub");
+    function setp(p,text,note){
+      if(bar) bar.style.width=p+"%";
+      if(lab&&text) lab.textContent=text;
+      if(sub&&note) sub.textContent=note;
+    }
+    setTimeout(function(){
+      /* A3 누끼 */
+      var res=null;
+      try{
+        res=cutoutFromImage(REG.frontImg,900);
+      }catch(e){ res=null; }
+      var cutOK=!!(res&&!res.tooBusy&&res.canvas);
+      var dataURL,color;
+      if(cutOK&&useCut){ dataURL=encodeCanvas(res.canvas); color=res.color; }
+      else { dataURL=REG.front; color=REG.color; }
+      REG.cut={dataURL:dataURL,cut:!!(cutOK&&useCut)};
+      if(cutOK) REG.color=color;
+      setp(52,"누끼를 땄어요","배경을 지우고 옷만 남겼어요.");
+      setTimeout(function(){
+        setp(74,"3D 옷 모델을 만드는 중…","2.5D 빌보드로 옷장에 세울 모델을 만들고 있어요.");
+        setTimeout(function(){
+          setp(90,"모델명 후보를 찾는 중…","");
+          setTimeout(function(){
+            REG.cands=matchCandidates(REG.color,REG.chip);
+            REG.pick=REG.cands.length?0:99;
+            setp(100,"후보를 찾았어요","");
+            REG.busy=false; REG.step=3; regRender();
+          },520);
+        },760);
+      },560);
+    },120);
+  }
+  function matchCandidates(color,chip){
+    var pool=CATALOG.filter(function(c){return c.chip===chip;});
+    if(pool.length<3){ pool=pool.concat(CATALOG.filter(function(c){return c.chip!==chip;})); }
+    pool=pool.slice().sort(function(a,b){return colorDist(a.color,color)-colorDist(b.color,color);});
+    return pool.slice(0,3);
+  }
+  function saveRegisteredItem(){
+    var name=$("#regName")?$("#regName").value.trim():"내 옷";
+    var model=$("#regModel")?$("#regModel").value.trim():"";
+    var brand=$("#regBrand")?$("#regBrand").value.trim():"";
+    var material=$("#regMat")?$("#regMat").value.trim():"";
+    var wash=$("#regWash")?$("#regWash").value.trim():"";
+    var limit=parseInt(($("#regLimit")||{}).value||"10",10)||10;
+    var chip=REG.chip;
+    var id="u"+Date.now().toString(36);
+    var it={id:id,name:name||"내 옷",chip:chip,cut:CHIP_CUT[chip]||"shirt",color:REG.color,
+      model:model||name,brand:brand,material:material||"—",wash:wash||"—",
+      wears:0,limit:limit,mine:true,photo:REG.cut?REG.cut.dataURL:REG.front,
+      backPhoto:REG.back||null,createdAt:new Date().toISOString(),where:REG.where};
+    var st=S[REG.where]||S.basic;
+    st.items.push(it);
+    st.state="open"; renderStation(st); updateArm();
+    toast(name+" · "+WHERE_NAME[REG.where]+"에 넣었어요");
+    closeSheets();
+    setTimeout(function(){ goToStation(st); setTimeout(function(){ selectItem(id); },520); },260);
+    idbPut(it).catch(function(err){
+      var msg=(err&&err.name==="QuotaExceededError")?"저장 공간이 부족해요 · 사진을 지우거나 작게 다시 찍어 주세요":"이 기기에 저장하지 못했어요";
+      toast(msg);
+    });
+  }
+  function hydrateMyItems(){
+    idbAll().then(function(list){
+      if(!list||!list.length) return;
+      var dirty={};
+      list.forEach(function(rec){
+        var st=S[rec.where]||S.basic;
+        if(!st||!st.items) return;
+        if(findItem(rec.id)) return;
+        st.items.push(rec); dirty[st.id]=1;
+      });
+      Object.keys(dirty).forEach(function(k){ renderStation(S[k]); });
+      updateArm();
+    }).catch(function(){});
+  }
+  function removeMyItem(id){
+    var it=findItem(id); if(!it||!it.mine) return;
+    var st=findStationOf(id);
+    if(st){ st.items=st.items.filter(function(x){return x.id!==id;}); renderStation(st); }
+    closeCard();
+    idbDel(id).catch(function(){});
+    toast(it.name+"을(를) 지웠어요");
+  }
+
   /* ================= init ================= */
   STATIONS.forEach(renderStation);
   setView(0,0);
@@ -1774,6 +2345,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   setTitle();
   updateArm();
   S.basic.state="closed"; applyState(S.basic);
+  hydrateMyItems();
 })();
 </script>
 </body>
