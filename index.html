@@ -195,7 +195,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sockbox{position:relative;width:100%;height:100%;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:3px;
   background:linear-gradient(160deg,var(--w-l),var(--w) 50%,var(--w-d));box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 18px 22px -16px rgba(70,45,25,.6)}
 .sdrawer{position:relative;flex:1 1 0;border-radius:2px;overflow:hidden;background:linear-gradient(180deg,#3a2c1e,#241b12);box-shadow:inset 0 5px 12px rgba(0,0,0,.55)}
-.sdrawer .s-body{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-around;gap:4px;padding:9px 6px;opacity:0;
+.sdrawer .s-body{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-around;gap:4px;padding:6px 6px 0;opacity:0;
   transition:transform .45s cubic-bezier(.26,.7,.24,1)}
 .sdrawer .s-front{position:absolute;inset:0;border-radius:2px;z-index:2;
   background:linear-gradient(170deg,color-mix(in srgb,var(--w) 86%,#fff),var(--w) 56%,var(--w-d));
@@ -217,10 +217,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sockbox.open .sglow{opacity:0}
 @keyframes leak{0%,100%{opacity:.7}50%{opacity:1}}
 .sock{position:relative;flex:1 1 0;max-width:74px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:1px}
-.sock .ball{display:block;width:100%;max-width:66px}
+.sock .ball{display:block;width:100%;max-width:56px}
 .sock .ball svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .sock .ball img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
-.sock b{font-size:8.5px;color:rgba(255,255,255,.95);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
+.sock b{font-size:8.5px;color:rgba(255,255,255,.95);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:3px;padding:1px 4px;border-radius:6px;background:rgba(0,0,0,.28)}
 .sock.light b{color:#3f382f}
 .sock.sel .ball{filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
 
