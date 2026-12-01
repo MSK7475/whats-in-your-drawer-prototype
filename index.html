@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.6">
-<title>what's in your drawer · 옷장 프로토타입 v0.6</title>
+<meta name="description" content="what's in your drawer — 드레스룸 옷장 관리 앱 프로토타입 v0.6.1">
+<title>what's in your drawer · 옷장 프로토타입 v0.6.1</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -79,9 +79,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sideline.r{right:0;background:linear-gradient(270deg,rgba(120,95,70,.22),rgba(120,95,70,0))}
 /* 상단 LED 간접등 */
 .led{position:absolute;left:8%;right:8%;top:2.4%;height:2px;border-radius:2px;z-index:5;pointer-events:none;
-  background:#fff7e2;box-shadow:0 0 18px 7px rgba(255,236,186,.85),0 0 42px 16px rgba(255,226,160,.45)}
-.ledglow{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;
+  background:#fff7e2;box-shadow:0 0 18px 7px rgba(255,236,186,.85),0 0 42px 16px rgba(255,226,160,.45);
+  animation:ledBreath 6.5s ease-in-out infinite}
+@keyframes ledBreath{0%,100%{opacity:.9}50%{opacity:1}}
+.ledglow{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;opacity:.6;transition:opacity .8s ease;
   background:radial-gradient(70% 100% at 50% 0%,rgba(255,240,205,.85),rgba(255,240,205,0) 70%)}
+.cab.open .ledglow{opacity:1}
 
 /* 층(2층 옷 / 1층 바지) */
 .tier{position:absolute;left:0;right:0;z-index:3;pointer-events:auto}
@@ -105,15 +108,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rodshadow{position:absolute;left:3%;right:3%;top:6px;height:16px;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(90,70,45,.20),rgba(90,70,45,0))}
 
-.rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:0;justify-content:center;
-  padding:0 9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x}
+.rail{position:absolute;left:0;right:0;top:6px;bottom:0;display:flex;align-items:flex-start;gap:0;justify-content:flex-start;
+  padding:0 9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:3;touch-action:pan-x;
+  scroll-behavior:smooth}
+/* 양쪽 자동 마진으로 가운데 정렬하되, 옷이 넘치면 왼쪽부터 차례로 스크롤되게 */
+.rail::before,.rail::after{content:"";flex:0 0 0;margin:auto}
 .rail .garment+.garment{margin-left:-10px}
 .rail::-webkit-scrollbar{display:none}
 
 /* 걸린 옷: 기본은 세로 옆면, 탭하면 정면으로 돌아 꺼내짐 (2D 크로스페이드) */
 .garment{position:relative;flex:0 0 34px;height:100%;transition:transform .3s var(--spring);touch-action:pan-x}
-.garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring)}
-.garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
+.garment .plate{position:absolute;left:50%;top:0;width:34px;height:100%;transform:translateX(-50%);transition:transform .55s var(--spring);pointer-events:none}
+.garment .pside,.garment .pfront{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;
   transition:opacity .36s ease,transform .55s var(--spring);transform-origin:50% 6%}
 .garment .pside svg{width:46px;height:100%;overflow:visible;filter:drop-shadow(2.5px 1px 2px rgba(58,42,26,.30))}
 .garment .pfront{opacity:0;transform:scaleX(.3);pointer-events:none}
@@ -130,10 +136,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* 옷장 문 (자체 perspective 한 겹만, preserve-3d 없음) */
 .door{position:absolute;top:0;bottom:0;width:49.75%;z-index:7;cursor:pointer;border-radius:2px;
-  transition:transform .82s cubic-bezier(.2,.9,.24,1.04);will-change:transform;
+  transition:transform .98s cubic-bezier(.18,1.04,.26,1),box-shadow .5s ease;will-change:transform;
   transform:perspective(900px) rotateY(0deg)}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
+.cab.open .door.l{box-shadow:9px 0 20px -6px rgba(46,30,16,.30)}
+.cab.open .door.r{box-shadow:-9px 0 20px -6px rgba(46,30,16,.30)}
 .door .face{position:absolute;inset:0;border-radius:2px;
   background:radial-gradient(150% 70% at 24% 6%,rgba(255,255,255,.20),rgba(255,255,255,0) 56%),linear-gradient(158deg,var(--w-l),var(--w) 42%,var(--w-d));
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),inset 0 0 26px rgba(60,40,20,.26),inset 0 2px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,0,0,.18)}
@@ -159,8 +167,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes popflash{0%{opacity:0;transform:scale(.99)}38%{opacity:1;transform:scale(1.018)}100%{opacity:.88;transform:scale(1)}}
 .cab.open .glow{opacity:0}
 @keyframes glowleak{0%,100%{opacity:.72}50%{opacity:1}}
-.cab.open .door.l{transform:perspective(900px) rotateY(-82deg)}
-.cab.open .door.r{transform:perspective(900px) rotateY(82deg)}
+.cab.open .door.l{transform:perspective(900px) rotateY(-84deg)}
+.cab.open .door.r{transform:perspective(900px) rotateY(84deg)}
 
 /* ---------- accessory ---------- */
 .acc-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .34s ease;background:linear-gradient(180deg,var(--inner),var(--inner-2));
@@ -179,7 +187,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hatitem.sel svg,.bagitem.sel svg{filter:drop-shadow(0 0 7px rgba(168,105,60,.6))}
 
 /* ---------- 신발장 ---------- */
-.shrow{position:absolute;left:4%;right:4%;height:32%;display:flex;justify-content:space-around;align-items:flex-end;z-index:3}
+.shrow{position:absolute;left:4%;right:4%;height:32%;display:flex;justify-content:space-around;align-items:flex-end;z-index:3;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.shrow::-webkit-scrollbar{display:none}
 .shrow.r1{top:13%}
 .shrow.r2{top:55%}
 .shshelf{position:absolute;left:2%;right:2%;height:6px;border-radius:2px;z-index:4;
@@ -325,11 +335,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   border:1px solid rgba(120,100,75,.16);box-shadow:0 3px 10px rgba(80,60,35,.10);font-size:12.5px;color:#5f564c}
 .icon-btn svg{width:15px;height:15px}
 
-.add{position:absolute;right:16px;bottom:calc(70px + var(--safe-b));z-index:22;display:inline-flex;align-items:center;gap:6px;
-  padding:12px 16px;border-radius:999px;background:linear-gradient(180deg,#b8794b,#a2632f);color:#fff8ef;
-  font-size:13px;font-weight:650;box-shadow:0 10px 20px -8px rgba(120,70,30,.6),inset 0 1px 0 rgba(255,255,255,.24);
+.add{position:absolute;right:16px;bottom:calc(70px + var(--safe-b));z-index:22;display:inline-flex;align-items:center;gap:7px;
+  padding:12px 16px 12px 13px;border-radius:999px;background:linear-gradient(180deg,#c1854f,#a2632f);color:#fff8ef;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;box-shadow:0 12px 22px -9px rgba(120,70,30,.62),inset 0 1px 0 rgba(255,255,255,.28);
   opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .28s,transform .28s}
-.add.on{opacity:1;pointer-events:auto;transform:none}
+.add.on{opacity:1;pointer-events:auto;transform:none;animation:addIn .52s var(--spring) both}
+.add.on:active{transform:scale(.96)}
+@keyframes addIn{0%{opacity:0;transform:translateY(14px) scale(.94)}62%{opacity:1}100%{opacity:1;transform:none}}
+.add svg{width:16px;height:16px;margin-top:-1px}
 .add.behind{opacity:0;pointer-events:none;transform:translateY(8px)}
 .add .plus{font-size:15px;line-height:1;margin-top:-1px}
 .taphint{position:absolute;left:50%;top:calc(var(--safe-t) + 88px);transform:translateX(-50%);z-index:19;
@@ -508,10 +521,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ochip{padding:9px 14px;border-radius:11px;font-size:12.5px;font-weight:600;background:#f2ece1;color:#6b6157}
 .ochip.on{background:#2b2621;color:#fbf7f1}
 
-.toast{position:fixed;left:50%;bottom:calc(94px + var(--safe-b));transform:translate(-50%,10px);z-index:90;padding:11px 16px;border-radius:999px;
+.toast{position:fixed;left:50%;bottom:calc(94px + var(--safe-b));transform:translate(-50%,12px) scale(.98);z-index:90;padding:11px 16px;border-radius:999px;
   background:rgba(38,32,26,.94);color:#fbf7f1;font-size:12.5px;box-shadow:0 12px 28px rgba(30,20,10,.3);opacity:0;pointer-events:none;
-  transition:opacity .25s,transform .25s;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+  transition:opacity .25s,transform .5s var(--spring);white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+/* 옷 카드가 올라오면 토스트는 카드 바로 위로 (카드 글자를 가리지 않게) */
+#app.hasSel .toast{bottom:calc(46% + 10px)}
 
 /* 옷을 꺼내 가는 비행 애니메이션 */
 .flyer{position:fixed;z-index:96;pointer-events:none;transform-origin:50% 12%}
@@ -521,6 +536,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
    각 층/구역은 하나의 flex 줄입니다. 옷은 저장한 순서대로 왼쪽부터 놓이고,
    롱프레스로 끌어 같은 구역 안에서만 순서를 바꿀 수 있어요. */
 .zone{display:flex;justify-content:center;align-items:flex-start;gap:0}
+/* 레일은 옷이 적을 땐 가운데, 넘치면 왼쪽부터 스크롤 */
+.zone.rail{justify-content:flex-start}
+.zone.rail::before,.zone.rail::after{content:"";flex:0 0 0;margin:auto}
 .zone.lit::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;bottom:-2px;border-radius:8px;pointer-events:none;
   box-shadow:inset 0 0 0 1.5px rgba(168,105,60,.24);background:linear-gradient(180deg,rgba(255,246,226,.22),rgba(255,246,226,0) 70%)}
 .rail{flex:1 1 auto;min-width:0;padding:0 3px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none}
@@ -528,14 +546,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .zone .garment{flex:0 0 auto}
 .zone .garment+.garment{margin-left:-11px}
 .hats{flex:1 1 auto;justify-content:space-evenly;align-items:flex-start;gap:2px;min-width:0}
-.bags{flex:1 1 auto;justify-content:space-evenly;align-items:flex-end;gap:2px;height:100%;min-width:0}
+.bags{flex:1 1 auto;justify-content:space-evenly;align-items:flex-end;gap:2px;min-width:0}
 .hats .hatitem{width:auto;flex:0 1 30%;max-width:78px;min-width:0}
-.bags .bagitem{width:auto;flex:0 1 46%;max-width:112px;min-width:0}
+.bags .bagitem{width:auto;flex:0 1 40%;max-width:104px;min-width:0}
 .shrow{justify-content:space-evenly;align-items:flex-end;gap:2px}
-.shrow .shoeitem{width:auto;flex:0 1 46%;max-width:124px;min-width:0}
+.shrow .shoeitem{width:auto;flex:0 1 37%;max-width:112px;min-width:78px}
 .sdrawer .s-body{display:flex}
-.sdrawer .s-inner{flex:1 1 auto;align-self:stretch;justify-content:space-around;align-items:flex-start;gap:3px;min-width:0}
-.sdrawer .s-inner .sock{max-width:82px}
+.sdrawer .s-inner{flex:1 1 auto;align-self:stretch;justify-content:space-around;align-items:flex-start;gap:3px;min-width:0;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+.sdrawer .s-inner::-webkit-scrollbar{display:none}
+.sdrawer .s-inner .sock{max-width:82px;min-width:42px}
 /* 드래그(순서 바꾸기) 중에는 옮길 수 있는 구역만 밝게 남깁니다 */
 .cab.dzro .tier .rail:not(.dz-on),.cab.dzro .hats:not(.dz-on),.cab.dzro .bags:not(.dz-on),
 .shrow.dz-lock,.sdrawer .s-inner.dz-lock{opacity:.34;transition:opacity .22s}
@@ -608,6 +628,68 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 #gcPos{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .procskip{display:block;width:100%;margin-top:11px;padding:11px;border-radius:12px;background:#f2ece1;font-size:12.5px;font-weight:600;color:#6b6157}
 
+/* ================= v0.6.1: 장면 빛·그늘 레이어 =================
+   화면 맨 위에 아주 옅은 빛 번짐과 가장자리 그늘, 필름 그레인을 얹습니다.
+   터치는 통과하고 transform/opacity만 쓰기 때문에 iPhone에서도 프레임에 부담이 적어요. */
+.amb{position:fixed;inset:0;z-index:12;pointer-events:none}
+.amb::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(118% 84% at 50% 0%,rgba(255,251,238,.60),rgba(255,251,238,0) 54%),
+    radial-gradient(120% 96% at 50% 46%,rgba(44,31,18,0) 54%,rgba(44,31,18,.15) 100%)}
+.amb::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:170px 340px;opacity:.03}
+
+/* ================= v0.6.1: 옷장 속 '옷 더 걸기' 버튼 =================
+   설정이 아니라 옷장 화면 안, 각 층·구역 옷 바로 옆에서 등록으로 들어갑니다. */
+.zone-add{position:relative;flex:0 0 auto;align-self:center;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;min-width:56px;max-width:96px;padding:9px 8px;margin-left:5px;border-radius:12px;
+  border:1.5px dashed rgba(150,115,80,.42);background:rgba(255,252,245,.55);color:#8a6b4f;
+  font-size:10px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;
+  box-shadow:0 4px 10px -8px rgba(90,65,40,.5);
+  transition:transform .26s var(--spring),background .2s,border-color .2s,box-shadow .2s}
+.zone-add .zi{font-size:15px;line-height:1;margin-top:-1px;font-weight:600;color:#b08053}
+.zone-add .zt{font-size:10px}
+.zone-add .zs{display:none}
+.zone-add:active{transform:scale(.93);background:#fffdf7;border-color:rgba(168,105,60,.6)}
+.zone-add.empty{min-width:118px;max-width:170px;padding:12px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(250,244,233,.72));
+  box-shadow:0 8px 18px -12px rgba(90,65,40,.55),inset 0 0 0 1px rgba(255,255,255,.7)}
+.zone-add.empty .zi{font-size:19px;margin-bottom:1px}
+.zone-add.empty .zt{font-size:12px;font-weight:750;color:#7a5b3e}
+.zone-add.empty .zs{display:block;font-size:9.5px;font-weight:600;color:#a89b8c;margin-top:1px}
+.sdrawer .zone-add{align-self:flex-start;padding:5px 6px;min-width:46px;max-width:80px;border-radius:9px;margin-top:2px;
+  background:rgba(255,253,247,.92);border-color:rgba(190,158,120,.55)}
+.sdrawer .zone-add .zt{font-size:8.5px}
+.sdrawer .zone-add .zi{font-size:13px}
+.sdrawer .zone-add.empty{min-width:86px;max-width:112px;align-self:flex-start}
+.shrow .zone-add{flex:0 0 auto;margin-top:auto;margin-bottom:2px}
+.hats .zone-add,.bags .zone-add{align-self:center;margin-left:4px}
+
+/* 걸린 옷·신발·양말이 문 열 때 순서대로 살짝 떠오르며 나타납니다 */
+@keyframes itemIn{0%{opacity:0;transform:translate3d(0,-13px,0) scale(.965)}60%{opacity:1}100%{opacity:1;transform:none}}
+.cab.open .garment,.cab.open .hatitem,.cab.open .bagitem,.cab.open .shoeitem,
+.sockbox.open .sock{animation:itemIn .68s var(--spring) both;animation-delay:calc(var(--i,0) * 24ms)}
+.garment.sel .plate{transform:translateX(-50%) translateY(-3px) scale(1.03);opacity:.34}
+.garment:active{transform:translateY(-2px)}
+.hatitem:active,.bagitem:active,.shoeitem:active,.sock:active{transform:scale(.97)}
+.hatitem,.bagitem,.shoeitem,.sock{transition:transform .2s var(--spring)}
+.garment .pside svg{shape-rendering:geometricPrecision}
+
+/* 각 층 양옆의 은은한 그늘로 가구 안쪽 깊이를 살갑게 */
+.tier::before,.tier::after{content:"";position:absolute;top:0;bottom:0;width:16px;z-index:4;pointer-events:none}
+.tier::before{left:0;background:linear-gradient(90deg,rgba(90,65,40,.13),rgba(90,65,40,0))}
+.tier::after{right:0;background:linear-gradient(270deg,rgba(90,65,40,.13),rgba(90,65,40,0))}
+
+/* 창문: 구름이 천천히 흐르고 빛 속 먼지가 떠다닙니다 */
+.winbox .cloud{animation:cloudDrift 27s ease-in-out infinite}
+.winbox .cloud.c2{animation-duration:35s;animation-delay:-9s}
+@keyframes cloudDrift{0%,100%{transform:translateX(-6px)}50%{transform:translateX(11px)}}
+.motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.motes i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,250,228,.95);
+  box-shadow:0 0 7px 2px rgba(255,243,200,.55);opacity:0;animation:mote 15s linear infinite}
+@keyframes mote{0%{transform:translate3d(0,14px,0) scale(.8);opacity:0}18%{opacity:.85}72%{opacity:.5}100%{transform:translate3d(16px,-96px,0) scale(1.05);opacity:0}}
+
+/* 드래그 고스트: 들린 느낌의 그늘 */
+.dz-ghost{transform-origin:50% 10%;box-shadow:0 18px 30px -18px rgba(58,42,26,.55)}
+
 @media (min-width:600px){
   body{background:#e7ded1}
   #app{left:50%;right:auto;width:430px;margin-left:-215px;box-shadow:0 0 0 1px rgba(120,100,75,.10),0 30px 80px rgba(60,45,30,.18)}
@@ -625,6 +707,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 </head>
 <body>
 <div id="app">
+  <div class="amb" aria-hidden="true"></div>
   <div class="stage" id="stage">
     <div class="grid" id="grid">
       <section class="station" data-id="basic" style="left:0%;top:0%"><div class="wallbg"></div><div class="floorbg"></div><div class="furn" id="furn-basic"></div></section>
@@ -649,7 +732,9 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   <div class="vnav down" id="vDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>위로 밀면 아래 양말 서랍장</div>
   <div class="vnav up hide" id="vUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>아래로 밀면 기본 옷장</div>
 
-  <button class="add" id="addBtn"><span class="plus">＋</span>옷 등록</button>
+  <button class="add" id="addBtn" aria-label="옷장에 옷 더 걸기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.6a2.3 2.3 0 1 1 2.3 2.3v2.3"/><path d="M14.3 12.2 21 16.4H3l6.7-4.2a1.2 1.2 0 0 1 1.3 0z"/></svg>옷 더 걸기
+  </button>
   <div class="taphint" id="tapHint"></div>
   <div class="selstage" id="selStage" aria-hidden="true"><div class="selinner" id="selInner"></div></div>
 
@@ -665,23 +750,16 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     </dl>
     <div class="wear"><span>입은 횟수 <b id="gcWears">0</b>회</span><span class="bar-track"><span class="bar-fill" id="gcBar" style="width:0%"></span></span></div>
     <div class="row"><button class="primary" id="wearBtn">오늘 입기</button><button class="ghost" id="gcClose">닫기</button></div>
-    <button class="addlink" id="addBtn2">＋ 옷 등록</button>
+    <button class="addlink" id="addBtn2">＋ 옷 더 걸기</button>
     <button class="addlink" id="gcDel" style="display:none;color:#b4685a">내 사진 · 이 옷 지우기</button>
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.6</span>
+    <span class="v">버전 v0.6.1</span>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       설정
     </button>
-  </div>
-
-  <div class="ask" id="ask" role="dialog" aria-modal="true">
-    <h3>옷을 등록할까요?</h3>
-    <p>내가 찍은 사진으로 등록하거나,<br>샘플 옷을 하나 넣을 수 있어요.</p>
-    <div class="yn"><button class="y" id="askY">내 사진으로</button><button class="n" id="askN">샘플로</button></div>
-    <button class="addlink" id="askC" style="margin-top:6px">닫기</button>
   </div>
 
   <div class="backdrop" id="backdrop"></div>
@@ -708,14 +786,14 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     <div class="sec">
       <h3>내 옷</h3>
       <div class="opt">
-        <div><div class="lbl">사진으로 등록</div><div class="sub" id="myCount">이 기기에 저장돼요 · 새로고침해도 유지</div></div>
-        <div class="right"><button class="mini" id="settingsReg">＋ 등록</button></div>
+        <div><div class="lbl">옷장에서 바로 걸기</div><div class="sub" id="myCount">이 기기에 저장돼요 · 새로고침해도 유지</div></div>
+        <div class="right"><button class="mini" id="settingsCloset">옷장으로</button></div>
       </div>
-      <p class="attr" style="margin-top:8px">옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요.</p>
+      <p class="attr" style="margin-top:8px">옷장 문을 열면 각 층 옆에 <b>옷 더 걸기</b> 버튼이 있어요. 옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요.</p>
     </div>
     <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.6</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.6</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.6.1</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.6.1</span></div></div>
     </div>
   </section>
 
@@ -858,15 +936,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     ]}
   ];
 
-  var QUEUE={
-    basic:[{id:"x1",name:"그레이 가디건",chip:"상의",cut:"knit",color:"#9c9a93",model:"유니클로 램스울 가디건",material:"울 100%",wash:"찬물 울 전용세제",wears:0,limit:8},
-           {id:"x2",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:0,limit:8}],
-    outer:[{id:"x3",name:"트렌치 재킷",chip:"아우터",cut:"coat",color:"#b8a184",model:"버버리 켄싱턴 트렌치",material:"면 100%",wash:"드라이클리닝 전용",wears:0,limit:10}],
-    acc:[{id:"x5",name:"레더 벨트",chip:"가방",cut:"bag",color:"#4b3a2b",model:"무인양품 레더 벨트",material:"소가죽",wash:"가죽 전용 크림",wears:0,limit:20}],
-    shoes:[{id:"x7",name:"그레이 스니커즈",chip:"신발",cut:"sneaker",color:"#b9b6b0",model:"뉴발란스 574",material:"스웨이드 · 메쉬",wash:"전용 클리너 · 그늘 건조",wears:0,limit:30}],
-    socks:[{id:"x6",name:"파일 양말",chip:"양말",color:"#d8d3c6",model:"무인양품 파일 삭스",material:"면 90% · 스판 2%",wash:"찬물 세탁",wears:0,limit:10}]
-  };
-
   var OUTFITS={
     A:{name:"겨울 레이어드",wear:{top:"b3",bottom:"p1",outer:"o1",hat:null,shoes:"sh4"},why:"아침 -4° — 울 코트로 보온, 니트는 안에 레이어드"},
     B:{name:"캐주얼",wear:{top:"b2",bottom:"p1",outer:null,hat:null,shoes:"sh1"},why:"낮 7° · 활동량 많은 날 — 기모 후드 하나로 충분"},
@@ -916,6 +985,21 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     var k=st.id+":"+row, L=layoutOf(st);
     return ZONE_NAME[k]||((st.title||st.id)+" "+((L.rows[row]||{}).label||""));
   }
+  /* v0.6.1: 구역마다 자연스러운 '옷 더 걸기' 버튼 — 설정이 아니라 옷장 안에서 바로 등록 */
+  var ADD_LABEL={
+    "basic:0":{chip:"상의",label:"옷 더 걸기"},
+    "basic:1":{chip:"하의",label:"바지 더 걸기"},
+    "outer:0":{chip:"아우터",label:"외투 더 걸기"},
+    "acc:0":{chip:"모자",label:"모자 더 걸기"},
+    "acc:1":{chip:"가방",label:"가방 더 놓기"},
+    "shoes:0":{chip:"신발",label:"신발 더 넣기"},
+    "shoes:1":{chip:"신발",label:"신발 더 넣기"},
+    "socks:0":{chip:"양말",label:"양말 더 넣기"},
+    "socks:1":{chip:"양말",label:"양말 더 넣기"}
+  };
+  function addOf(st,row){
+    return ADD_LABEL[(st&&st.id||"")+":"+row]||{chip:"상의",label:"옷 더 걸기"};
+  }
   /* 가구 안의 구역(층) 나누기:
      층이 정해진 종류(상의/하의/모자/가방)는 종류로 층이 고정되고,
      신발·양말처럼 한 가구에 여러 층이 있는 경우는 저장 순서대로 위층부터 채웁니다. */
@@ -949,6 +1033,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   /* 저장 순서(롱프레스 드래그 결과) — 이 기기에 저장 */
   var ORDER={};
   try{ ORDER=JSON.parse(localStorage.getItem("wid_order_v6")||"{}")||{}; }catch(e){ ORDER={}; }
+  if(!ORDER||typeof ORDER!=="object"||Array.isArray(ORDER)) ORDER={};
   function saveOrder(){
     try{
       var o={};
@@ -969,6 +1054,25 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       if(ra==null) return 1;
       if(rb==null) return -1;
       return ra-rb;
+    });
+  }
+  /* 이전 버전·삭제된 옷의 흔적이 저장 순서에 남아 있으면 걷어냅니다.
+     (다른 층으로 넘어간 id를 그 층에 다시 넣는 일을 막는 안전장치) */
+  function sanitizeOrder(){
+    Object.keys(ORDER).forEach(function(k){
+      var st=S[k];
+      if(!st||!st.items||!Array.isArray(ORDER[k])){ delete ORDER[k]; return; }
+      var byId={}; st.items.forEach(function(it){ byId[it.id]=it; });
+      var L=layoutOf(st);
+      ORDER[k]=ORDER[k].map(function(list,r){
+        if(!Array.isArray(list)) list=[];
+        return list.filter(function(id){
+          var it=byId[id]; if(!it) return false;
+          var fixed=L.chipRow&&L.chipRow[it.chip];
+          if(fixed!=null) return fixed===r;
+          return true;
+        });
+      });
     });
   }
   /* DOM에서 바뀐 순서를 모델에 반영 — 같은 구역 안에서만 */
@@ -1627,19 +1731,25 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     return '<svg viewBox="0 0 34 214" preserveAspectRatio="xMidYMin meet" aria-hidden="true">'+defs+out+'</svg>';
   }
 
-  function garmentHTML(st,g){
+  function garmentHTML(st,g,i){
     var bw=Math.max(21,sideWidth(g));
     var lean=((hashOf(g.id+"l")*2-1)*1.5).toFixed(2);
-    return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px" aria-label="'+esc(g.name)+' 자세히 보기">'+
+    return '<button class="garment" data-item="'+g.id+'" data-st="'+st.id+'" style="flex-basis:'+bw.toFixed(1)+'px;--i:'+(i||0)+'" aria-label="'+esc(g.name)+' 자세히 보기">'+
       '<span class="plate" style="width:'+bw.toFixed(1)+'px"><span class="pside" style="transform:rotate('+lean+'deg)">'+sideArt(g)+'</span><span class="pfront">'+garmentSVG(g.cut,g.color)+'</span></span></button>';
   }
-  /* 한 구역(층) = 저장 순서대로 나란히 놓인 옷 목록 (롱프레스 드래그 대상) */
+  function addBtnHTML(st,row,empty){
+    var a=addOf(st,row);
+    return '<button class="zone-add'+(empty?" empty":"")+'" data-add="'+esc(a.chip)+'" data-zone-add="'+st.id+':'+row+'" aria-label="'+esc(zoneName(st,row))+'에 '+esc(a.label)+'">'+
+      '<span class="zi" aria-hidden="true">＋</span><span class="zt">'+esc(a.label)+'</span>'+
+      (empty?'<span class="zs">아직 비어 있어요</span>':'')+'</button>';
+  }
+  /* 한 구역(층) = 저장 순서대로 나란히 놓인 옷 목록 (롱프레스 드래그 대상) + 옷 더 걸기 */
   function zoneHTML(st,rowIdx,list,render,cls){
     return '<div class="zone '+(cls||"")+'" data-zone="'+st.id+':'+rowIdx+'" data-row="'+rowIdx+'">'+
-      list.map(render).join("")+'</div>';
+      list.map(render).join("")+addBtnHTML(st,rowIdx,!list.length)+'</div>';
   }
   function railHTML(st,rowIdx,list){
-    return zoneHTML(st,rowIdx,list,function(g){return garmentHTML(st,g);},"rail");
+    return zoneHTML(st,rowIdx,list,function(g,i){return garmentHTML(st,g,i);},"rail");
   }
 
   function doorsHTML(){
@@ -1659,11 +1769,11 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   function accessoryHTML(st){
     var rows=rowsOf(st), hats=rows[0]||[], bags=rows[1]||[];
     return '<div class="cab" data-cab="'+st.id+'"><div class="acc-in">'+
-      '<div class="hatbar"></div>'+zoneHTML(st,0,hats,function(h){
-        return '<button class="hatitem" data-item="'+h.id+'" data-st="'+st.id+'" aria-label="'+esc(h.name)+'"><span class="hook"></span>'+hatSVG(h.cut,h.color)+'</button>';
+      '<div class="hatbar"></div>'+zoneHTML(st,0,hats,function(h,i){
+        return '<button class="hatitem" data-item="'+h.id+'" data-st="'+st.id+'" style="--i:'+i+'" aria-label="'+esc(h.name)+'"><span class="hook"></span>'+hatSVG(h.cut,h.color)+'</button>';
       },"hats")+
-      '<div class="shelfline"></div>'+zoneHTML(st,1,bags,function(b){
-        return '<button class="bagitem" data-item="'+b.id+'" data-st="'+st.id+'" aria-label="'+esc(b.name)+'">'+bagSVG(b.cut,b.color)+'</button>';
+      '<div class="shelfline"></div>'+zoneHTML(st,1,bags,function(b,i){
+        return '<button class="bagitem" data-item="'+b.id+'" data-st="'+st.id+'" style="--i:'+i+'" aria-label="'+esc(b.name)+'">'+bagSVG(b.cut,b.color)+'</button>';
       },"bags")+'<div class="sillbase"></div></div><div class="glow"></div>'+doorsHTML()+'</div>';
   }
   function sockSVG(color){
@@ -1746,8 +1856,8 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   function shoesHTML(st){
     var rows=rowsOf(st);
     function row(list,rIdx,cls){
-      return zoneHTML(st,rIdx,list,function(s){
-        return '<button class="shoeitem" data-item="'+s.id+'" data-st="'+st.id+'" aria-label="'+esc(s.name)+'">'+
+      return zoneHTML(st,rIdx,list,function(s,i){
+        return '<button class="shoeitem" data-item="'+s.id+'" data-st="'+st.id+'" style="--i:'+i+'" aria-label="'+esc(s.name)+'">'+
           shoeSVG(s.cut,s.color)+'<span class="shname">'+esc(s.name)+'</span></button>';
       },"shrow "+cls);
     }
@@ -1761,9 +1871,9 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   function socksHTML(st){
     var groups=rowsOf(st);
     function drawer(list,rIdx){
-      return '<div class="sdrawer"><div class="s-body">'+zoneHTML(st,rIdx,list,function(x){
+      return '<div class="sdrawer"><div class="s-body">'+zoneHTML(st,rIdx,list,function(x,i){
         var ball=x.photo?('<img src="'+x.photo+'" alt="" decoding="async" draggable="false">'):sockSVG(x.color);
-        return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" role="button" aria-label="'+esc(x.name)+'">'+
+        return '<span class="sock '+(isLight(x.color)?"light":"")+'" data-item="'+x.id+'" data-st="'+st.id+'" style="--i:'+i+'" role="button" aria-label="'+esc(x.name)+'">'+
           '<span class="ball">'+ball+'</span><b>'+esc(x.name)+'</b></span>';
       },"s-inner")+'</div><div class="s-front"><span class="knob"></span><span class="pane"></span></div></div>';
     }
@@ -1773,8 +1883,13 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     return '<div class="mirrorbox" data-mirror="1"><div class="glass" id="mirrorGlass"></div><span class="mfoot"></span><span class="tag">눌러서 3D 아바타 피팅</span></div>';
   }
   function windowHTML(){
+    var motes="";
+    for(var i=0;i<7;i++){
+      var l=12+(i*13)%72, t=30+(i*11)%50, d=(i*2.3).toFixed(1), dur=(11+(i%4)*2.5).toFixed(1);
+      motes+='<i style="left:'+l+'%;top:'+t+'%;animation-delay:-'+d+'s;animation-duration:'+dur+'s"></i>';
+    }
     return '<div class="winwrap"><span class="sunbeam"></span>'+
-      '<div class="winbox" data-window="1"><div class="glass"><span class="cloud c1"></span><span class="cloud c2"></span></div>'+
+      '<div class="winbox" data-window="1"><div class="glass"><span class="cloud c1"></span><span class="cloud c2"></span><span class="motes" aria-hidden="true">'+motes+'</span></div>'+
       '<span class="mull v"></span><span class="mull h"></span><span class="sillbar"></span>'+
       '<span class="wchip">☀ 6° · 맑음</span></div></div>';
   }
@@ -1866,19 +1981,32 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     parallax();
   }
   function stopAnim(){if(animFrame){cancelAnimationFrame(animFrame);animFrame=null;}}
-  function easeOut(t){return 1-Math.pow(1-t,3.2);}
-  function glideTo(tx,ty,dur,done){
+  /* v0.6.1: 스프링 정착 — 손을 떼도 한 박자 늦게 따라붙는 1인칭 걷기 느낌.
+     transform만 바꾸고, iOS에서 끊기지 않도록 작은 서브스텝의 semi-implicit Euler로 계산합니다. */
+  function springTo(tx,ty,opt){
+    opt=opt||{};
     stopAnim();
-    var sx=view.x, sy=view.y, t0=nowMs();
-    dur=dur||520;
+    var k=opt.stiffness||168, c=opt.damping||25;
+    var x=view.x, y=view.y, vX=(opt.vx||0)*1000, vY=(opt.vy||0)*1000;
+    var last=nowMs(), t0=last, done=opt.done, maxT=opt.max||1300;
     function step(now){
-      var t=Math.min(1,(now-t0)/dur), e=easeOut(t);
-      setView(sx+(tx-sx)*e, sy+(ty-sy)*e);
-      if(t<1){animFrame=requestAnimationFrame(step);}
-      else{animFrame=null; if(done)done();}
+      var dt=Math.min(0.05,Math.max(0.001,(now-last)/1000)); last=now;
+      var n=Math.max(1,Math.ceil(dt/0.008)), h=dt/n;
+      for(var i=0;i<n;i++){
+        vX+=(-k*(x-tx)-c*vX)*h; x+=vX*h;
+        vY+=(-k*(y-ty)-c*vY)*h; y+=vY*h;
+      }
+      if(Math.abs(x-tx)<0.35&&Math.abs(vX)<10) x=tx;
+      if(Math.abs(y-ty)<0.35&&Math.abs(vY)<10) y=ty;
+      setView(x,y);
+      if((x===tx&&y===ty)||now-t0>maxT){
+        setView(tx,ty); animFrame=null; if(done)done(); return;
+      }
+      animFrame=requestAnimationFrame(step);
     }
-    animFrame=requestAnimationFrame(step);
+    animFrame=requestAnimationFrame(function(t){ last=t; step(t); });
   }
+  function glideTo(tx,ty,dur,done,vx,vy){ springTo(tx,ty,{done:done,vx:vx,vy:vy}); }
   function popPiece(st){
     var el=pieceRoot(st); if(!el) return;
     el.classList.add("pop");
@@ -1964,13 +2092,13 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       var pass=(dist>=w*THRESH_R)||(speed>=FLICK_V&&dist>=w*FLICK_MIN_R);
       var target=d.bc;
       if(pass&&dist>0&&d.br===0) target=Math.max(0,Math.min(MAXCOL,d.bc+(dx>0?1:-1)));
-      glideTo(target*w, d.br*h, 520, function(){commitStation(target,d.br);});
+      glideTo(target*w, d.br*h, 520, function(){commitStation(target,d.br);}, -vx*0.85, 0);
     }else{
       var dy=view.y-d.by, disty=Math.abs(dy), vspeed=Math.abs(vy);
       var passy=(disty>=h*THRESH_R)||(vspeed>=FLICK_V&&disty>=h*FLICK_MIN_R);
       var tr=d.br;
       if(passy&&disty>0&&d.bc===0) tr=Math.max(0,Math.min(1,d.br+(dy>0?1:-1)));
-      glideTo(d.bc*w, tr*h, 520, function(){commitStation(d.bc,tr);});
+      glideTo(d.bc*w, tr*h, 520, function(){commitStation(d.bc,tr);}, 0, -vy*0.85);
     }
   }
   function onCancel(){
@@ -2113,7 +2241,8 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     var item=el.closest("[data-item]"); if(!item) return null;
     var zone=item.parentElement;
     if(!zone||!zone.classList||!zone.classList.contains("zone")) return null;
-    if(zone.children.length<2) return null;
+    var others=Array.prototype.filter.call(zone.children,function(c){ return c.hasAttribute&&c.hasAttribute("data-item"); });
+    if(others.length<2) return null;
     var st=findStationOf(item.getAttribute("data-item"));
     if(!st||st.state!=="open") return null;
     if($("#gcard").classList.contains("on")) return null;
@@ -2161,15 +2290,39 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     if(!LP.active) return;
     var dx=x-LP.sx, dy=y-LP.sy;
     LP.moved=true;
-    if(LP.ghost) LP.ghost.style.transform="translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0) scale(1.06)";
-    /* 같은 구역 안에서만 자리를 바꿉니다 */
-    var kids=Array.prototype.slice.call(LP.zone.children).filter(function(el){ return el!==LP.el; });
+    /* 구역이 화면보다 길면 가장자리에서 레일이 따라 스크롤됩니다 */
+    var sc=LP.zone.parentElement;
+    while(sc&&sc!==document.body){
+      var ox="";
+      try{ ox=getComputedStyle(sc).overflowX; }catch(e){}
+      if(sc.scrollWidth>sc.clientWidth+2&&/(auto|scroll)/.test(ox)) break;
+      sc=sc.parentElement;
+    }
+    if(sc&&sc!==document.body){
+      var sr=sc.getBoundingClientRect();
+      if(x>sr.right-38) sc.scrollLeft+=11;
+      else if(x<sr.left+38) sc.scrollLeft-=11;
+    }
+    if(LP.ghost){
+      var tilt=Math.max(-5,Math.min(5,dx*0.045));
+      LP.ghost.style.transform="translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0) rotate("+tilt.toFixed(2)+"deg) scale(1.07)";
+    }
+    /* 같은 구역 안에서만 자리를 바꿉니다 (맨 끝 '옷 더 걸기' 버튼은 제자리에) */
+    var kids=Array.prototype.slice.call(LP.zone.children).filter(function(el){
+      return el!==LP.el&&!(el.classList&&el.classList.contains("zone-add"));
+    });
     var before=null;
     for(var i=0;i<kids.length;i++){
       var b=kids[i].getBoundingClientRect();
       if(b.width&&x<b.left+b.width/2){ before=kids[i]; break; }
     }
+    var addBtn=null;
+    for(var j=0;j<LP.zone.children.length;j++){
+      var c2=LP.zone.children[j];
+      if(c2.classList&&c2.classList.contains("zone-add")){ addBtn=c2; break; }
+    }
     if(before){ if(LP.el.nextElementSibling!==before) LP.zone.insertBefore(LP.el,before); }
+    else if(addBtn){ if(LP.el.nextElementSibling!==addBtn) LP.zone.insertBefore(LP.el,addBtn); }
     else if(LP.zone.lastElementChild!==LP.el){ LP.zone.appendChild(LP.el); }
   }
   function lpClean(){
@@ -2279,33 +2432,77 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     toast(left===0?g.name+" · 세탁할 때예요":g.name+" 오늘 입기 기록 · 세탁까지 "+left+"회");
   }
 
-  /* ================= add ================= */
+  /* ================= v0.6.1: 옷장에서 '옷 더 걸기' =================
+     옷장 문을 열면 각 층·구역 끝에 그 구역에 맞는 버튼이 붙습니다.
+     버튼을 누르면 설정을 거치지 않고 바로 FLOW-A(내 사진으로 등록)가 열려요.
+     사진이 없을 때를 위해 등록 1단계 아래에 '샘플 옷으로 넣어 보기'를 둡니다. */
+  var SAMPLE_BY_CHIP={
+    "상의":[
+      {id:"xs1",name:"그레이 가디건",chip:"상의",cut:"knit",color:"#9c9a93",model:"유니클로 램스울 가디건",material:"울 100%",wash:"찬물 울 전용세제",wears:0,limit:8},
+      {id:"xs2",name:"옐로 스웨트",chip:"상의",cut:"hoodie",color:"#d9b64a",model:"챔피온 리버스 위브 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:0,limit:10}
+    ],
+    "하의":[
+      {id:"xp1",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:0,limit:8},
+      {id:"xp2",name:"카키 카고",chip:"하의",cut:"pants",color:"#7d7a5e",model:"무인양품 카고 팬츠",material:"면 100%",wash:"30℃ 세탁",wears:0,limit:8}
+    ],
+    "아우터":[
+      {id:"xo1",name:"트렌치 재킷",chip:"아우터",cut:"coat",color:"#b8a184",model:"버버리 켄싱턴 트렌치",material:"면 100%",wash:"드라이클리닝 전용",wears:0,limit:10}
+    ],
+    "모자":[
+      {id:"xa1",name:"캠프캡",chip:"모자",cut:"cap",color:"#5f6b74",model:"폴로 클래식 캠프캡",material:"면 100%",wash:"손세탁",wears:0,limit:8}
+    ],
+    "가방":[
+      {id:"xg1",name:"레더 벨트백",chip:"가방",cut:"bag",color:"#4b3a2b",model:"무인양품 레더 벨트백",material:"소가죽",wash:"가죽 전용 크림",wears:0,limit:20}
+    ],
+    "신발":[
+      {id:"xh1",name:"그레이 스니커즈",chip:"신발",cut:"sneaker",color:"#b9b6b0",model:"뉴발란스 574",material:"스웨이드 · 메쉬",wash:"전용 클리너 · 그늘 건조",wears:0,limit:30}
+    ],
+    "양말":[
+      {id:"xk1",name:"파일 양말",chip:"양말",color:"#d8d3c6",model:"무인양품 파일 삭스",material:"면 90% · 스판 2%",wash:"찬물 세탁",wears:0,limit:10}
+    ]
+  };
   var addIndex={};
-  function askAdd(){$("#ask").classList.add("on");}
-  function closeAsk(){$("#ask").classList.remove("on");}
-  function addItem(){
-    closeAsk();
-    var st=currentStation(); if(!st||!st.items) return;
-    var q=QUEUE[st.id]||[];
-    if(!q.length){toast("샘플 옷을 모두 추가했어요");return;}
-    var k=addIndex[st.id]||0, src=q[k%q.length];
-    addIndex[st.id]=k+1;
+  /* 이미 그 구역에 있는 옷은 건너뛰고 가장 가까운 빈 자리(스크롤 바깥)로 */
+  function revealInZone(st,id){
+    var el=$('#furn-'+st.id+' [data-item="'+id+'"]'); if(!el) return null;
+    var sc=el.parentElement;
+    while(sc&&sc!==document.body){
+      var ox="";
+      try{ ox=getComputedStyle(sc).overflowX; }catch(e){}
+      if(sc.scrollWidth>sc.clientWidth+2&&/(auto|scroll)/.test(ox)) break;
+      sc=sc.parentElement;
+    }
+    if(sc&&sc!==document.body&&el.getBoundingClientRect){
+      var r=el.getBoundingClientRect(), sr=sc.getBoundingClientRect();
+      var want=sc.scrollLeft+((r.left+r.width/2)-(sr.left+sr.width/2));
+      try{ sc.scrollTo({left:Math.max(0,want),behavior:"smooth"}); }catch(e2){ sc.scrollLeft=Math.max(0,want); }
+    }
+    return el;
+  }
+  function addSampleItem(chip){
+    chip=CHIP_WHERE[chip]?chip:"상의";
+    var q=SAMPLE_BY_CHIP[chip]||SAMPLE_BY_CHIP["상의"];
+    var st=S[CHIP_WHERE[chip]]||S.basic;
+    if(!st||!st.items) return null;
+    var k=addIndex[chip]||0;
+    var src=q[k%q.length];
     var nid=src.id+"_"+(k+1);
-    var g={id:nid,name:src.name,chip:src.chip,cut:src.cut,color:src.color,model:src.model,material:src.material,wash:src.wash,wears:src.wears,limit:src.limit};
+    while(findItem(nid)){ k++; nid=src.id+"_"+(k+1); }
+    addIndex[chip]=k+1;
+    var g={id:nid,name:src.name,chip:src.chip,cut:src.cut,color:src.color,model:src.model,
+      material:src.material,wash:src.wash,wears:src.wears,limit:src.limit};
     st.items.push(g);
     var row=rowIndexOf(st,nid);
     saveOrder();
-    st.state="open";
-    renderStation(st); updateArm();
-    setTimeout(function(){
-      var el=$('#furn-'+st.id+' [data-item="'+nid+'"]');
-      if(el){
-        if(el.classList.contains("garment")) el.classList.add("enter");
-        if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
-      }
-      selectItem(nid);
-      toast(g.name+part(g.name,"은","는")+" "+zoneName(st,row)+" 맨 뒤에 넣었어요");
-    },120);
+    st.state="open"; renderStation(st); updateArm();
+    var here=currentStation();
+    if(here&&here.id===st.id){
+      setTimeout(function(){ revealInZone(st,nid); selectItem(nid); toast(g.name+part(g.name,"은","는")+" "+zoneName(st,row)+" 맨 뒤에 걸었어요"); },130);
+    }else{
+      closeSheets(); goToStation(st);
+      setTimeout(function(){ revealInZone(st,nid); selectItem(nid); toast(g.name+part(g.name,"은","는")+" "+zoneName(st,row)+" 맨 뒤에 걸었어요"); },900);
+    }
+    return g;
   }
 
   /* ================= sheets ================= */
@@ -2447,7 +2644,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     else if(e.key==="ArrowLeft"){nextH(-1);e.preventDefault();}
     else if(e.key==="ArrowDown"){nextV(1);e.preventDefault();}
     else if(e.key==="ArrowUp"){nextV(-1);e.preventDefault();}
-    else if(e.key==="Escape"){closeSheets();closeAsk();}
+    else if(e.key==="Escape"){closeSheets();closeCard();$("#onboard").classList.remove("on");}
   });
 
   /* ================= clicks (가운데 활성 스테이션만 열림) ================= */
@@ -2460,6 +2657,8 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   document.addEventListener("click",function(e){
     if(suppressClick){suppressClick=false;return;}
     var active=currentStation();
+    var addEl=e.target.closest?e.target.closest("[data-add]"):null;
+    if(addEl){ openRegister(addEl.getAttribute("data-add")); return; }
     var itemEl=e.target.closest?e.target.closest("[data-item]"):null;
     if(itemEl){
       var st=findStationOf(itemEl.getAttribute("data-item"));
@@ -2506,12 +2705,14 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     toast("내 체형 · "+profileText()+" 적용했어요");
   });
   $("#onLater").addEventListener("click",function(){ closeOnboard(); });
-  $("#addBtn").addEventListener("click",askAdd);
-  $("#addBtn2").addEventListener("click",askAdd);
-  $("#askY").addEventListener("click",function(){closeAsk();openRegister();});
-  $("#askN").addEventListener("click",addItem);
-  $("#askC").addEventListener("click",closeAsk);
-  $("#settingsReg").addEventListener("click",function(){closeSheets();openRegister();});
+  $("#addBtn").addEventListener("click",function(){ openRegister(); });
+  $("#addBtn2").addEventListener("click",function(){ openRegister(); });
+  $("#settingsCloset").addEventListener("click",function(){
+    closeSheets();
+    var st=S.basic;
+    goToStation(st);
+    setTimeout(function(){ st.state="open"; applyState(st); updateArm(); },620);
+  });
   $("#gcDel").addEventListener("click",function(){if(state.selected)removeMyItem(state.selected);});
   $("#gcClose").addEventListener("click",closeCard);
   $("#wearBtn").addEventListener("click",function(){if(state.selected)wearItem(state.selected);});
@@ -2738,17 +2939,20 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     }
     return m;
   }
-  function openRegister(){
+  function openRegister(chip){
+    closeCard();
     REG={step:1,front:null,back:null,frontImg:null,cut:null,color:"#b9a480",cands:[],pick:-1,
          chip:"상의",where:"basic",busy:false,cutMode:savedCutMode(),run:0};
     var st=currentStation();
-    if(st){
+    if(chip&&CHIP_WHERE[chip]){
+      REG.chip=chip;
+    }else if(st){
       if(st.id==="shoes"){REG.chip="신발";}
       else if(st.id==="socks"){REG.chip="양말";}
       else if(st.id==="outer"){REG.chip="아우터";}
       else if(st.id==="acc"){REG.chip="모자";}
-      REG.where=CHIP_WHERE[REG.chip]||REG.where;
     }
+    REG.where=CHIP_WHERE[REG.chip]||"basic";
     openSheet("sheetReg");
     regRender();
   }
@@ -2826,6 +3030,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       '<div class="row" style="display:flex;gap:9px;margin-top:14px">'+
         '<button class="primary" id="regNext"'+(REG.front?'':' disabled style="opacity:.45"')+'>다음</button>'+
       '</div>'+
+      '<button class="addlink" id="regSample" style="margin-top:8px;background:#f4eee2;border-radius:12px;padding:11px">사진 없이 샘플('+esc(REG.chip)+') 넣어 보기</button>'+
       '<p class="regnote">사진은 기기 안에서만 처리되고 서버로 보내지 않아요. AI 모델도 브라우저 안에서 직접 돌아가요.</p>';
   }
   function regStep2(){
@@ -2913,8 +3118,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
             else { REG.back=encodePhoto(im,900); }
             regRender();
           };
+          im.onerror=function(){ toast("사진을 읽지 못했어요 · 다른 사진을 골라 주세요"); };
           im.src=rd.result;
         };
+        rd.onerror=function(){ toast("사진을 읽지 못했어요 · 다른 사진을 골라 주세요"); };
         rd.readAsDataURL(f);
         inp.value="";
       });
@@ -2962,6 +3169,12 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     });
     var sv=$("#regSave");
     if(sv) sv.addEventListener("click",saveRegisteredItem);
+    var sp=$("#regSample");
+    if(sp) sp.addEventListener("click",function(){
+      var chip=REG.chip;
+      closeSheets();
+      addSampleItem(chip);
+    });
   }
   /* ---------- v0.5: 브라우저 안 AI 배경제거 ----------
      @imgly/background-removal(ONNX + WASM)을 CDN ESM으로 불러와 복잡한 배경에서도
@@ -3130,9 +3343,15 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     it.cell={row:row};
     saveOrder();
     st.state="open"; renderStation(st); updateArm();
-    toast(name+" · "+zoneName(st,row)+" "+pos+"번째에 넣었어요");
+    toast(name+" · "+zoneName(st,row)+" "+pos+"번째에 걸었어요");
     closeSheets();
-    setTimeout(function(){ goToStation(st); setTimeout(function(){ selectItem(id); },520); },260);
+    var here=currentStation();
+    if(here&&here.id===st.id){
+      setTimeout(function(){ revealInZone(st,id); selectItem(id); },180);
+    }else{
+      goToStation(st);
+      setTimeout(function(){ revealInZone(st,id); selectItem(id); },900);
+    }
     idbPut(it).catch(function(err){
       var msg=(err&&err.name==="QuotaExceededError")?"저장 공간이 부족해요 · 사진을 지우거나 작게 다시 찍어 주세요":"이 기기에 저장하지 못했어요";
       toast(msg);
@@ -3155,7 +3374,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   function removeMyItem(id){
     var it=findItem(id); if(!it||!it.mine) return;
     var st=findStationOf(id);
-    if(st){ st.items=st.items.filter(function(x){return x.id!==id;}); renderStation(st); }
+    if(st){ st.items=st.items.filter(function(x){return x.id!==id;}); if(ORDER[st.id]){ ORDER[st.id]=ORDER[st.id].map(function(l){ return l.filter(function(x){return x!==id;}); }); } saveOrder(); renderStation(st); }
     closeCard();
     idbDel(id).catch(function(){});
     toast(it.name+part(it.name,"을","를")+" 지웠어요");
@@ -3211,7 +3430,29 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     renderMirrorGlass(); renderFit();
   }
 
+  /* ---------- 시뮬레이션 손잡이 (프로토타입 검증용 공개 API) ---------- */
+  window.__wid={
+    version:"0.6.1",
+    S:S, stations:STATIONS, state:state, order:ORDER, profile:PROFILE,
+    rowsOf:rowsOf, rowIndexOf:rowIndexOf, indexInZone:indexInZone, zoneName:zoneName, addOf:addOf,
+    layoutOf:layoutOf, renderStation:renderStation, applyState:applyState, applyOrder:applyOrder,
+    sanitizeOrder:sanitizeOrder, saveOrder:saveOrder, commitZoneOrder:commitZoneOrder,
+    openRegister:openRegister, addSampleItem:addSampleItem, selectItem:selectItem, closeCard:closeCard,
+    openStation:openStation, closeStation:closeStation, currentStation:currentStation,
+    goToStation:goToStation, findItem:findItem, findStationOf:findStationOf, updateArm:updateArm,
+    clearStation:function(id){
+      var st=S[id]; if(!st||!st.items) return;
+      st.items=[]; if(ORDER[id]) delete ORDER[id];
+      saveOrder(); renderStation(st); updateArm();
+    },
+    addRaw:function(id,it){
+      var st=S[id]; if(!st||!st.items) return null;
+      st.items.push(it); saveOrder(); renderStation(st); updateArm(); return it;
+    }
+  };
+
   /* ================= init ================= */
+  sanitizeOrder();
   STATIONS.forEach(function(st){ applyOrder(st); renderStation(st); });
   setView(0,0);
   renderFit();
