@@ -632,6 +632,34 @@ def build(r):
         no_errs(p)
         r.close(p)
 
+    def t_register_change_category():
+        p = r.new()
+        r.open(p, "basic")
+        p.click('[data-zone-add="basic:0"]')
+        p.wait_for_timeout(400)
+        p.click('[data-cut="fast"]')
+        p.wait_for_timeout(200)
+        p.set_input_files("#regCam", FIXTURE)
+        p.wait_for_timeout(700)
+        p.click("#regNext")
+        p.wait_for_timeout(2400)
+        p.click('#regBody [data-cand="0"]')
+        p.wait_for_timeout(250)
+        p.click("#regNext")
+        p.wait_for_timeout(450)
+        before = p.evaluate("() => __wid.S.shoes.items.length")
+        p.select_option("#regChip", "신발")
+        p.wait_for_timeout(400)
+        check("신발장" in p.inner_text("#regBody .autodest"), "종류를 바꿨는데 저장 위치 안내가 따라오지 않음")
+        p.fill("#regName", "바꾼 신발")
+        p.click("#regSave")
+        p.wait_for_timeout(1000)
+        check(p.evaluate("() => __wid.S.shoes.items.length") == before + 1, "종류 변경 후 신발장에 저장되지 않음")
+        check(p.evaluate("() => !!__wid.S.shoes.items.find(x=>x.name==='바꾼 신발')"), "바꾼 이름으로 저장되지 않음")
+        check(p.evaluate("() => __wid.rowIndexOf(__wid.S.shoes, __wid.S.shoes.items.find(x=>x.name==='바꾼 신발').id)") in (0, 1), "신발 선반 밖으로 감")
+        no_errs(p)
+        r.close(p)
+
     def t_ai_fallback():
         p = r.new(block="cdn.jsdelivr.net")
         r.open(p, "shoes")
@@ -826,6 +854,7 @@ def build(r):
         ("register_cancel", t_register_cancel),
         ("register_photo_e2e", t_register_photo),
         ("ai_blocked_fallback", t_ai_fallback),
+        ("register_change_category", t_register_change_category),
         ("bag_row_on_shelf", t_bag_row_position),
         ("socks_add_button_visible", t_socks_add_visible),
         ("narrow_320_layout", t_narrow_screen),

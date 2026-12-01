@@ -2398,6 +2398,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     if(LP.active) lpDrop(); else lpDisarm();
   },{passive:true});
   document.addEventListener("contextmenu",function(e){ if(lpTarget(e.target)) e.preventDefault(); });
+  /* 탭을 벗어나거나 앱이 가려지면 끌던 옷을 안전하게 내려놓습니다 */
+  function lpAbort(){ if(LP.active) lpDrop(); else lpDisarm(); }
+  window.addEventListener("blur",lpAbort);
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) lpAbort(); });
 
   function flyerFrom(id){
     var host=document.querySelector('[data-item="'+id+'"] .plate')||document.querySelector('[data-item="'+id+'"]');

@@ -6,7 +6,7 @@
 - **주소:** https://msk7475.github.io/whats-in-your-drawer-prototype/
 - **폰 크기 미리보기:** https://msk7475.github.io/whats-in-your-drawer-prototype/preview/phone.html (390×844 iframe)
 
-## v0.6.1 — 옷장에서 바로 '옷 더 걸기' · 부드러운 그래픽 · 시뮬레이션 36/36
+## v0.6.1 — 옷장에서 바로 '옷 더 걸기' · 부드러운 그래픽 · 시뮬레이션 37/37
 
 ### 1. 옷장 화면 안의 '옷 더 걸기'
 - **설정이 아니라 옷장 문을 열면** 각 층·구역 옷 바로 옆에 점선 버튼이 붙습니다. 누르면 설정을 거치지 않고 **바로 FLOW-A(내 사진으로 등록)** 가 열리고, 그 구역의 종류가 미리 선택돼 있어요.
@@ -54,10 +54,10 @@
 11. **문구 조사** — `샘플 상의으로` → `샘플(상의)`.
 
 ### 4. 시뮬레이션 테스트
-`tests/simulate.py` — 390×844·터치 컨텍스트의 실제 Chromium에서 36개 상황을 돌립니다(로컬 HTTP 서버 + Playwright).
+`tests/simulate.py` — 390×844·터치 컨텍스트의 실제 Chromium에서 37개 상황을 돌립니다(로컬 HTTP 서버 + Playwright).
 
 ```bash
-python3.12 tests/simulate.py      # 36/36 통과
+python3.12 tests/simulate.py      # 37/37 통과
 ```
 
 - 빈 옷장 · 구역별 빈 안내 · 16벌 넘침 · 카테고리 7종 자동 배정 · 신발/양말 선반 채움
@@ -227,7 +227,7 @@ python3.12 tests/simulate.py      # 36/36 통과
 ## 구성
 
 - `index.html` — 앱 전체(HTML + CSS + JS 한 파일).
-- `tests/simulate.py` — 시뮬레이션 테스트 36개(Playwright + 로컬 HTTP 서버). `tests/fixtures/` 에 테스트용 PNG를 자동 생성합니다.
+- `tests/simulate.py` — 시뮬레이션 테스트 37개(Playwright + 로컬 HTTP 서버). `tests/fixtures/` 에 테스트용 PNG를 자동 생성합니다.
 - `assets/clothes/` — 옷·신발·가방에 쓰는 실제 상품 사진 15장(배경을 지운 WebP 컷아웃).
 - `assets/socks/` — 돌돌 만 양말 실사진 4종(WebP, 투명 배경).
 - `preview/phone.html` — 390×844 iframe으로 폰 크기를 확인하는 개발용 미리보기.
