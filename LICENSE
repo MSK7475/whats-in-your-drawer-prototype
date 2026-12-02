@@ -1,0 +1,33 @@
+# License
+
+Copyright (c) 2026 김민성 (Kim Minsung). All rights reserved.
+
+This repository and its contents — including the source code, visual design,
+illustrations, UI text, and the `what's in your drawer` name and concept — are
+provided for **viewing and giving feedback only**.
+
+You may:
+- view the source and the live prototype,
+- open an issue or send feedback,
+- quote a short excerpt with clear attribution and a link to this repository.
+
+You may **not**, without prior written permission:
+- copy, reproduce, or redistribute this project or a substantial part of it,
+- publish a modified or renamed version (including "clone" apps),
+- use it commercially, or incorporate it into another product or service,
+- remove or alter copyright and attribution notices.
+
+Third-party assets keep their own licenses:
+- Sock photographs in `assets/socks/` are from Pexels and used under the
+  [Pexels License](https://www.pexels.com/license/).
+- Weather data shown in `data/weather.json` is from Apple Weather (WeatherKit);
+  the Apple Weather attribution is displayed in the app.
+- `@imgly/background-removal` is loaded from a CDN under its own license (AGPL-3.0
+  for the open-source version); see the package page.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. THE AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE USE OF THIS PROJECT.
+
+This notice is not legal advice. If you plan to publish or commercialize the
+project, have the license reviewed by a professional.

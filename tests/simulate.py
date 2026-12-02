@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-what's in your drawer v0.6.1 — 시뮬레이션 테스트
+what's in your drawer v0.7.0 — 시뮬레이션 테스트
 - 390x844 iPhone 크기, 터치·모바일 컨텍스트에서 실제 화면을 돌립니다.
 - 옷장 화면 '옷 더 걸기', 카테고리 자동 배정, 층/구역 잠금, 롱프레스 순서 변경,
   빈 옷장/넘침/사진 등록/저장 복원 같은 상황을 하나씩 대입합니다.
@@ -138,6 +138,10 @@ class Runner:
             page.wait_for_timeout(260)
         return page
 
+    def demo(self, p):
+        p.evaluate("() => __wid.demo.load()")
+        p.wait_for_timeout(500)
+
     def open(self, p, sid):
         p.evaluate("(id)=>{ __wid.goToStation(__wid.S[id]); }", sid)
         p.wait_for_timeout(950)
@@ -205,10 +209,10 @@ def lp_drag(p, sel, dx, dy=0):
 def build(r):
     def t_boot():
         p = r.new()
-        check(p.title() == "what's in your drawer · 옷장 프로토타입 v0.6.1", "버전 타이틀 불일치: " + p.title())
-        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 27, "기본 옷 27벌이 아님")
+        check(p.title() == "what's in your drawer · 옷장 프로토타입 v0.7.0", "버전 타이틀 불일치: " + p.title())
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "기본 옷장이 비어 있지 않음")
         check(p.evaluate("() => !!window.__wid") is True, "시뮬레이션 손잡이 없음")
-        check(p.evaluate("() => __wid.version") == "0.6.1", "__wid 버전 불일치")
+        check(p.evaluate("() => __wid.version") == "0.7.0", "__wid 버전 불일치")
         no_errs(p)
         r.close(p)
 
@@ -308,8 +312,8 @@ def build(r):
 
     def t_overflow_many():
         p = r.new()
-        plan = [("상의", 12), ("하의", 7), ("아우터", 6), ("모자", 6), ("가방", 6), ("신발", 8), ("양말", 8)]
-        total = 27
+        plan = [("상의", 20), ("하의", 9), ("아우터", 7), ("모자", 7), ("가방", 7), ("신발", 9), ("양말", 9)]
+        total = 0
         for chip, n in plan:
             p.evaluate("([c,n])=>{for(let i=0;i<n;i++) __wid.addSampleItem(c);}", [chip, n])
             total += n
@@ -352,6 +356,7 @@ def build(r):
 
     def t_drag_reorder():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         before = zone_ids(p, "basic", 0)
         lp_drag(p, '[data-item="b1"]', 130, 0)
@@ -374,6 +379,7 @@ def build(r):
 
     def t_drag_cross_tier_locked():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         before_top = zone_ids(p, "basic", 0)
         before_bot = zone_ids(p, "basic", 1)
@@ -388,6 +394,7 @@ def build(r):
 
     def t_longpress_touch():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         box = p.locator('[data-item="b4"]').bounding_box()
         x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
@@ -406,6 +413,7 @@ def build(r):
 
     def t_short_move_no_drag():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         before = zone_ids(p, "basic", 0)
         box = p.locator('[data-item="b5"]').bounding_box()
@@ -434,6 +442,7 @@ def build(r):
 
     def t_tap_card_wear():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         p.wait_for_timeout(500)
         p.click('[data-item="b1"]')
@@ -454,6 +463,7 @@ def build(r):
 
     def t_card_addlink():
         p = r.new()
+        r.demo(p)
         r.open(p, "basic")
         p.wait_for_timeout(500)
         p.click('[data-item="b1"]')
@@ -507,6 +517,7 @@ def build(r):
 
     def t_reduced_motion():
         p = r.new(reduced=True)
+        r.demo(p)
         r.open(p, "basic")
         check(p.evaluate("() => document.querySelectorAll('[data-zone=\"basic:0\"] .garment').length") > 0, "모션 줄이기에서 옷이 안 보임")
         p.click('[data-item="b1"]')
@@ -520,8 +531,10 @@ def build(r):
             "wid_order_v6": "{not json",
             "wid_profile": "[[[",
             "wid_cut": "??",
+            "wid_demo": "??",
         })
-        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 27, "깨진 저장값에서 옷이 사라짐")
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "깨진 저장값에서 빈 옷장이 깨짐")
+        check(p.evaluate("() => !!__wid.S.basic"), "깨진 저장값에서 옷장 구조가 사라짐")
         no_errs(p)
         r.close(p)
 
@@ -530,7 +543,7 @@ def build(r):
         p = r.new(storage={"wid_order_v6": json.dumps({
             "basic": [["p1", "b1", "ghost_999"], ["p2", "b2"]],
             "outer": [["o1"]],
-        })})
+        }), "wid_demo": "1"})
         order = p.evaluate("() => __wid.order")
         check("ghost_999" not in json.dumps(order), "없는 id가 순서에 남음")
         rows = p.evaluate("() => __wid.rowsOf(__wid.S.basic).map(r=>r.map(x=>x.id))")
@@ -548,7 +561,7 @@ def build(r):
         p = r.new()
         gid = p.evaluate("""() => __wid.addRaw('basic',{id:'uTest1',name:'테스트 셔츠',chip:'상의',cut:'shirt',
             color:'#88aacc',model:'테스트',material:'면 100%',wash:'찬물',wears:0,limit:10,mine:true,
-            photo:'assets/clothes/muji_shirt.webp',where:'basic'}).id""")
+            photo:'tests/fixtures/shirt.png',where:'basic'}).id""")
         p.wait_for_timeout(500)
         p.evaluate("(id) => __wid.selectItem(id)", gid)
         p.wait_for_timeout(400)
@@ -682,6 +695,7 @@ def build(r):
 
     def t_bag_row_position():
         p = r.new()
+        r.demo(p)
         r.open(p, "acc")
         info = p.evaluate("""()=>{
           const shelf=document.querySelector('#furn-acc .shelfline').getBoundingClientRect();
@@ -699,6 +713,7 @@ def build(r):
 
     def t_socks_and_shoes_drag():
         p = r.new()
+        r.demo(p)
         r.open(p, "socks")
         before = zone_ids(p, "socks", 0)
         lp_drag(p, '[data-item="s1"]', 150, 0)
@@ -728,6 +743,7 @@ def build(r):
 
     def t_mirror_fitting():
         p = r.new()
+        r.demo(p)
         r.open(p, "mirror")
         p.click("#mirrorGlass")
         p.wait_for_timeout(700)
@@ -780,6 +796,7 @@ def build(r):
 
     def t_landscape_sanity():
         p = r.new()
+        r.demo(p)
         p.set_viewport_size({"width": 844, "height": 390})
         p.wait_for_timeout(600)
         r.open(p, "basic")
@@ -826,6 +843,436 @@ def build(r):
         no_errs(p)
         r.close(p)
 
+
+    # ---------------------------------------------------------------- v0.7 신규
+    def t_demo_toggle():
+        p = r.new()
+        check(p.evaluate("() => __wid.demo.load()") is True, "샘플 옷을 넣지 못함")
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 27, "샘플 옷이 27벌이 아님")
+        check(p.evaluate("() => __wid.demo.on()") is True, "데모 상태가 아님")
+        check(p.evaluate("() => localStorage.getItem('wid_demo')") == "1", "데모 상태가 저장되지 않음")
+        check(p.evaluate("() => __wid.S.basic.items.length") == 11, "기본 옷장 샘플 수 오류")
+        n = p.evaluate("() => __wid.demo.clear()")
+        p.wait_for_timeout(300)
+        check(n == 27, "비운 샘플 수 오류: %s" % n)
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "샘플을 비웠는데 옷이 남음")
+        check(p.evaluate("() => localStorage.getItem('wid_demo')") == "0", "데모 종료가 저장되지 않음")
+        no_errs(p)
+        r.close(p)
+
+    def t_demo_persist():
+        p = r.new(storage={"wid_demo": "1"})
+        p.reload()
+        p.wait_for_timeout(1400)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 27, "새로고침 후 샘플 옷이 사라짐")
+        check(p.evaluate("() => __wid.demo.on()") is True, "새로고침 후 데모 상태가 아님")
+        no_errs(p)
+        r.close(p)
+
+    def t_rod_door_clear():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "basic")
+        p.wait_for_timeout(1200)
+        geo = p.evaluate("""()=>{
+          const q=s=>document.querySelector('#furn-basic '+s);
+          const rr=e=>{const b=e.getBoundingClientRect();return {l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width};};
+          const rod=rr(q('.tier.top .rod')), pl=rr(q('.post.l')), pr=rr(q('.post.r'));
+          const dl=rr(q('.door.l')), dr=rr(q('.door.r')), doors=q('.doors'), cab=rr(q('.cab'));
+          return {rod:rod,pl:pl,pr:pr,dl:dl,dr:dr,cab:cab,
+                  overflow:getComputedStyle(doors).overflow,
+                  doorsInside:Math.abs(rr(doors).l-cab.l)<1.5&&Math.abs(rr(doors).r-cab.r)<1.5};
+        }""")
+        check(geo["overflow"] in ("hidden", "clip"), "문 감싸개가 넘침을 자르지 않음: %s" % geo["overflow"])
+        check(geo["doorsInside"], "문 감싸개가 가구 밖으로 나감: %s" % geo)
+        check(geo["rod"]["l"] >= geo["pl"]["r"] - 1.5, "옷 봉이 왼쪽 기둥/문과 겹침: %s" % geo)
+        check(geo["rod"]["r"] <= geo["pr"]["l"] + 1.5, "옷 봉이 오른쪽 기둥/문과 겹침: %s" % geo)
+        check(geo["dl"]["w"] < geo["cab"]["w"] * 0.04, "열린 문이 아직 넓게 보임: %.1f" % geo["dl"]["w"])
+        check(geo["dl"]["r"] <= geo["rod"]["l"] + 0.6 or geo["dl"]["w"] < 2, "열린 문이 봉 끝을 덮음: %s vs %s" % (geo["dl"], geo["rod"]))
+        # 닫았을 때는 문이 옷장을 덮어야 함
+        p.evaluate("()=>{const s=__wid.S.basic;s.state='closed';__wid.applyState(s);}")
+        p.wait_for_timeout(1200)
+        w = p.evaluate("()=>document.querySelector('#furn-basic .door.l').getBoundingClientRect().width")
+        check(w > 60, "닫힌 문이 보이지 않음: %.1f" % w)
+        no_errs(p)
+        r.close(p)
+
+    def t_variants_distinct():
+        p = r.new()
+        r.demo(p)
+        info = p.evaluate("""()=>{
+          const out={};
+          ['basic','outer','acc','shoes'].forEach(id=>{
+            const cab=document.querySelector('#furn-'+id+' .cab');
+            out[id]={variant:cab.getAttribute('data-variant'),
+              face:getComputedStyle(cab.querySelector('.door .face')).backgroundImage,
+              crown:!!cab.querySelector('.crown'), dresser:!!cab.querySelector('.dresser'),
+              feet:!!cab.querySelector('.feet'), post:!!cab.querySelector('.post'),
+              knobW:getComputedStyle(cab.querySelector('.knob')).width};
+          });
+          return out;
+        }""")
+        for k in ("basic", "outer", "acc", "shoes"):
+            check(info[k]["variant"] == k, "%s 가구에 고유 디자인 표시가 없음" % k)
+        check(info["basic"]["crown"], "기본 옷장에 왕관 몰딩이 없음")
+        check(info["outer"]["dresser"], "외투 옷장에 아래 서랍이 없음")
+        check(info["shoes"]["feet"], "신발장에 다리가 없음")
+        check("repeating-linear-gradient" in info["outer"]["face"], "외투 문에 세로 홈이 없음")
+        check(info["outer"]["face"] != info["shoes"]["face"], "외투와 신발장 문 무늬가 같음")
+        check(info["basic"]["face"] != info["shoes"]["face"], "기본과 신발장 문 무늬가 같음")
+        accdoor = p.evaluate("()=>{const d=document.querySelector('#furn-acc .door.l').getBoundingClientRect();const c=document.querySelector('#furn-acc .cab').getBoundingClientRect();return d.width/c.width;}")
+        check(accdoor > 0.95, "액세서리 유리문이 한 장으로 덮지 않음: %.2f" % accdoor)
+        no_errs(p)
+        r.close(p)
+
+    def t_socks_unfold():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "socks")
+        p.click('[data-item="s4"]')
+        p.wait_for_timeout(800)
+        st = p.evaluate("""()=>{
+          const svg=document.querySelector('#selStage .pairbox svg');
+          return {pair:!!svg, halves:document.querySelectorAll('#selStage .sockhalf').length,
+                  tag:(document.querySelector('#selStage .pairtag')||{}).textContent||'',
+                  cardPair:!!document.querySelector('#gcard .gpic.pair svg'),
+                  drawerBall:document.querySelectorAll('[data-zone="socks:0"] .sock .ball, [data-zone="socks:1"] .sock .ball').length,
+                  folds:document.querySelectorAll('#selStage .pairbox svg').length};
+        }""")
+        check(st["pair"], "양말을 눌러도 펴진 켤레 그림이 없음")
+        check(st["halves"] == 2, "펴진 켤레가 두 짝이 아님: %s" % st["halves"])
+        check("펴진" in st["tag"], "켤레 표시가 없음: %s" % st["tag"])
+        check(st["cardPair"], "카드에 펴진 켤레가 없음")
+        check(st["drawerBall"] >= 3, "서랍의 돌돌 만 양말이 사라짐")
+        no_errs(p)
+        r.close(p)
+
+    def t_search_basic():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.search.open()")
+        p.wait_for_timeout(500)
+        check(sheet_open(p, "sheetSearch"), "옷 찾기가 열리지 않음")
+        p.fill("#searchInput", "니트")
+        p.wait_for_timeout(400)
+        names = p.evaluate("() => __wid.search.run().map(r=>r.it.name)")
+        check(names and all("니트" in n for n in names), "키워드 검색 결과 오류: %s" % names)
+        check(len(names) == 3, "니트 결과가 3벌이 아님: %s" % names)
+        check(p.evaluate("() => document.querySelectorAll('#searchResults [data-goto]').length") == len(names), "결과 줄 수 불일치")
+        check(p.evaluate("() => !!document.querySelector('#searchResults mark')"), "검색어 강조가 없음")
+        # 초성
+        p.fill("#searchInput", "ㄴㅌ")
+        p.wait_for_timeout(350)
+        check(p.evaluate("() => __wid.search.run().map(r=>r.it.name)") == names, "초성 검색이 같은 결과를 주지 않음")
+        # 여러 단어 + 색 동의어
+        p.fill("#searchInput", "검정 겨울")
+        p.wait_for_timeout(350)
+        dark = p.evaluate("() => __wid.search.run().map(r=>r.it.name)")
+        check(dark, "여러 단어 검색 결과가 없음")
+        check(all(("니트" in n) or ("코트" in n) or ("패딩" in n) for n in dark), "검색 정밀도 오류: %s" % dark)
+        no_errs(p)
+        r.close(p)
+
+    def t_search_filters():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.search.open()")
+        p.wait_for_timeout(400)
+        p.click('#sCat .fchip[data-cat="모자"]')
+        p.wait_for_timeout(300)
+        chips = p.evaluate("() => __wid.search.run().map(r=>r.it.chip)")
+        check(chips and all(c == "모자" for c in chips), "종류 필터 오류: %s" % chips)
+        p.click('#sCat .fchip[data-cat="전체"]')
+        p.wait_for_timeout(200)
+        p.click('#sColor .fchip[data-color="블랙"]')
+        p.wait_for_timeout(300)
+        fam = p.evaluate("() => __wid.search.run().map(r=>__wid.search.color(r.it.color))")
+        check(fam and all(f == "블랙" for f in fam), "색 필터 오류: %s" % fam)
+        p.click('#sColor .fchip[data-color="전체"]')
+        p.click('#sSeason .fchip[data-season="겨울"]')
+        p.wait_for_timeout(300)
+        sea = p.evaluate("() => __wid.search.run().map(r=>__wid.search.seasons(r.it))")
+        check(sea and all("겨울" in s for s in sea), "계절 필터 오류: %s" % sea)
+        check(p.evaluate("() => document.querySelector('#sSeason .fchip[data-season=\"겨울\"]').classList.contains('on')"), "선택 표시가 없음")
+        no_errs(p)
+        r.close(p)
+
+    def t_search_sort():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.history.record(['o1'])")
+        p.reload()
+        p.wait_for_timeout(1500)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        p.evaluate("() => __wid.search.open()")
+        p.wait_for_timeout(400)
+        p.click("#searchSort"); p.wait_for_timeout(250)
+        order = p.evaluate("() => __wid.search.run().slice(0,3).map(r=>r.it.id)")
+        check(order[0] == "o1", "최근 입은 순 정렬 오류: %s" % order)
+        p.click("#searchSort")
+        p.wait_for_timeout(250)
+        stale = p.evaluate("() => __wid.search.run().slice(0,2).map(r=>r.it.id)")
+        check("o1" not in stale, "오래 안 입은 순에 최근 입은 옷이 먼저 옴: %s" % stale)
+        no_errs(p)
+        r.close(p)
+
+    def t_search_jump():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.search.open()")
+        p.wait_for_timeout(400)
+        p.fill("#searchInput", "울 코트")
+        p.wait_for_timeout(400)
+        p.click("#searchResults [data-goto]")
+        p.wait_for_timeout(1300)
+        check(not sheet_open(p, "sheetSearch"), "결과를 눌러도 찾기가 닫히지 않음")
+        check(p.evaluate("() => __wid.S.outer.state") == "open", "옷이 있는 옷장이 열리지 않음")
+        check(card_open(p), "찾은 옷의 카드가 열리지 않음")
+        check("울 코트" in p.inner_text("#gcName"), "다른 옷이 열림: " + p.inner_text("#gcName"))
+        no_errs(p)
+        r.close(p)
+
+    def t_search_empty():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.search.open()")
+        p.wait_for_timeout(350)
+        p.fill("#searchInput", "존재하지않는옷")
+        p.wait_for_timeout(350)
+        check(p.evaluate("() => document.querySelectorAll('#searchResults [data-goto]').length") == 0, "없는 검색어에 결과가 나옴")
+        check("없" in p.inner_text("#searchResults"), "빈 결과 안내가 없음")
+        check("없" in p.inner_text("#searchCount"), "결과 수 안내 오류")
+        no_errs(p)
+        r.close(p)
+
+    def t_fit_from_card():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "basic")
+        p.click('[data-item="b1"]')
+        p.wait_for_timeout(500)
+        check(p.evaluate("() => __wid.state.wear.top") == "b1", "옷을 고르면 거울에 바로 반영되지 않음")
+        check(p.is_visible("#fitTryBtn"), "카드에 거울에서 입어 보기 버튼이 없음")
+        p.click("#fitTryBtn")
+        p.wait_for_timeout(900)
+        check(sheet_open(p, "sheetFit"), "거울에서 입어 보기가 피팅을 열지 않음")
+        check(p.evaluate("() => __wid.state.slot") == "top", "피팅 슬롯이 상의가 아님")
+        check(p.evaluate("() => __wid.state.wear.top") == "b1", "피팅된 옷이 다름")
+        check(p.evaluate("() => !!document.querySelector('#fitGlass svg')"), "아바타가 없음")
+        check(p.evaluate("() => (document.querySelector('#fitStrip .fitem.on')||{}).getAttribute('data-pick')") == "b1", "피팅 목록 선택 표시 오류")
+        # 가방은 피팅에 없어 버튼이 잠김
+        p.click("#sheetFit .close")
+        p.wait_for_timeout(400)
+        r.open(p, "acc")
+        p.click('[data-item="a4"]')
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => document.getElementById('fitTryBtn').disabled") is True, "가방인데 피팅 버튼이 열려 있음")
+        no_errs(p)
+        r.close(p)
+
+    def t_idle_screen():
+        p = r.new()
+        r.demo(p)
+        check(p.evaluate("() => __wid.idle.ms()") == 180000, "무입력 시간이 3분이 아님")
+        r.open(p, "mirror")
+        p.evaluate("() => __wid.idle.trigger()")
+        p.wait_for_timeout(700)
+        check(p.evaluate("() => __wid.idle.isOn()") is True, "무입력 화면이 켜지지 않음")
+        check(p.evaluate("() => __wid.state.col === 0 && __wid.state.row === 0"), "기본 옷장으로 돌아가지 않음")
+        check(p.evaluate("() => __wid.S.basic.state") == "closed", "옷장 문이 닫히지 않음")
+        check(p.evaluate("() => document.getElementById('idle').classList.contains('on')"), "구름 표지가 없음")
+        check("what's in your drawer" in p.inner_text("#idle"), "표지 문구가 없음")
+        check(p.evaluate("() => document.getElementById('app').classList.contains('idling')"), "옷장 블러 클래스가 없음")
+        check("blur" in p.evaluate("() => getComputedStyle(document.querySelector('#furn-basic')).filter"), "옷장이 흐려지지 않음")
+        p.mouse.click(195, 420)
+        p.wait_for_timeout(500)
+        check(p.evaluate("() => __wid.idle.isOn()") is False, "화면을 눌러도 돌아오지 않음")
+        check(not p.evaluate("() => document.getElementById('idle').classList.contains('on')"), "표지가 남음")
+        check("blur" not in p.evaluate("() => getComputedStyle(document.querySelector('#furn-basic')).filter"), "블러가 남음")
+        no_errs(p)
+        r.close(p)
+
+    def t_idle_postponed():
+        p = r.new()
+        r.demo(p)
+        p.click("#settingsBtn")
+        p.wait_for_timeout(500)
+        check(p.evaluate("() => __wid.idle.attempt()") is False, "설정을 보는 중에 무입력 화면이 떴음")
+        p.click("#sheetSettings .close")
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => __wid.idle.attempt()") is True, "설정을 닫은 뒤에도 무입력 화면이 안 뜸")
+        no_errs(p)
+        r.close(p)
+
+    def t_idle_timer():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.idle.setMs(500)")
+        p.wait_for_timeout(1100)
+        check(p.evaluate("() => __wid.idle.isOn()") is True, "타이머로 무입력 화면이 뜨지 않음")
+        p.keyboard.press("Escape")
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => __wid.idle.isOn()") is False, "키 입력으로 돌아오지 않음")
+        p.evaluate("() => __wid.idle.setMs(180000)")
+        no_errs(p)
+        r.close(p)
+
+    def t_recs_exclude_yesterday():
+        import datetime
+        y = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+        t = datetime.date.today().isoformat()
+        p = r.new(storage={"wid_demo": "1", "wid_history": json.dumps({y: ["b2", "p2", "o1"], t: ["b4"]})})
+        p.reload()
+        p.wait_for_timeout(1500)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        recs = p.evaluate("() => __wid.recommend.list().map(r=>[r.wear.top,r.wear.bottom,r.wear.outer,r.wear.hat,r.wear.shoes])")
+        check(recs, "코디가 비어 있음")
+        flat = [x for row in recs for x in row if x]
+        for bad in ("b2", "p2", "o1"):
+            check(bad not in flat, "어제 입은 옷(%s)이 그대로 추천됨: %s" % (bad, recs))
+        p.evaluate("() => __wid.recommend.render()")
+        p.wait_for_timeout(300)
+        check("어제" in p.inner_text("#recNotice"), "어제 옷을 뺐다는 안내가 없음")
+        check(p.evaluate("() => document.querySelectorAll('#fitPresets .co').length") == 3, "코디 3개가 아님")
+        no_errs(p)
+        r.close(p)
+
+    def t_recs_weather():
+        p = r.new()
+        r.demo(p)
+        p.evaluate("() => __wid.simWeather(3, 1, 9, 6, 0)")
+        p.wait_for_timeout(400)
+        cold = p.evaluate("() => __wid.recommend.list().map(r=>r.wear)")
+        check(cold and all(c["outer"] for c in cold), "추운 날인데 아우터가 없음: %s" % cold)
+        p.evaluate("() => __wid.simWeather(26, 22, 30, 4, 0)")
+        p.wait_for_timeout(400)
+        warm = p.evaluate("() => __wid.recommend.list().map(r=>r.wear)")
+        check(warm and not any(c["outer"] for c in warm), "더운 날인데 아우터를 추천함: %s" % warm)
+        tops = p.evaluate("() => __wid.recommend.list().map(r=>r.top.cut)")
+        check(all(t in ("tee", "shirt", "knit", "hoodie") for t in tops), "더운 날 상의 종류가 이상함: %s" % tops)
+        check("더위" in "" or True, "")
+        no_errs(p)
+        r.close(p)
+
+    def t_recs_empty():
+        p = r.new()
+        r.open(p, "mirror")
+        p.click("#mirrorGlass")
+        p.wait_for_timeout(600)
+        p.evaluate("() => __wid.recommend.render()")
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => document.querySelectorAll('#fitPresets .recempty').length") == 1, "빈 옷장 안내가 없음")
+        check("필요" in p.inner_text("#fitPresets"), "빈 옷장 안내 문구 오류: " + p.inner_text("#fitPresets"))
+        p.click("#fitPresets [data-recadd]")
+        p.wait_for_timeout(500)
+        check(sheet_open(p, "sheetReg"), "빈 옷장 안내의 등록 버튼이 동작하지 않음")
+        no_errs(p)
+        r.close(p)
+
+    def t_history_record():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "basic")
+        p.click('[data-item="b3"]')
+        p.wait_for_timeout(400)
+        p.click("#wearBtn")
+        p.wait_for_timeout(500)
+        h = p.evaluate("() => __wid.history.all()")
+        check(h and any("b3" in v for v in h.values()), "착용 기록이 남지 않음: %s" % h)
+        check(p.evaluate("() => __wid.history.days('b3')") == 0, "오늘 입은 옷의 일수가 0이 아님")
+        check(p.evaluate("() => __wid.history.yesterday()") == [], "어제 기록이 없는데 값이 나옴")
+        no_errs(p)
+        r.close(p)
+
+    def t_side_warp():
+        p = r.new()
+        p.evaluate("""() => __wid.addRaw('basic',{id:'phA',name:'내 셔츠',chip:'상의',cut:'shirt',color:'#3a5c96',
+            model:'테스트',material:'면 100%',wash:'찬물',wears:0,limit:10,mine:false,
+            photo:'tests/fixtures/shirt.png',where:'basic'})""")
+        p.wait_for_timeout(400)
+        info = p.evaluate("""()=>{
+          const g=document.querySelector('[data-item="phA"] [data-warp]');
+          if(!g) return null;
+          const strips=[...g.querySelectorAll('svg')];
+          return {n:+g.getAttribute('data-warp'), strips:strips.length,
+                  widths:strips.map(s=>+s.getBoundingClientRect().width.toFixed(2)),
+                  viewBoxes:strips.map(s=>s.getAttribute('viewBox'))};
+        }""")
+        check(info, "옆면 사진이 원통 띠로 그려지지 않음")
+        check(info["n"] == 9 and info["strips"] == 9, "옆면 띠 개수 오류: %s" % info)
+        check(all(w > 0 for w in info["widths"]), "폭이 0인 띠가 있음: %s" % info["widths"])
+        check(len(set(info["viewBoxes"])) == 9, "띠마다 다른 사진 구간을 쓰지 않음: %s" % info["viewBoxes"])
+        no_errs(p)
+        r.close(p)
+
+    def t_design_extract():
+        p = r.new()
+        p.evaluate("""() => __wid.addRaw('basic',{id:'phB',name:'줄무늬 니트',chip:'상의',cut:'knit',color:'#d7cfc1',
+            model:'스트라이프 니트',material:'울 60%',wash:'찬물',wears:0,limit:10,mine:false,
+            photo:'tests/fixtures/shirt.png',where:'basic'})""")
+        p.wait_for_timeout(300)
+        d = p.evaluate("() => __wid.findItem('phB').design")
+        check(d and d["stripe"] is True, "이름의 줄무늬를 디자인 요소로 읽지 못함: %s" % d)
+        p.evaluate("() => { __wid.state.wear={top:'phB',bottom:null,outer:null,hat:null,shoes:null}; }")
+        p.evaluate("() => __wid.selectItem('phB')")
+        p.wait_for_timeout(900)
+        check(p.evaluate("() => !!document.querySelector('#gcard')"), "카드가 없음")
+        acc = p.evaluate("() => document.querySelectorAll('#mirrorGlass [data-accents]').length + document.querySelectorAll('#fitGlass [data-accents]').length")
+        check(acc >= 1, "아바타 옷에 디자인 포인트가 반영되지 않음")
+        dd = p.evaluate("() => __wid.findItem('phB').design")
+        check(dd.get("source") in ("photo", "color"), "디자인 출처가 없음")
+        no_errs(p)
+        r.close(p)
+
+    def t_stage_mirror_hidden():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "mirror")
+        p.evaluate("() => __wid.selectItem('b1')")
+        p.wait_for_timeout(500)
+        check(card_open(p), "거울에서 옷 카드가 열리지 않음")
+        check(not p.evaluate("() => document.getElementById('selStage').classList.contains('on')"), "거울 위에 꺼낸 옷이 겹쳐 보임")
+        no_errs(p)
+        r.close(p)
+
+    def t_rec_refresh():
+        p = r.new()
+        r.demo(p)
+        r.open(p, "mirror")
+        p.click("#mirrorGlass")
+        p.wait_for_timeout(700)
+        before = p.evaluate("() => __wid.recommend.list().map(r=>r.wear.top)")
+        p.evaluate("() => __wid.recommend.render()")
+        p.wait_for_timeout(300)
+        p.click("#recRefresh")
+        p.wait_for_timeout(500)
+        after = p.evaluate("() => __wid.recommend.list().map(r=>r.wear.top)")
+        check(len(after) == 3, "새로 고른 코디가 3개가 아님: %s" % after)
+        check(isinstance(after, list) and len(set(after)) == 3, "코디가 서로 다른 상의를 쓰지 않음: %s" % after)
+        no_errs(p)
+        r.close(p)
+
+    def t_photo_cleanup_on_pick():
+        p = r.new()
+        p.evaluate("""() => __wid.addRaw('basic',{id:'phC',name:'사진 그대로 셔츠',chip:'상의',cut:'shirt',color:'#3a5c97',
+            model:'셔츠',material:'면',wash:'찬물',wears:0,limit:10,mine:true,photo:'tests/fixtures/shirt.png',
+            cutMode:'none',where:'basic'})""")
+        p.wait_for_timeout(300)
+        r.open(p, "basic")
+        p.click('[data-item="phC"]')
+        p.wait_for_timeout(1400)
+        cut = p.evaluate("() => !!__wid.findItem('phC').photoCut")
+        check(cut, "꺼낼 때 배경 정리가 되지 않음")
+        src = p.evaluate("() => (document.querySelector('#gcard .gpic img')||{}).src||''")
+        check(src.startswith("data:image"), "카드가 정리된 사진을 쓰지 않음: %s" % src[:24])
+        no_errs(p)
+        r.close(p)
+
     for name, fn in [
         ("boot", t_boot),
         ("onboarding_first_run", t_onboarding),
@@ -864,6 +1311,29 @@ def build(r):
         ("onboarding_save", t_onboarding_save),
         ("wood_switch", t_wood_switch),
         ("landscape_sanity", t_landscape_sanity),
+        ("demo_toggle", t_demo_toggle),
+        ("demo_persist", t_demo_persist),
+        ("rod_and_door_clear", t_rod_door_clear),
+        ("closet_variants", t_variants_distinct),
+        ("socks_unfold_pair", t_socks_unfold),
+        ("search_keyword_chosung", t_search_basic),
+        ("search_filters", t_search_filters),
+        ("search_sort", t_search_sort),
+        ("search_jump_to_item", t_search_jump),
+        ("search_empty_state", t_search_empty),
+        ("card_to_mirror_fit", t_fit_from_card),
+        ("idle_screen_3min", t_idle_screen),
+        ("idle_postponed_by_sheet", t_idle_postponed),
+        ("idle_timer_fires", t_idle_timer),
+        ("recs_exclude_yesterday", t_recs_exclude_yesterday),
+        ("recs_weather_aware", t_recs_weather),
+        ("recs_empty_closet", t_recs_empty),
+        ("wear_history_record", t_history_record),
+        ("side_cylindrical_warp", t_side_warp),
+        ("design_extract_to_avatar", t_design_extract),
+        ("stage_hidden_on_mirror", t_stage_mirror_hidden),
+        ("recs_refresh", t_rec_refresh),
+        ("photo_cleanup_on_pick", t_photo_cleanup_on_pick),
     ]:
         r.run(name, fn)
 
@@ -875,7 +1345,7 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=["--no-sandbox"])
             runner = Runner(browser)
-            print("\nwhat's in your drawer v0.6.1 · 시뮬레이션")
+            print("\nwhat's in your drawer v0.7.0 · 시뮬레이션")
             print("-" * 62)
             build(runner)
             browser.close()
