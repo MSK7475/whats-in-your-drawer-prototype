@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-what's in your drawer v0.8.0 — 시뮬레이션 테스트
+what's in your drawer v0.8.1 — 시뮬레이션 테스트
 - 390x844 iPhone 크기, 터치·모바일 컨텍스트에서 실제 화면을 돌립니다.
 - 옷장 화면 '옷 더 걸기', 카테고리 자동 배정, 층/구역 잠금, 롱프레스 순서 변경,
   빈 옷장/넘침/사진 등록/저장 복원/옷 지우기 같은 상황을 하나씩 대입합니다.
@@ -305,13 +305,13 @@ def lp_drag(p, sel, dx, dy=0):
 def build(r):
     def t_boot():
         p = r.new()
-        check(p.title() == "what's in your drawer · 옷장 프로토타입 v0.8.0", "버전 타이틀 불일치: " + p.title())
+        check(p.title() == "what's in your drawer · 옷장 프로토타입 v0.8.1", "버전 타이틀 불일치: " + p.title())
         check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "첫 화면에 가짜 옷이 있음")
         check(p.evaluate("() => typeof __wid.demo") == "undefined" and p.evaluate("() => typeof __wid.addSampleItem") == "undefined",
               "샘플 옷 API가 남아 있음")
         check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "기본 옷장이 비어 있지 않음")
         check(p.evaluate("() => !!window.__wid") is True, "시뮬레이션 손잡이 없음")
-        check(p.evaluate("() => __wid.version") == "0.8.0", "__wid 버전 불일치")
+        check(p.evaluate("() => __wid.version") == "0.8.1", "__wid 버전 불일치")
         no_errs(p)
         r.close(p)
 
@@ -768,25 +768,227 @@ def build(r):
         no_errs(p)
         r.close(p)
 
-    def t_no_fake_clothes():
+    def t_samples_curated():
         p = r.new()
-        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "새 옷장에 가짜 옷이 있음")
-        check(p.evaluate("() => typeof __wid.demo") == "undefined", "샘플 옷 API가 남아 있음")
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "새 옷장에 샘플이 미리 차 있음")
+        check(p.evaluate("() => typeof __wid.demo") == "undefined", "demo API가 남아 있음")
         check(p.evaluate("() => typeof __wid.addSampleItem") == "undefined", "샘플 추가 API가 남아 있음")
+        names = p.evaluate("() => __wid.samples.list().map(s=>s.name)")
+        check(len(names) >= 18, "샘플 옷이 너무 적음: %d" % len(names))
+        for bad in ["그레이 가디건", "옐로 스웨트", "카키 카고", "트렌치 재킷", "캠프캡", "레더 벨트백", "그레이 스니커즈", "파일 양말"]:
+            check(bad not in names, "어색한 가상 옷이 샘플에 남음: " + bad)
         src = p.evaluate("async () => { const r = await fetch('index.html?x=' + Date.now()); return await r.text(); }")
-        for bad in ["그레이 가디건", "SAMPLE_BY_CHIP", "DEMO_ITEMS", "addSampleItem", "loadDemo", "샘플 옷 둘러보기"]:
+        for bad in ["그레이 가디건", "SAMPLE_BY_CHIP", "DEMO_ITEMS", "addSampleItem", "loadDemo"]:
             check(bad not in src, "가짜 옷 데이터/기능이 코드에 남음: " + bad)
+        check("샘플 옷 둘러보기" in src, "샘플 둘러보기 버튼이 없음")
+        # 설정에서 샘플 옷 둘러보기
         p.click("#settingsBtn")
-        p.wait_for_timeout(450)
-        check(p.evaluate("() => !document.getElementById('demoBtn')"), "설정에 샘플 옷 항목이 남음")
-        p.click("#sheetSettings .close")
-        p.wait_for_timeout(300)
-        # 예전 버전의 샘플 상태값이 남아 있어도 가짜 옷이 생기지 않아야 함
+        p.wait_for_timeout(500)
+        check("샘플 옷 둘러보기" in p.inner_text("#sheetSettings"), "설정에 샘플 옷 항목이 없음")
+        p.click("#sampleBtn")
+        p.wait_for_timeout(1000)
+        cnt = p.evaluate("() => document.querySelectorAll('[data-item]').length")
+        check(cnt == len(names), "샘플 옷이 모두 들어오지 않음: %d/%d" % (cnt, len(names)))
+        check(p.evaluate("() => __wid.samples.on()") is True, "샘플 상태가 켜지지 않음")
+        counts = p.evaluate("() => __wid.samples.count()")
+        check(counts["sample"] == cnt and counts["mine"] == 0, "샘플이 내 옷으로 세어짐: %s" % counts)
+        check(p.evaluate("() => document.querySelectorAll('[data-item].offmode').length") == 0, "샘플이 모드에서 흐리게 보임")
+        # 샘플 옷 비우기 (설정 시트는 그대로 열려 있음)
+        check(sheet_open(p, "sheetSettings"), "샘플을 넣은 뒤 설정이 닫힘")
+        p.click("#sampleBtn")
+        p.wait_for_timeout(800)
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "샘플 비우기가 안 됨")
+        check(p.evaluate("() => __wid.samples.on()") is False, "샘플 꺼짐이 저장되지 않음")
+        p.reload()
+        p.wait_for_timeout(1700)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "새로고침 후 샘플이 돌아옴")
+        # 옛 샘플 상태값(wid_demo)은 아무 일도 하지 않음
         p2 = r.new(storage={"wid_demo": "1"})
         check(p2.evaluate("() => document.querySelectorAll('[data-item]').length") == 0, "옛 샘플 상태값으로 옷이 되살아남")
-        no_errs(p)
         no_errs(p2)
         r.close(p2)
+        no_errs(p)
+        r.close(p)
+
+    def t_sample_delete_persist():
+        p = r.new()
+        p.evaluate("() => __wid.samples.load()")
+        p.wait_for_timeout(700)
+        p.reload()
+        p.wait_for_timeout(1800)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        total = p.evaluate("() => document.querySelectorAll('[data-item]').length")
+        check(total >= 18, "새로고침 후 샘플이 유지되지 않음: %d" % total)
+        target = p.evaluate("() => __wid.samples.list()[0].id")
+        p.evaluate("(id) => __wid.removeItem(id)", target)
+        p.wait_for_timeout(500)
+        check(p.evaluate("(id) => !__wid.findItem(id)", target), "샘플 옷이 지워지지 않음")
+        check(p.evaluate("() => __wid.samples.hidden().length") == 1, "지운 샘플이 기록되지 않음")
+        p.reload()
+        p.wait_for_timeout(1800)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        check(p.evaluate("(id) => !__wid.findItem(id)", target), "지운 샘플이 새로고침 후 되살아남")
+        check(p.evaluate("() => document.querySelectorAll('[data-item]').length") == total - 1, "지우지 않은 샘플까지 사라짐")
+        # 지운 샘플 되돌리기
+        p.evaluate("() => __wid.samples.reset()")
+        p.wait_for_timeout(600)
+        check(p.evaluate("(id) => !!__wid.findItem(id)", target), "샘플 되돌리기가 안 됨")
+        no_errs(p)
+        r.close(p)
+
+    def t_mode_filter():
+        p = r.new()
+        r.seed(p)
+        r.open(p, "basic")
+        p.evaluate("() => __wid.mode.set('sport')")
+        p.wait_for_timeout(600)
+        check(p.evaluate("() => __wid.mode.get()") == "sport", "상황 모드가 설정되지 않음")
+        check(p.inner_text("#modeName") == "운동", "모드 버튼 이름 오류: " + p.inner_text("#modeName"))
+        off = p.evaluate("() => document.querySelectorAll('[data-item].offmode').length")
+        alln = p.evaluate("() => document.querySelectorAll('[data-item]').length")
+        check(0 < off < alln, "운동 모드에서 흐리게 보이는 옷이 없음: %d/%d" % (off, alln))
+        recs = p.evaluate("() => __wid.recommend.list().map(r=>[r.top.id,r.top.name])")
+        check(recs, "운동 모드 코디가 비었음")
+        check(all(p.evaluate("([id]) => __wid.mode.fits(__wid.findItem(id),'sport')", [rid]) for rid, _ in recs),
+              "운동 모드 코디에 운동복이 아닌 상의가 들어감: %s" % recs)
+        # 옷장에서 맞지 않는 옷을 눌러도 그대로 열린다 (흐리게만)
+        p.click('[data-item="b3"]')
+        p.wait_for_timeout(500)
+        check(card_open(p), "모드에서 흐린 옷을 눌러도 카드가 열리지 않음")
+        p.evaluate("() => __wid.closeCard()")
+        p.evaluate("() => __wid.mode.set('all')")
+        p.wait_for_timeout(400)
+        check(p.evaluate("() => document.querySelectorAll('[data-item].offmode').length") == 0, "전체 모드에서 흐린 옷이 남음")
+        check(p.inner_text("#modeName") == "상황", "모드 버튼이 되돌아오지 않음")
+        no_errs(p)
+        r.close(p)
+
+    def t_mode_sheet():
+        p = r.new()
+        r.seed(p)
+        p.click("#modeBtn")
+        p.wait_for_timeout(600)
+        check(sheet_open(p, "sheetMode"), "상황별 옷장 시트가 열리지 않음")
+        cards = p.evaluate("() => [...document.querySelectorAll('#modeGrid .modecard')].map(b=>b.getAttribute('data-mode'))")
+        check(cards == ["all", "school", "sport", "date", "comfy"], "상황 목록 오류: %s" % cards)
+        p.click('#modeGrid [data-mode="date"]')
+        p.wait_for_timeout(600)
+        check(p.evaluate("() => __wid.mode.get()") == "date", "시트에서 데이트 모드를 고르지 못함")
+        items = p.evaluate("() => [...document.querySelectorAll('#modeList .modeitem')].map(b=>b.getAttribute('data-modego'))")
+        check(items, "데이트 모드에 맞는 옷 목록이 없음")
+        check(all(p.evaluate("([id]) => __wid.mode.fits(__wid.findItem(id),'date')", [i]) for i in items),
+              "데이트 모드 목록에 맞지 않는 옷이 섞임")
+        check(p.evaluate("() => document.querySelectorAll('#modeRec .co').length") == 3, "모드 코디가 3개가 아님")
+        # 목록의 옷을 누르면 그 옷으로 이동
+        first = items[0]
+        p.click('#modeList [data-modego="%s"]' % first)
+        p.wait_for_timeout(1500)
+        check(not sheet_open(p, "sheetMode"), "옷을 눌러도 시트가 닫히지 않음")
+        check(card_open(p), "고른 옷의 카드가 열리지 않음")
+        no_errs(p)
+        r.close(p)
+
+    def t_gear_weather():
+        p = r.new()
+        r.seed(p)
+        p.evaluate("() => __wid.simWeather(1, -2, 6, 22, 70, {now:'비', day:'비'})")
+        p.wait_for_timeout(500)
+        labels = p.evaluate("() => __wid.gear.list(0).map(x=>x.label)")
+        for want in ["우산", "겉옷", "목도리", "장갑", "바람막이"]:
+            check(want in labels, "챙길 것에 %s가 없음: %s" % (want, labels))
+        chips = p.evaluate("() => document.querySelectorAll('#gearRow .gearchip').length")
+        check(chips == len(labels), "챙길 것 칩 수 불일치: %d vs %d" % (chips, len(labels)))
+        check("챙길 것" in p.inner_text("#fitGear"), "코디 화면에 챙길 것 안내가 없음")
+        check(p.evaluate("() => document.getElementById('wgear').textContent.indexOf('챙길 것')>=0"), "창문에 챙길 것이 없음")
+        p.evaluate("() => __wid.gear.day(1)")
+        p.wait_for_timeout(300)
+        check(p.evaluate("() => __wid.gear.day()") == 1, "내일 탭이 동작하지 않음")
+        check(p.evaluate("""() => [...document.querySelectorAll('#gearTabs [data-wxday]')].some(b => b.getAttribute('data-wxday') === '1' && b.classList.contains('on'))"""), "내일 탭 표시가 없음")
+        p.evaluate("() => __wid.simWeather(27, 23, 31, 3, 0, {now:'맑음', day:'맑음', uv:8})")
+        p.wait_for_timeout(400)
+        hot = p.evaluate("() => __wid.gear.list(0).map(x=>x.label)")
+        check("겉옷" not in hot and "우산" not in hot, "더운 날 챙길 것이 과함: %s" % hot)
+        check("모자·선크림" in hot, "자외선 높은 날 안내가 없음: %s" % hot)
+        no_errs(p)
+        r.close(p)
+
+    def t_list_view():
+        p = r.new()
+        r.seed(p)
+        p.evaluate("() => __wid.history.record(['o1'])")
+        p.reload()
+        p.wait_for_timeout(1700)
+        if p.is_visible("#onLater"):
+            p.click("#onLater"); p.wait_for_timeout(250)
+        p.click("#listBtn")
+        p.wait_for_timeout(700)
+        check(sheet_open(p, "sheetList"), "옷장 목록이 열리지 않음")
+        n = p.evaluate("() => __wid.list.rows().length")
+        check(n == 27, "목록 옷 수 불일치: %d" % n)
+        check(p.evaluate("() => document.querySelectorAll('#listBody .lrow').length") == n, "목록 줄 수 불일치")
+        check(p.evaluate("() => document.querySelectorAll('#listBody .lgroup').length") >= 6, "종류별 묶음이 없음")
+        check("27" in p.inner_text("#listCount"), "목록 요약이 없음: " + p.inner_text("#listCount"))
+        # 이름으로 찾기
+        p.fill("#listInput", "니트")
+        p.wait_for_timeout(400)
+        names = p.evaluate("() => [...document.querySelectorAll('#listBody .lrow .lmain b')].map(b=>b.textContent)")
+        check(len(names) == 3 and all("니트" in x for x in names), "목록 검색 오류: %s" % names)
+        p.fill("#listInput", "")
+        p.wait_for_timeout(300)
+        # 최근 입은 순
+        p.click("#listSort")
+        p.wait_for_timeout(350)
+        check(p.evaluate("() => __wid.list.state.sort") == "recent", "정렬이 최근 입은 순으로 바뀌지 않음")
+        first = p.evaluate("() => __wid.list.sorted(__wid.list.rows())[0].id")
+        check(first == "o1", "최근 입은 순 정렬 오류: %s" % first)
+        # 줄을 누르면 그 옷의 가구로 이동
+        p.click('#listBody .lrow [data-lgo]')
+        p.wait_for_timeout(1500)
+        check(not sheet_open(p, "sheetList"), "목록이 닫히지 않음")
+        check(card_open(p), "목록에서 고른 옷의 카드가 열리지 않음")
+        # 다시 열어 지우기 (확인 거침) — 카드를 닫고 하단 목록 버튼으로
+        p.click("#gcClose")
+        p.wait_for_timeout(500)
+        p.click("#listBtn")
+        p.wait_for_timeout(700)
+        target = p.evaluate("() => __wid.list.sorted(__wid.list.rows())[0].id")
+        p.click('#listBody [data-ldel="%s"]' % target)
+        p.wait_for_timeout(600)
+        check(sheet_open(p, "sheetDel"), "목록의 지우기가 확인을 묻지 않음")
+        p.click("#delOk")
+        p.wait_for_timeout(1100)
+        check(p.evaluate("(id) => !__wid.findItem(id)", target), "목록에서 지운 옷이 남음")
+        check(sheet_open(p, "sheetList"), "지운 뒤 목록이 다시 열리지 않음")
+        check(p.evaluate("() => document.querySelectorAll('#listBody .lrow').length") == n - 1, "지운 뒤 목록 줄 수 불일치")
+        no_errs(p)
+        r.close(p)
+
+    def t_visual_transitions():
+        p = r.new()
+        r.seed(p)
+        r.open(p, "basic")
+        check(p.evaluate("() => !!document.querySelector('#furn-basic .sweep')"), "문 열림 빛 효과 요소가 없음")
+        p.evaluate("() => __wid.closeStation(__wid.S.basic)")
+        p.wait_for_timeout(450)
+        p.evaluate("() => __wid.openStation(__wid.S.basic)")
+        p.wait_for_timeout(90)
+        check(p.evaluate("() => document.querySelector('#furn-basic .cab').classList.contains('opening')"),
+              "문 열림 애니메이션 클래스가 붙지 않음")
+        p.wait_for_timeout(1150)
+        check(not p.evaluate("() => document.querySelector('#furn-basic .cab').classList.contains('opening')"),
+              "문 열림 애니메이션 클래스가 남음")
+        p.click('[data-item="b1"]')
+        p.wait_for_timeout(650)
+        check(p.evaluate("() => document.querySelector('[data-item=\"b1\"]').classList.contains('sel')"), "고른 옷 표시가 없음")
+        p.click("#fitTryBtn")
+        p.wait_for_timeout(350)
+        check(p.evaluate("() => document.getElementById('fitGlass').classList.contains('landing')"),
+              "피팅 전환 애니메이션이 시작되지 않음")
+        no_errs(p)
         r.close(p)
 
     def t_register_has_no_sample():
@@ -1498,7 +1700,13 @@ def build(r):
         ("delete_in_clean_mode", t_delete_clean_mode),
         ("delete_clears_wear_and_history", t_delete_clears_use),
         ("delete_last_item_empty_state", t_delete_last_item_empty),
-        ("no_fake_clothes_in_app", t_no_fake_clothes),
+        ("samples_curated_only", t_samples_curated),
+        ("sample_delete_stays_deleted", t_sample_delete_persist),
+        ("mode_filters_closet", t_mode_filter),
+        ("mode_sheet_recommends", t_mode_sheet),
+        ("gear_by_weather", t_gear_weather),
+        ("list_view_manage", t_list_view),
+        ("visual_transitions", t_visual_transitions),
         ("register_has_no_sample_path", t_register_has_no_sample),
         ("register_cancel", t_register_cancel),
         ("register_photo_e2e", t_register_photo),
@@ -1548,7 +1756,7 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=["--no-sandbox"])
             runner = Runner(browser)
-            print("\nwhat's in your drawer v0.8.0 · 시뮬레이션")
+            print("\nwhat's in your drawer v0.8.1 · 시뮬레이션")
             print("-" * 62)
             build(runner)
             browser.close()

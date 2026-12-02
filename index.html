@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 내 옷으로 3D 드레스룸·AI 코디를 만드는 옷장 앱 프로토타입 v0.8.0">
-<title>what's in your drawer · 옷장 프로토타입 v0.8.0</title>
+<meta name="description" content="what's in your drawer — 내 옷으로 3D 드레스룸·AI 코디를 만드는 옷장 앱 프로토타입 v0.8.1">
+<title>what's in your drawer · 옷장 프로토타입 v0.8.1</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -332,7 +332,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:linear-gradient(180deg,rgba(250,246,239,0),rgba(248,243,235,.8) 42%,rgba(247,241,232,.96))}
 .bar .v{letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .icon-btn{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:rgba(255,253,248,.9);
-  border:1px solid rgba(120,100,75,.16);box-shadow:0 3px 10px rgba(80,60,35,.10);font-size:12.5px;color:#5f564c}
+  border:1px solid rgba(120,100,75,.16);box-shadow:0 3px 10px rgba(80,60,35,.10);font-size:12.5px;color:#5f564c;white-space:nowrap}
 .icon-btn svg{width:15px;height:15px}
 
 .add{position:absolute;right:16px;bottom:calc(70px + var(--safe-b));z-index:22;display:inline-flex;align-items:center;gap:7px;
@@ -843,7 +843,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 .sockbox .sfeet::after{right:0}
 
 /* ================= v0.7: 옷 찾기 ================= */
-.barright{display:flex;align-items:center;gap:7px}
+.barright{display:flex;align-items:center;gap:7px;margin-left:auto}
 .searchbox{position:relative;display:flex;align-items:center;gap:8px;padding:0 12px;height:46px;border-radius:14px;
   background:#fffdf8;border:1.5px solid rgba(120,100,75,.22);box-shadow:0 4px 12px rgba(80,60,35,.07)}
 .searchbox:focus-within{border-color:#b98a5f;box-shadow:0 0 0 3px rgba(185,138,95,.16)}
@@ -928,6 +928,128 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 @keyframes hintFade{0%,100%{opacity:.55}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.idlecloud,.idlehint{animation:none}}
 
+/* ================= v0.8.1 =================
+   상황 모드 · 리스트 보기 · 챙길 것 · 샘플 둘러보기 · 전환 애니메이션 */
+/* 상단 오른쪽 버튼 묶음 */
+.topright{position:absolute;right:14px;top:calc(var(--safe-t) + 10px);z-index:21;display:flex;align-items:center;gap:7px}
+.topright .profilebtn{position:static;right:auto;top:auto}
+.modebtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,253,248,.94);
+  border:1px solid rgba(120,100,75,.18);box-shadow:0 4px 12px rgba(80,60,35,.12);font-size:12px;font-weight:650;color:#5c5349;
+  transition:background .28s,color .28s,border-color .28s,box-shadow .28s,transform .2s}
+.modebtn svg{width:15px;height:15px;color:#7d9a6b;transition:color .28s}
+.modebtn b{font-weight:650;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modebtn.on{background:#2b2621;color:#fbf7f1;border-color:#2b2621;box-shadow:0 6px 16px rgba(43,38,33,.28)}
+.modebtn.on svg{color:#e8c79a}
+#app.idling .topright{opacity:0;pointer-events:none}
+.modegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.modecard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:15px;background:#f7f1e7;
+  border:1.5px solid transparent;text-align:left;transition:background .22s,border-color .22s,transform .2s}
+.modecard:active{transform:scale(.98)}
+.modecard b{font-size:14px}
+.modecard span{font-size:11.5px;color:#8b8175}
+.modecard em{font-style:normal;font-size:11px;color:#a8693c;font-weight:650;margin-top:2px}
+.modecard.on{background:#fffdf8;border-color:#b98a5f}
+.modecard.on b{color:#7b4a22}
+.modehint{padding:10px 12px;border-radius:12px;background:#f4eee2;font-size:11.5px;color:#7a6f60;line-height:1.55}
+.modeitems{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.modeitem{display:flex;align-items:center;gap:9px;padding:9px;border-radius:13px;background:#f7f1e7;text-align:left}
+.modeitem .mi{width:34px;height:38px;display:grid;place-items:center;flex:0 0 auto}
+.modeitem .mi svg{max-width:100%;max-height:100%}
+.modeitem .mt{min-width:0}
+.modeitem .mt b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modeitem .mt span{font-size:10.5px;color:#8b8175}
+.smp{font-size:9.5px;font-weight:700;color:#8a6b4f;background:#f1e7d9;border-radius:999px;padding:2px 6px;margin-left:5px;vertical-align:1px}
+/* 모드에 맞지 않는 옷은 흐리게(누르면 그대로 열려요) */
+.cab-in [data-item],.hats [data-item],.bags [data-item],.s-inner [data-item]{transition:opacity .4s ease,filter .4s ease}
+[data-item].offmode{opacity:.26!important;filter:grayscale(.9) saturate(.2) brightness(.96)}
+/* 리스트 보기 */
+.sheet.listsheet{max-height:92vh}
+.listmeta{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px;font-size:12px;color:#8b8175}
+.listbody{margin-top:2px;padding-bottom:10px}
+.lgroup{display:flex;justify-content:space-between;align-items:baseline;margin:15px 2px 4px;font-size:11px;letter-spacing:.08em;color:#a2988c;font-weight:700}
+.lgroup span{font-size:10.5px;letter-spacing:0;font-weight:600;color:#b6ac9f}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(43,38,33,.07);animation:lrowIn .34s var(--ease) both}
+@keyframes lrowIn{from{opacity:0;transform:translateY(5px)}}
+.lrow .lthumb{width:46px;height:50px;flex:0 0 auto;display:grid;place-items:center;background:#f7f1e7;border-radius:11px;overflow:hidden}
+.lrow .lthumb svg{max-width:88%;max-height:88%}
+.lrow .lthumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.lrow .lmain{flex:1;min-width:0;text-align:left;padding:2px 0}
+.lrow .lmain b{display:flex;align-items:center;font-size:13.5px;font-weight:650}
+.lrow .lmain .sub{display:block;font-size:11px;color:#8b8175;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lmain .worn{display:block;font-size:10.5px;color:#a2988c;margin-top:1px}
+.lrow .lmain .worn i{font-style:normal;color:#b4744a;font-weight:650}
+.lrow .lx{width:30px;height:30px;border-radius:50%;background:#f2ece1;color:#9a8d7c;font-size:13px;display:grid;place-items:center;flex:0 0 auto}
+.lrow .lx:active{background:#f2ddd4;color:#a8492f}
+.lempty{padding:30px 12px;text-align:center;font-size:12.5px;color:#8b8175;line-height:1.8}
+/* 챙길 것 */
+.geartabs{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px;text-transform:none;letter-spacing:0}
+.geartabs button{padding:3px 9px;border-radius:999px;background:#f2ece1;font-size:10.5px;font-weight:650;color:#7a6f60;transition:background .2s,color .2s}
+.geartabs button.on{background:#2b2621;color:#fbf7f1}
+.gearbox{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.gearchip{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border-radius:14px;background:#f7f1e7;font-size:12px;color:#5c5349;
+  border:1px solid rgba(120,100,75,.10);animation:gearPop .42s var(--spring) both}
+@keyframes gearPop{from{opacity:0;transform:translateY(5px) scale(.96)}}
+.gearchip b{font-weight:650}
+.gearchip span{font-size:10.5px;color:#8b8175}
+.gearico{font-size:15px;line-height:1}
+.gearnone{padding:11px 12px;border-radius:13px;background:#f4f7ef;font-size:12px;color:#63704f}
+.recgear{margin:0 0 8px;font-size:11.5px;color:#6f665c;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recgear .tag{background:#f1e7d9;border-radius:999px;padding:3px 8px;font-size:10.5px;color:#7b5a39}
+.winbox .wgear{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:10px;color:#5e6b74;background:rgba(255,255,255,.84);
+  border-radius:999px;padding:4px 10px;white-space:nowrap;z-index:4;box-shadow:0 2px 8px rgba(60,45,25,.12);max-width:92%;overflow:hidden;text-overflow:ellipsis}
+/* 빈 옷장 안내 */
+.emptyhint{position:absolute;left:50%;top:calc(var(--safe-t) + 46px);transform:translateX(-50%);z-index:19;display:none;flex-direction:column;align-items:center;gap:7px;
+  padding:13px 16px 14px;border-radius:18px;background:rgba(255,253,248,.95);border:1px solid rgba(120,100,75,.16);
+  box-shadow:0 14px 34px rgba(80,60,35,.18);text-align:center;width:min(90vw,332px);animation:ehIn .5s var(--spring) both}
+.emptyhint.on{display:flex}
+@keyframes ehIn{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.97)}}
+.emptyhint b{font-size:13px}
+.emptyhint span{font-size:11.5px;color:#8b8175;line-height:1.55}
+.emptyhint .ehrow{display:flex;gap:7px;margin-top:2px}
+.emptyhint .ehrow .mini{padding:8px 12px}
+#app.emptycloset .vnav,#app.emptycloset .taphint{opacity:0!important;pointer-events:none}
+/* 문 열림 · 옷 꺼내기 · 피팅 전환 */
+.cab .sweep{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:3px;opacity:0;
+  background:linear-gradient(104deg,rgba(255,255,255,0) 22%,rgba(255,249,231,.62) 48%,rgba(255,255,255,0) 74%);transform:translateX(-120%)}
+.cab.opening .sweep{animation:sweepAcross .95s cubic-bezier(.24,.72,.2,1) both}
+@keyframes sweepAcross{0%{opacity:0;transform:translateX(-120%)}18%{opacity:.9}100%{opacity:0;transform:translateX(120%)}}
+.cab.open .cab-in{animation:warmReveal .8s var(--ease) both}
+@keyframes warmReveal{0%{filter:brightness(.86) saturate(.94)}55%{filter:brightness(1.05) saturate(1.02)}100%{filter:none}}
+.cab.open .garment .pside svg{animation:hangSettle .72s var(--spring) both;animation-delay:calc(var(--i,0) * 42ms)}
+@keyframes hangSettle{0%{opacity:.35;transform:translateY(-9px)}62%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+.cab.open .hatitem,.cab.open .bagitem,.cab.open .shoeitem,.cab.open .sock{animation:hangSettle .66s var(--spring) both;animation-delay:calc(var(--i,0) * 46ms)}
+.sockbox.open .sock{animation:hangSettle .66s var(--spring) both;animation-delay:calc(var(--i,0) * 46ms)}
+.sockbox.opening .sglow{animation:popflash .7s cubic-bezier(.2,.9,.3,1) both}
+.sockbox.open .sdrawer .s-body{animation:warmReveal .8s var(--ease) both}
+.garment.sel .pside{transform:translateY(-5px) scale(1.015)!important;transition:transform .42s var(--spring)}
+.garment.sel .pside svg{filter:drop-shadow(0 8px 10px rgba(58,42,26,.32))}
+.selstage .selinner{will-change:transform,opacity}
+#fitGlass.landing svg,#mirrorGlass.landing svg{animation:clothDrop .66s var(--spring) both}
+@keyframes clothDrop{0%{opacity:.25;transform:translateY(-16px) scale(1.035)}58%{opacity:1;transform:translateY(3px) scale(.997)}100%{opacity:1;transform:none}}
+.sheet{transition:transform .58s cubic-bezier(.16,1,.3,1);will-change:transform}
+.gcard{will-change:transform}
+.modefocus{box-shadow:0 0 0 1.5px rgba(168,105,60,.45),0 6px 16px rgba(120,70,30,.18)!important}
+/* 옷장을 열면 제목 칩은 잠시 숨겨 상단 버튼이 겹치지 않게 */
+body.inStation .top .chip{opacity:0;pointer-events:none}
+.top .chip{transition:opacity .28s}
+#listCat{flex-wrap:wrap;overflow:visible}
+@media (max-width:365px){
+  #stIdx,.dots{display:none}
+  .top .chip{padding:4px 9px}
+  .modebtn b{max-width:48px}
+}
+@media (max-width:430px){
+  .top{justify-content:flex-start;padding-left:16px}
+  .bar{padding:10px 12px calc(10px + var(--safe-b))}
+  .bar .v{display:none}
+  .icon-btn{padding:9px 11px;gap:5px;font-size:12px}
+  .barright{gap:6px}
+  .topright{gap:5px}
+  .modebtn{padding:8px 10px;gap:5px}
+  .modebtn b{max-width:56px}
+  .profilebtn{padding:8px 10px 8px 8px}
+}
+
 @media (min-width:600px){
   body{background:#e7ded1}
   #app{left:50%;right:auto;width:430px;margin-left:-215px;box-shadow:0 0 0 1px rgba(120,100,75,.10),0 30px 80px rgba(60,45,30,.18)}
@@ -962,10 +1084,16 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     <div class="chip"><b id="stName">기본 옷장</b><span id="stIdx">1 / 6</span><span class="dots" id="dots"></span></div>
   </div>
   <button class="back" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>돌아가기</button>
-  <button class="profilebtn" id="profileBtn" aria-label="내 체형 설정">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c.7-3.7 3.7-5.8 7.4-5.8s6.7 2.1 7.4 5.8"/></svg>
-    <b id="pfMini">내 체형</b>
-  </button>
+  <div class="topright">
+    <button class="modebtn" id="modeBtn" aria-label="상황별 옷장 모드">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h9M18 6.5h1.5M4.5 12h3M12 12h7.5M4.5 17.5h7M16 17.5h3.5"/><circle cx="15.5" cy="6.5" r="2.1"/><circle cx="9.5" cy="12" r="2.1"/><circle cx="13.5" cy="17.5" r="2.1"/></svg>
+      <b id="modeName">상황</b>
+    </button>
+    <button class="profilebtn" id="profileBtn" aria-label="내 체형 설정">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c.7-3.7 3.7-5.8 7.4-5.8s6.7 2.1 7.4 5.8"/></svg>
+      <b id="pfMini">내 체형</b>
+    </button>
+  </div>
 
   <div class="vnav down" id="vDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>위로 밀면 아래 양말 서랍장</div>
   <div class="vnav up hide" id="vUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>아래로 밀면 기본 옷장</div>
@@ -976,6 +1104,11 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   <div class="taphint" id="tapHint"></div>
   <div class="cleanbar" id="cleanBar">지울 옷을 눌러 주세요<button id="cleanDone">끝내기</button></div>
   <div class="selstage" id="selStage" aria-hidden="true"><div class="selinner" id="selInner"></div></div>
+  <div class="emptyhint" id="emptyHint">
+    <b>옷장이 비어 있어요</b>
+    <span>셔츠·코트·스니커즈 같은 기본 옷을 샘플로 먼저 둘러보고, 내 사진으로 바꿔 보세요.</span>
+    <div class="ehrow"><button class="mini" id="emptySample">샘플 옷 둘러보기</button><button class="mini" id="emptyAdd">내 옷 등록</button></div>
+  </div>
 
   <aside class="gcard" id="gcard" aria-live="polite">
     <div class="grip"></div>
@@ -998,11 +1131,15 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.8.0</span>
+    <span class="v">버전 v0.8.1</span>
     <div class="barright">
     <button class="icon-btn" id="searchBtn" aria-label="옷 찾기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.4 15.4 4.1 4.1"/></svg>
       옷 찾기
+    </button>
+    <button class="icon-btn" id="listBtn" aria-label="옷장 목록 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      목록
     </button>
     <button class="icon-btn" id="cleanBtn" aria-label="옷 지우기 정리 모드" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.4 7l.8 11.4A1.7 1.7 0 0 0 8.9 20h6.2a1.7 1.7 0 0 0 1.7-1.6L17.6 7"/></svg>
@@ -1057,8 +1194,20 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       <p class="attr" style="margin-top:8px">옷장 문을 열면 각 층 옆에 <b>옷 더 걸기</b> 버튼이 있어요. 옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요. 걸린 옷은 카드에서, 또는 하단 <b>정리</b>를 눌러 바로 지울 수 있어요.</p>
     </div>
     <div class="sec">
+      <h3>샘플 옷</h3>
+      <div class="opt">
+        <div><div class="lbl">샘플 옷 둘러보기</div><div class="sub" id="sampleSub">셔츠·코트·스니커즈 같은 기본 옷을 옷장에 채워 봐요</div></div>
+        <div class="right"><button class="mini" id="sampleBtn">둘러보기</button></div>
+      </div>
+      <div class="opt" id="sampleResetRow" style="display:none">
+        <div><div class="lbl">지운 샘플 되돌리기</div><div class="sub">샘플에서 지운 옷까지 다시 채워요</div></div>
+        <div class="right"><button class="mini" id="sampleReset">되돌리기</button></div>
+      </div>
+      <p class="attr" style="margin-top:8px">샘플은 둘러보기용이라 내가 등록한 옷으로 저장되지 않아요. 지운 샘플은 다시 생기지 않고, <b>샘플 옷 비우기</b>로 한 번에 걷어낼 수 있어요.</p>
+    </div>
+    <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.8.0</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.8.0</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.8.1</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.8.1</span></div></div>
     </div>
   </section>
 
@@ -1072,6 +1221,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       <div class="wcell"><span>일출</span><b id="wxSunrise">—</b></div>
       <div class="wcell"><span>일몰</span><b id="wxSunset">—</b></div>
       <div class="wcell"><span id="wxTomLbl">내일</span><b id="wxTomorrow">—</b><span class="ws" id="wxTomSub">—</span></div>
+    </div>
+    <div class="sec" style="margin-top:16px">
+      <h3>챙길 것 <span class="geartabs" id="gearTabs"><button type="button" data-wxday="0" class="on">오늘</button><button type="button" data-wxday="1">내일</button></span></h3>
+      <div class="gearbox" id="gearRow"></div>
     </div>
     <div class="sec" style="margin-top:16px">
       <h3>AI 코디네이터 추천</h3>
@@ -1088,6 +1241,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       <div class="fitbody" id="fitBody"></div>
       <div style="width:100%;margin-top:16px">
         <h3 class="fitsec">AI 코디네이터 <span id="recWeather">오늘 날씨 반영</span></h3>
+        <div class="recgear" id="fitGear"></div>
         <div id="recNotice" class="recnotice"></div>
         <div id="fitPresets"></div>
         <button class="refreshrec" id="recRefresh">다른 코디 보기</button>
@@ -1131,6 +1285,33 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     <div class="searchmeta"><span id="searchCount">—</span><button class="sortbtn" id="searchSort">관련도 순</button></div>
     <div class="results" id="searchResults"></div>
     <p class="regnote">초성(예: ㅂㄹㅋ)과 영어 모델명도 찾아요. 결과를 누르면 그 옷이 있는 층으로 이동해 바로 열어 줍니다.</p>
+  </section>
+
+  <section class="sheet modesheet" id="sheetMode" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-head"><div class="grip"></div><div class="t"><h2>상황별 옷장</h2><button class="x close" aria-label="닫기">✕</button></div></div>
+    <p class="modehint">운동·데이트처럼 상황을 고르면 그 상황에 맞는 옷만 남기고, 코디도 그 옷들로 짜요. 옷장에서 맞지 않는 옷은 흐리게 보여요.</p>
+    <div class="modegrid" id="modeGrid"></div>
+    <div class="sec" style="margin-top:16px">
+      <h3>이 상황의 코디</h3>
+      <div id="modeRec"></div>
+    </div>
+    <div class="sec" style="margin-top:14px">
+      <h3><span id="modeListTitle">맞는 옷</span></h3>
+      <div class="modeitems" id="modeList"></div>
+    </div>
+  </section>
+
+  <section class="sheet listsheet" id="sheetList" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-head"><div class="grip"></div><div class="t"><h2>옷장 목록</h2><button class="x close" aria-label="닫기">✕</button></div></div>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.4 15.4 4.1 4.1"/></svg>
+      <input id="listInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="이름으로 빠르게 찾기">
+      <button class="sclr" id="listClear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="fgroup"><h3>종류</h3><div class="frow" id="listCat"></div></div>
+    <div class="listmeta"><span id="listCount">—</span><button class="sortbtn" id="listSort">종류별</button></div>
+    <div class="listbody" id="listBody"></div>
+    <p class="regnote">옷을 누르면 그 옷의 가구·층으로 이동해 카드를 열어요. ✕는 확인 없이 바로 지워지지 않고 한 번 더 물어요.</p>
   </section>
 
   <div class="idle" id="idle" aria-hidden="true">
@@ -1315,6 +1496,45 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       if(it.photo&&!seen[it.photo]){seen[it.photo]=1;var im=new Image();im.src=it.photo;}
     });});
   })();
+
+  /* ================= v0.8.1: 샘플 옷 둘러보기 =================
+     v0.8에서 모두 걷어냈던 샘플 옷을 '둘러보기' 형태로 되살렸습니다.
+     초기의 어색한 가상 옷(이름만 있던 회색 가디건·노란 맨투맨 등)은 빼고,
+     실제로 있을 법한 기본 옷만
+     골랐습니다. 샘플은 옷장에만 보이고 IndexedDB(내 옷)에는 저장하지 않아요.
+     지운 샘플은 wid_samples_v1에 기록해 다시 생기지 않습니다. */
+  var SAMPLE_KEY="wid_samples_v1";
+  var SAMPLE_STATE=(function(){
+    try{
+      var o=JSON.parse(localStorage.getItem(SAMPLE_KEY)||"null");
+      if(o&&typeof o==="object") return {on:!!o.on,hidden:Array.isArray(o.hidden)?o.hidden.filter(function(x){return typeof x==="string";}):[]};
+    }catch(e){}
+    return {on:false,hidden:[]};
+  })();
+  var SAMPLE_ITEMS=[
+    {id:"sm_t1",name:"옥스퍼드 셔츠",chip:"상의",cut:"shirt",color:"#f0e9dc",model:"워싱 옥스포드 버튼다운 셔츠",material:"면 100%",wash:"찬물 단독 세탁 · 건조기 금지",wears:2,limit:8,sample:true},
+    {id:"sm_t2",name:"차콜 니트",chip:"상의",cut:"knit",color:"#4a4a4c",model:"워셔블 울 미들 게이지 크루넥 스웨터",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:3,limit:8,sample:true},
+    {id:"sm_t3",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"크루넥 반소매 티셔츠",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:5,limit:10,sample:true},
+    {id:"sm_t4",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"울 미들 게이지 V넥 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:1,limit:8,sample:true},
+    {id:"sm_t5",name:"기모 후드",chip:"상의",cut:"hoodie",color:"#6f7378",model:"안감 기모 스웨트 집업 후디",material:"면 68% · 폴리 32%",wash:"30℃ 중성세제 · 뒤집어 세탁",wears:4,limit:10,sample:true},
+    {id:"sm_p1",name:"데님 팬츠",chip:"하의",cut:"pants",color:"#6f8bab",model:"스트레이트 데님 진",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",wears:6,limit:12,sample:true},
+    {id:"sm_p2",name:"블랙 슬랙스",chip:"하의",cut:"pants",color:"#33343a",model:"원턱 와이드 슬랙스",material:"폴리 66% · 레이온 28%",wash:"드라이클리닝 권장",wears:3,limit:10,sample:true},
+    {id:"sm_p3",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8,sample:true},
+    {id:"sm_o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#35343a",model:"캐시미어 혼방 스텐 칼라 코트",material:"캐시미어 혼방",wash:"드라이클리닝 전용",wears:7,limit:15,sample:true},
+    {id:"sm_o2",name:"바람막이",chip:"아우터",cut:"jacket",color:"#6d7c6a",model:"경량 바람막이 재킷",material:"나일론 100%",wash:"30℃ 손세탁 · 그늘 건조",wears:2,limit:6,sample:true},
+    {id:"sm_o3",name:"경량 패딩",chip:"아우터",cut:"jacket",color:"#2f333a",model:"경량다운 포케터블 스탠드 칼라 재킷",material:"나일론 100% · 덕다운 90%",wash:"중성세제 단독 세탁",wears:4,limit:8,sample:true},
+    {id:"sm_a1",name:"비니",chip:"모자",cut:"beanie",color:"#c9b7a1",model:"울 비니",material:"울 50% · 아크릴 50%",wash:"찬물 손세탁",wears:2,limit:10,sample:true},
+    {id:"sm_a2",name:"볼캡",chip:"모자",cut:"cap",color:"#8d9a86",model:"클래식 볼캡",material:"면 100%",wash:"손세탁 · 모양 잡아 건조",wears:3,limit:12,sample:true},
+    {id:"sm_g1",name:"캔버스 토트",chip:"가방",cut:"tote",color:"#cdc1a8",model:"면 2WAY 토트백",material:"면 100%",wash:"물세탁 금지 · 젖은 타월로 닦기",wears:5,limit:20,sample:true},
+    {id:"sm_g2",name:"크로스백",chip:"가방",cut:"bag",color:"#2e2c2b",model:"7인치 사첼백",material:"스무스 가죽",wash:"가죽 전용 크림 · 물 금지",wears:4,limit:20,sample:true},
+    {id:"sm_s1",name:"화이트 스니커즈",chip:"신발",cut:"sneaker",color:"#f1ede3",model:"로우 스니커즈",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",wears:9,limit:30,sample:true},
+    {id:"sm_s2",name:"블랙 러닝화",chip:"신발",cut:"runner",color:"#33363b",model:"데일리 러닝화",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",wears:11,limit:30,sample:true},
+    {id:"sm_s3",name:"브라운 로퍼",chip:"신발",cut:"loafer",color:"#7a5232",model:"크레이지 호스 로퍼",material:"스무스 가죽",wash:"가죽 크림 · 물 금지",wears:2,limit:20,sample:true},
+    {id:"sm_s4",name:"블랙 첼시 부츠",chip:"신발",cut:"boot",color:"#2f2c2a",model:"첼시 부츠",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",wears:1,limit:25,sample:true},
+    {id:"sm_k1",name:"차콜 무지 양말",chip:"양말",color:"#2e3138",model:"컬러 무지 양말",material:"면 78% · 폴리 20%",wash:"찬물 세탁",wears:6,limit:12,sample:true},
+    {id:"sm_k2",name:"스포츠 양말",chip:"양말",color:"#c9ccd2",model:"쿠션 크루삭스",material:"면 70% · 나일론 26%",wash:"30℃ 세탁",wears:4,limit:10,sample:true},
+    {id:"sm_k3",name:"울 니트 양말",chip:"양말",color:"#8a6f4e",model:"울 크루삭스",material:"울 60% · 나일론 40%",wash:"찬물 울 전용세제",wears:1,limit:8,sample:true}
+  ];
 
   /* ================= v0.6: 구역(zone) = 자동 배정 + 저장 순서 =================
      옷 종류(카테고리)만 고르면 그 종류의 전용 구역에 자동으로 들어갑니다.
@@ -2182,7 +2402,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
         (single?"":'<div class="divider"></div><div class="tier bottom"><div class="rod"></div><div class="rodshadow"></div>'+railHTML(st,1,rows[1]||[])+'</div>')+
         dresser+
         (st.id==="outer"?'<div class="foldshelf"><i></i><i></i><i></i></div>':'')+
-      '</div><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+
+      '</div><span class="sweep"></span><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+
       (st.id==="basic"?'<span class="crown"></span>':'')+'<span class="plinth"></span></div>';
   }
   function accessoryHTML(st){
@@ -2193,7 +2413,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       },"hats")+
       '<div class="shelfline"></div>'+zoneHTML(st,1,bags,function(b,i){
         return '<button class="bagitem" data-item="'+b.id+'" data-st="'+st.id+'" style="--i:'+i+'" aria-label="'+esc(b.name)+'">'+bagSVG(b.cut,b.color)+'</button>';
-      },"bags")+'<div class="sillbase"></div></div><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+'<span class="plinth"></span></div>';
+      },"bags")+'<div class="sillbase"></div></div><span class="sweep"></span><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+'<span class="plinth"></span></div>';
   }
   function sockSVG(color){
     var gid="sk"+(uid++);
@@ -2323,7 +2543,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       '<span class="sideline l"></span><span class="sideline r"></span><div class="led"></div>'+
       row(rows[0],0,"r1")+'<div class="shshelf s1"></div>'+
       row(rows[1],1,"r2")+'<div class="shshelf s2"></div>'+
-      '</div><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+'<span class="feet"></span></div>';
+      '</div><span class="sweep"></span><span class="post l"></span><span class="post r"></span><div class="glow"></div>'+doorsHTML(st)+'<span class="feet"></span></div>';
   }
   function socksHTML(st){
     var groups=rowsOf(st);
@@ -2348,7 +2568,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     return '<div class="winwrap"><span class="sunbeam"></span>'+
       '<div class="winbox" data-window="1"><div class="glass"><span class="cloud c1"></span><span class="cloud c2"></span><span class="motes" aria-hidden="true">'+motes+'</span></div>'+
       '<span class="mull v"></span><span class="mull h"></span><span class="sillbar"></span>'+
-      '<span class="wchip" id="wchip">☀ 6° · 맑음</span></div></div>';
+      '<span class="wchip" id="wchip">☀ 6° · 맑음</span><span class="wgear" id="wgear">챙길 것</span></div></div>';
   }
   function renderStation(st){
     var host=$("#furn-"+st.id); if(!host) return;
@@ -2362,6 +2582,8 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     host.innerHTML=html;
     applyState(st);
     if(st.type==="mirror") renderMirrorGlass();
+    if(st.type==="window") renderGear();
+    applyModeClasses();
   }
   function pieceRoot(st){
     var host=$("#furn-"+st.id); if(!host) return null;
@@ -2395,6 +2617,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     $("#addBtn").classList.toggle("on",canAdd);
     $("#addBtn").classList.toggle("behind",$("#gcard").classList.contains("on"));
     $("#backBtn").classList.toggle("on",isOpen);
+    document.body.classList.toggle("inStation",isOpen);
     var hint=$("#tapHint");
     var text="";
     if(isOpen||st.type==="mirror"||st.type==="window"){text="";}
@@ -2578,10 +2801,30 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 
   function openStation(st){
     st.state="open"; applyState(st); woodKnock(true); closeCard(); updateArm();
+    /* v0.8.1: 빛이 안쪽을 한 번 쓸고 지나가고, 걸린 옷이 차례로 자리 잡습니다 */
+    var root=pieceRoot(st);
+    if(root){
+      root.classList.remove("opening");
+      void root.offsetWidth;
+      root.classList.add("opening");
+      clearTimeout(st._openT);
+      st._openT=setTimeout(function(){ root.classList.remove("opening"); },1050);
+    }
+    applyModeClasses();
   }
   function closeStation(st){
     if(st.state==="closed") return;
     st.state="closed"; applyState(st); woodKnock(true); closeCard(); updateArm();
+  }
+  /* 아바타에 옷이 막 올라간 느낌 — 피팅·거울에 짧게 "천이 내려앉는" 전환 */
+  function clothLanding(){
+    ["#fitGlass","#mirrorGlass"].forEach(function(sel){
+      var el=$(sel); if(!el) return;
+      el.classList.remove("landing");
+      void el.offsetWidth;
+      el.classList.add("landing");
+      setTimeout(function(){ el.classList.remove("landing"); },700);
+    });
   }
 
   /* ================= card ================= */
@@ -2739,7 +2982,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     var g=findItem(id); if(!g) return;
     var k=SLOT_OF_CHIP[g.chip]; if(!k) return;
     state.wear[k]=g.id; state.slot=k;
-    renderFit(); renderMirrorGlass();
+    renderFit(); renderMirrorGlass(); clothLanding();
     flyerFrom(id);
     setTimeout(function(){ closeCard(); openSheet("sheetFit"); toast(g.name+part(g.name,"을","를")+" 거울에 입혀 봤어요"); },180);
   }
@@ -3025,6 +3268,128 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     if(k==="shoes") return collect(function(it){return it.chip==="신발";});
     return [];
   }
+
+  /* ================= v0.8.1: 상황별 옷장 모드 =================
+     운동·데이트·편한 옷처럼 상황을 고르면 ① 옷장에서 안 맞는 옷을 흐리게,
+     ② AI 코디네이터가 그 상황에 맞는 옷만으로 코디를 짭니다.
+     이름·모델명·재질·종류로 표를 만들고, 빈 표가 생기면 '전체'로 안전하게
+     되돌아갑니다(옷이 적어도 코디가 비지 않도록). */
+  var MODES=[
+    {k:"all",label:"전체",sub:"내 옷 전부"},
+    {k:"school",label:"등교",sub:"단정하고 편하게"},
+    {k:"sport",label:"운동",sub:"가볍고 잘 움직이게"},
+    {k:"date",label:"데이트",sub:"조금 더 신경 써서"},
+    {k:"comfy",label:"편한 옷",sub:"집·동네에서 푹"}
+  ];
+  var MODE="all", MODE_FALLBACK=false;
+  function modeDef(k){ var r=null; MODES.forEach(function(m){ if(m.k===k) r=m; }); return r; }
+  function modeLabel(k){ var m=modeDef(k); return m?m.label:"전체"; }
+  function modeTags(it){
+    var chip=it&&it.chip, cut=(it&&it.cut)||"";
+    var m=((it&&it.name)||"")+" "+((it&&it.model)||"")+" "+((it&&it.material)||"");
+    var t=[];
+    function add(){ for(var i=0;i<arguments.length;i++){ var v=arguments[i]; if(t.indexOf(v)<0) t.push(v); } }
+    if(chip==="상의"){
+      if(cut==="shirt") add("school","date");
+      else if(cut==="knit") add("school","date","comfy");
+      else if(cut==="hoodie"){ add("comfy","school"); if(/후드|스웨트|맨투맨|트레이닝|집업/.test(m)) add("sport"); }
+      else { add("comfy","school"); if(/반소매|티셔츠|기능성|메쉬|운동|피케/.test(m)) add("sport"); }
+    } else if(chip==="하의"){
+      if(/조거|트레이닝|반바지|레깅스|카고|운동/.test(m)) add("sport","comfy");
+      else if(/슬랙스|치노|정장/.test(m)) add("school","date");
+      else add("school","date","comfy");
+    } else if(chip==="아우터"){
+      if(/바람막이|경량|패딩|다운|플리스|점퍼|윈드/.test(m)) add("sport","school");
+      if(/코트|트렌치|블레이저|자켓|재킷|가죽/.test(m)) add("date","school");
+      if(!t.length) add("school","date");
+    } else if(chip==="모자"){
+      if(cut==="beanie") add("date","comfy");
+      else add("sport","comfy","school");
+    } else if(chip==="가방"){
+      if(cut==="tote") add("school","comfy");
+      else add("date","school");
+    } else if(chip==="신발"){
+      if(cut==="runner") add("sport","comfy");
+      else if(cut==="loafer"||cut==="boot") add("date","school");
+      else add("school","date","comfy");
+    } else if(chip==="양말"){
+      if(/스포츠|쿠션|운동|러닝/.test(m)) add("sport","comfy");
+      else if(/울|니트/.test(m)) add("date","school");
+      else add("school","comfy","date");
+    }
+    if(!t.length) add("school","comfy");
+    return t;
+  }
+  function modeFits(it,mode){
+    if(!mode||mode==="all") return true;
+    if(!it) return false;
+    return modeTags(it).indexOf(mode)>=0;
+  }
+  function modeCount(mode){
+    if(mode==="all") return collect(function(){return true;}).length;
+    return collect(function(it){return modeFits(it,mode);}).length;
+  }
+  function applyModeClasses(){
+    var els=$$("[data-item]");
+    for(var i=0;i<els.length;i++){
+      var id=els[i].getAttribute("data-item");
+      var off=false;
+      if(MODE!=="all"){ var it=findItem(id); off=!(it&&modeFits(it,MODE)); }
+      els[i].classList.toggle("offmode",off);
+    }
+  }
+  function updateModeBtn(){
+    var b=$("#modeName"); if(b) b.textContent=MODE==="all"?"상황":modeLabel(MODE);
+    var btn=$("#modeBtn");
+    if(btn){ btn.classList.toggle("on",MODE!=="all"); btn.setAttribute("aria-pressed",MODE!=="all"?"true":"false"); }
+  }
+  function setMode(k){
+    MODE=modeDef(k)?k:"all";
+    updateModeBtn(); applyModeClasses(); renderRecs();
+    if(sheetOpen_("sheetMode")) renderModeSheet();
+    toast(MODE==="all"?"상황 모드 끔 · 모든 옷을 보여요":modeLabel(MODE)+" 모드 · 맞는 옷 "+modeCount(MODE)+"벌을 또렷하게 보여요");
+  }
+  function openMode(){
+    renderModeSheet();
+    openSheet("sheetMode");
+  }
+  function renderModeSheet(){
+    var grid=$("#modeGrid"); if(!grid) return;
+    var total=collect(function(){return true;}).length;
+    grid.innerHTML=MODES.map(function(m){
+      var n=m.k==="all"?total:modeCount(m.k);
+      return '<button class="modecard'+(MODE===m.k?" on":"")+'" data-mode="'+m.k+'" aria-pressed="'+(MODE===m.k)+'">'+
+        '<b>'+m.label+'</b><span>'+m.sub+'</span><em>'+(n?("옷 "+n+"벌"):"옷 없음")+'</em></button>';
+    }).join("");
+    $$("#modeGrid [data-mode]").forEach(function(b){
+      b.addEventListener("click",function(){ setMode(b.getAttribute("data-mode")); woodKnock(false); });
+    });
+    var items=MODE==="all"?collect(function(){return true;}):collect(function(it){return modeFits(it,MODE);});
+    var title=$("#modeListTitle");
+    if(title) title.textContent=MODE==="all"?"내 옷 전부":modeLabel(MODE)+"에 맞는 옷";
+    var box=$("#modeList");
+    if(box){
+      box.innerHTML=items.length?items.map(function(it){
+        return '<button class="modeitem" data-modego="'+esc(it.id)+'">'+
+          '<span class="mi">'+thumbSVG(it)+'</span><span class="mt"><b>'+esc(it.name)+(it.sample?'<span class="smp">샘플</span>':'')+'</b>'+
+          '<span>'+esc(it.chip)+' · '+esc(shortZone(it))+'</span></span></button>';
+      }).join(""):'<div class="modehint">이 상황에 맞는 옷이 아직 없어요. 옷을 등록하거나 다른 상황을 골라 보세요.</div>';
+      $$("#modeList [data-modego]").forEach(function(b){
+        b.addEventListener("click",function(){ var id=b.getAttribute("data-modego"); closeSheets(); gotoItem(id); });
+      });
+    }
+    var rec=$("#modeRec");
+    if(rec){
+      var data=buildRecs();
+      var note=(MODE==="all"?""
+        :(MODE_FALLBACK?modeLabel(MODE)+"에 맞는 옷이 적어 일부는 전체 옷에서 골랐어요":modeLabel(MODE)+"에 맞는 옷만으로 짰어요"));
+      rec.innerHTML=(note?'<div class="recnotice">'+esc(note)+'</div>':"")+recCardsHTML(data);
+      bindRecs(rec);
+      /* 입어보기 버튼은 화면의 RECS를 씁니다 — 모드 기준으로 다시 채워 줍니다 */
+      if(RECS.length!==(data.recs||[]).length) RECS=data.recs||[];
+    }
+  }
+
   function thumbSVG(it){
     if(it.chip==="모자") return hatSVG(it.cut,it.color);
     if(it.chip==="가방") return bagSVG(it.cut,it.color);
@@ -3065,7 +3430,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
         if(b.hasAttribute("data-addslot")){ closeSheets(); openRegister({top:"상의",bottom:"하의",outer:"아우터",hat:"모자",shoes:"신발"}[b.getAttribute("data-addslot")]); return; }
         var id=b.getAttribute("data-pick");
         state.wear[state.slot]=id||null;
-        renderFit(); renderMirrorGlass();
+        renderFit(); renderMirrorGlass(); clothLanding();
       });
     });
   }
@@ -3121,7 +3486,57 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     $("#recWeather").textContent=(t.date?dayLabel(t.date)+" · ":"")+"최저 "+t.low+"° / 최고 "+t.high+"°";
     var chip=$("#wchip");
     if(chip) chip.innerHTML='<span class="wcico">'+(/비|이슬비|눈/.test(n.cond)?"☂":(/구름|흐림/.test(n.cond)?"☁":"☀"))+'</span> '+n.temp+'° · '+n.cond;
+    renderGear();
     renderRecs();
+  }
+
+  /* ---------- v0.8.1: 날씨에 맞춰 챙길 것 ----------
+     고른 날(오늘/내일)의 최저·최고·강수확률·바람·자외선으로 우산, 겉옷,
+     목도리·장갑 같은 챙길 물품을 고릅니다. 날씨 시트와 거울 코디, 창문에 함께 보여요. */
+  var WX_DAY=0;
+  function gearDay(day){
+    if(!WX) return null;
+    if(day===1){
+      var t=WX.tom||{};
+      return {low:t.low!=null?t.low:WX.today.low, high:t.high!=null?t.high:WX.today.high,
+              precip:t.precip||0, cond:t.cond||""};
+    }
+    return {low:WX.today.low, high:WX.today.high, precip:WX.today.precip||0, cond:WX.today.cond||""};
+  }
+  function gearFor(day){
+    var d=gearDay(day); if(!d) return [];
+    var low=d.low, high=d.high, precip=d.precip||0, cond=d.cond||"";
+    var wind=(WX&&WX.now&&WX.now.wind)||0, uv=(WX&&WX.now&&WX.now.uv);
+    var out=[];
+    if(precip>=40||/비|눈/.test(cond)) out.push({ico:"☂",label:"우산",why:"강수 "+precip+"%"});
+    if(low<=9||high<=13) out.push({ico:"🧥",label:"겉옷",why:"최저 "+low+"°"});
+    if(low<=3) out.push({ico:"🧣",label:"목도리",why:"아침 "+low+"°"});
+    if(low<=0) out.push({ico:"🧤",label:"장갑",why:"영하 "+low+"°"});
+    if(high-low>=9) out.push({ico:"👕",label:"겹쳐 입기",why:"일교차 "+(high-low)+"°"});
+    if(wind>=20) out.push({ico:"🌬",label:"바람막이",why:"바람 "+wind+"km/h"});
+    if(uv!=null&&uv>=6) out.push({ico:"☀",label:"모자·선크림",why:"자외선 "+uv});
+    return out;
+  }
+  function renderGear(){
+    if(!WX) return;
+    var g=gearFor(WX_DAY), when=(WX_DAY?"내일":"오늘");
+    var row=$("#gearRow");
+    if(row){
+      row.innerHTML=g.length?g.map(function(x){
+        return '<span class="gearchip"><span class="gearico">'+x.ico+'</span><b>'+x.label+'</b><span>'+x.why+'</span></span>';
+      }).join(""):'<span class="gearnone">'+when+'은 우산도 겉옷도 없이 가볍게 나서도 좋아요.</span>';
+    }
+    $$("#gearTabs [data-wxday]").forEach(function(b){ b.classList.toggle("on",(+b.getAttribute("data-wxday")||0)===WX_DAY); });
+    var fg=$("#fitGear");
+    if(fg){
+      fg.innerHTML=g.length?('<span>'+when+' 챙길 것</span>'+g.map(function(x){ return '<span class="tag">'+x.ico+" "+x.label+'</span>'; }).join(""))
+        :('<span>'+when+'은 챙길 것이 거의 없어요</span>');
+    }
+    var wg=$("#wgear");
+    if(wg){
+      var g0=gearFor(0);
+      wg.textContent=g0.length?("챙길 것 "+g0.slice(0,2).map(function(x){return x.ico+" "+x.label;}).join(" · ")+(g0.length>2?" 외":"")):"챙길 것 없이 가볍게";
+    }
   }
 
   /* ---------- 착용 기록 (어제 입은 옷 제외용) ---------- */
@@ -3273,14 +3688,25 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     var k=REC_SEED%list.length;
     return list.slice(k).concat(list.slice(0,k));
   }
+  /* 상황 모드에서 그 칸에 맞는 옷이 하나도 없으면 그 칸만 전체로 후퇴합니다 */
+  function modePool(k,mode){
+    var all=itemsForSlot(k);
+    if(mode==="all") return {list:all,fallback:false};
+    var fit=all.filter(function(it){ return modeFits(it,mode); });
+    if(fit.length) return {list:fit,fallback:false};
+    return {list:all,fallback:all.length>0};
+  }
   function buildRecs(){
-    var cold=coldLevel();
-    var tops=pickList(rotateSeed(freshOnly(itemsForSlot("top"))),cold), bots=pickList(rotateSeed(freshOnly(itemsForSlot("bottom"))),cold),
-        outs=pickList(freshOnly(itemsForSlot("outer")),cold,function(it){ return cold>=2&&/코트|패딩|다운/.test(it.name+it.model)?1.2:0; }),
-        hats=pickList(freshOnly(itemsForSlot("hat")),cold), shoes=pickList(freshOnly(itemsForSlot("shoes")),cold);
+    var cold=coldLevel(), mode=MODE;
+    var pt=modePool("top",mode), pb=modePool("bottom",mode), po=modePool("outer",mode),
+        ph=modePool("hat",mode), ps=modePool("shoes",mode);
+    MODE_FALLBACK=!!(mode!=="all"&&(pt.fallback||pb.fallback||po.fallback||ph.fallback||ps.fallback));
+    var tops=pickList(rotateSeed(freshOnly(pt.list)),cold), bots=pickList(rotateSeed(freshOnly(pb.list)),cold),
+        outs=pickList(freshOnly(po.list),cold,function(it){ return cold>=2&&/코트|패딩|다운/.test(it.name+it.model)?1.2:0; }),
+        hats=pickList(freshOnly(ph.list),cold), shoes=pickList(freshOnly(ps.list),cold);
     var needOuter=(WX?WX.today.low:0)<=9 || (WX?WX.today.high:8)<=13 || (WX?WX.now.wind:0)>=16 || (WX?WX.today.precip:0)>=50;
     var recs=[];
-    if(!tops.length||!bots.length) return {recs:[],needTop:!tops.length,needBottom:!bots.length,needOuter:needOuter,cold:cold};
+    if(!tops.length||!bots.length) return {recs:[],needTop:!tops.length,needBottom:!bots.length,needOuter:needOuter,cold:cold,mode:mode,modeFallback:MODE_FALLBACK};
     var combos=[];
     for(var i=0;i<tops.length;i++) for(var j=0;j<bots.length;j++){
       var s=tops[i].s+bots[j].s+harmony(tops[i].it,bots[j].it)*1.4-(i===0&&j===0?0:0);
@@ -3318,7 +3744,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       out.push({key:String.fromCharCode(65+n),name:recName({top:c.t.it,bottom:c.b.it,outer:o},n),wear:wear,
         top:c.t.it,bottom:c.b.it,outer:o,hat:hat,shoe:sh,score:c.s});
     });
-    return {recs:out,needTop:false,needBottom:false,needOuter:needOuter,cold:cold};
+    return {recs:out,needTop:false,needBottom:false,needOuter:needOuter,cold:cold,mode:mode,modeFallback:MODE_FALLBACK};
   }
   function recWhy(r){
     var t=WX?WX.today:{low:0,high:8,precip:0}, n=WX?WX.now:{wind:0,cond:"맑음"};
@@ -3343,15 +3769,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     return L.slice(0,3);
   }
   var RECS=[], recExcluded=[], REC_SEED=0;
-  function renderRecs(){
-    RECS=[]; recExcluded=[];
-    var data=buildRecs();
-    RECS=data.recs||[];
-    var notice=$("#recNotice");
-    var yNames=yesterdayNames();
-    var html="";
-    if(RECS.length){
-      html=RECS.map(function(r,i){
+  function recCardsHTML(data){
+    var list=(data&&data.recs)||[];
+    if(list.length){
+      return list.map(function(r,i){
         var main=r.top||r.outer;
         return '<div class="co"><div class="thumb">'+(main?thumbSVG(main):"")+'</div>'+
           '<div class="txt"><div class="nm">코디 '+r.key+" · "+esc(r.name)+'</div>'+
@@ -3359,16 +3780,25 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
           '<div class="rilines">'+recLines(r).map(function(l){return "<span>"+esc(l)+"</span>";}).join("")+'</div></div>'+
           '<button class="go" data-preset="'+i+'">입어보기</button></div>';
       }).join("");
-    } else {
-      var msg=data.needTop&&data.needBottom?"상의와 하의를":(data.needTop?"상의를":"하의를");
-      html='<div class="recempty"><b>코디를 짜려면 옷이 조금 더 필요해요</b><span>'+msg+' 등록하면 오늘 날씨에 맞춰 바로 추천해 드려요.</span>'+
-        '<button class="mini" data-recadd="'+(!data.needTop?"상의":"하의")+'">옷 등록하기</button></div>';
     }
+    var msg=data&&data.needTop&&data.needBottom?"상의와 하의를":((data&&data.needTop)?"상의를":"하의를");
+    return '<div class="recempty"><b>코디를 짜려면 옷이 조금 더 필요해요</b><span>'+
+      (MODE!=="all"?modeLabel(MODE)+"에 맞는 ":"")+msg+' 등록하면 오늘 날씨에 맞춰 바로 추천해 드려요.</span>'+
+      '<button class="mini" data-recadd="'+(!(data&&data.needTop)?"상의":"하의")+'">옷 등록하기</button></div>';
+  }
+  function renderRecs(){
+    RECS=[]; recExcluded=[];
+    var data=buildRecs();
+    RECS=data.recs||[];
+    var notice=$("#recNotice");
+    var yNames=yesterdayNames();
+    var html=recCardsHTML(data);
     var box=$("#fitPresets"); if(box){ box.innerHTML=html; bindRecs(box); }
     var wb=$("#wxRec"); if(wb){ wb.innerHTML=html; bindRecs(wb); }
     var notice2=$("#wxRecNotice");
     if(notice||notice2){
       var parts=[];
+      if(MODE!=="all") parts.push(modeLabel(MODE)+" 모드"+(data.modeFallback?" · 맞는 옷이 적어 일부는 전체에서 골랐어요":"에 맞는 옷만으로 골랐어요"));
       if(yNames.length) parts.push("어제 입은 "+yNames.slice(0,3).join(" · ")+(yNames.length>3?" 외":"" )+"은 빼고 골랐어요");
       if(data.needOuter===false) parts.push("낮 기온이 올라 아우터 없이 골랐어요");
       if(!WX) parts.push("날씨를 불러오지 못해 기본값으로 골랐어요");
@@ -3382,7 +3812,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       b.addEventListener("click",function(){
         var r=RECS[parseInt(b.getAttribute("data-preset"),10)||0]; if(!r) return;
         state.wear={top:r.wear.top,bottom:r.wear.bottom,outer:r.wear.outer,hat:r.wear.hat,shoes:r.wear.shoes};
-        renderFit(); renderMirrorGlass();
+        renderFit(); renderMirrorGlass(); clothLanding();
         if(!sheetOpen_("sheetFit")) openSheet("sheetFit");
         toast("코디 "+r.key+" · "+r.name+"을 아바타에 입혀 봤어요");
       });
@@ -3568,6 +3998,118 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     setTimeout(function(){ var i=$("#searchInput"); if(i){ try{ i.focus(); }catch(e){} } },360);
   }
 
+  /* ================= v0.8.1: 리스트 보기 =================
+     옷장·카드 말고도 전체 옷을 한 화면에서 빠르게 확인하고 바로 관리합니다.
+     종류별/최근 입은 순/오래 안 입은 순/이름순으로 줄을 세우고, 이름으로 바로
+     찾고, 줄을 누르면 그 옷의 가구·층으로 이동합니다. ✕는 확인 시트를 거칩니다. */
+  var LIST={cat:"전체",sort:"cat",q:""};
+  var LIST_SORTS=[["cat","종류별"],["recent","최근 입은 순"],["stale","오래 안 입은 순"],["name","이름순"]];
+  function listSortLabel(k){ var r="종류별"; LIST_SORTS.forEach(function(s){ if(s[0]===k) r=s[1]; }); return r; }
+  function listAll(){
+    var q=normQ(LIST.q);
+    return collect(function(it){
+      if(LIST.cat!=="전체"&&it.chip!==LIST.cat) return false;
+      if(q&&normQ((it.name||"")+" "+(it.model||"")+" "+(it.material||"")).indexOf(q)<0) return false;
+      return true;
+    });
+  }
+  function listSorted(list){
+    var out=list.slice();
+    if(LIST.sort==="recent"){
+      out.sort(function(a,b){
+        var da=daysSince(a.id), db=daysSince(b.id);
+        if(da==null&&db==null) return (a.name||"").localeCompare(b.name||"","ko");
+        if(da==null) return 1; if(db==null) return -1;
+        return (da-db)||(a.name||"").localeCompare(b.name||"","ko");
+      });
+    } else if(LIST.sort==="stale"){
+      out.sort(function(a,b){
+        var da=daysSince(a.id), db=daysSince(b.id);
+        if(da==null&&db==null) return (a.name||"").localeCompare(b.name||"","ko");
+        if(da==null) return -1; if(db==null) return 1;
+        return (db-da)||(a.name||"").localeCompare(b.name||"","ko");
+      });
+    } else if(LIST.sort==="name"){
+      out.sort(function(a,b){ return (a.name||"").localeCompare(b.name||"","ko"); });
+    } else {
+      var order={}; CHIPS.forEach(function(c,i){ order[c]=i; });
+      out.sort(function(a,b){
+        var d=(order[a.chip]!=null?order[a.chip]:99)-(order[b.chip]!=null?order[b.chip]:99);
+        if(d) return d;
+        var sa=findStationOf(a.id), sb=findStationOf(b.id);
+        if(sa&&sb&&sa.id===sb.id) return indexInZone(sa,a.id)-indexInZone(sb,b.id);
+        return indexInZone(sa||S.basic,a.id)-indexInZone(sb||S.basic,b.id);
+      });
+    }
+    return out;
+  }
+  function listRowHTML(it){
+    var st=findStationOf(it.id), q=esc(it.name);
+    var d=daysSince(it.id);
+    var worn=(d==null?"아직 안 입음":(d===0?"<i>오늘 입음</i>":d+"일 전 입음"));
+    var thumb=it.photo?('<img src="'+esc(it.photoCut||it.photo)+'" alt="" decoding="async">'):thumbSVG(it);
+    return '<div class="lrow" data-lrow="'+esc(it.id)+'">'+
+      '<button class="lthumb" data-lgo="'+esc(it.id)+'" aria-label="'+q+' 위치로 이동">'+thumb+'</button>'+
+      '<button class="lmain" data-lgo="'+esc(it.id)+'"><b>'+q+(it.sample?'<span class="smp">샘플</span>':'')+'</b>'+
+        '<span class="sub">'+esc(it.chip)+' · '+(st?esc(zoneName(st,rowIndexOf(st,it.id))+" "+indexInZone(st,it.id)+"번째"):"—")+'</span>'+
+        '<span class="worn">입은 '+it.wears+'회'+(it.limit?(" / "+it.limit):"")+' · '+worn+'</span></button>'+
+      '<button class="lx" data-ldel="'+esc(it.id)+'" aria-label="'+q+' 지우기">✕</button></div>';
+  }
+  function renderListFilters(){
+    var box=$("#listCat"); if(!box) return;
+    box.innerHTML=CHIPS.map(function(c){
+      return '<button class="fchip'+(LIST.cat===c?' on':'')+'" data-lcat="'+esc(c)+'" aria-pressed="'+(LIST.cat===c)+'">'+esc(c)+'</button>';
+    }).join("");
+    $$("#listCat [data-lcat]").forEach(function(b){
+      b.addEventListener("click",function(){ LIST.cat=b.getAttribute("data-lcat")||"전체"; renderListFilters(); renderList(); });
+    });
+  }
+  function renderList(){
+    var rows=listSorted(listAll());
+    var total=collect(function(){return true;}).length;
+    var nS=collect(function(it){return !!it.sample;}).length, nM=collect(function(it){return !!it.mine;}).length;
+    var cnt=$("#listCount");
+    if(cnt) cnt.textContent="보이는 옷 "+rows.length+"벌 · 전체 "+total+"벌 · 내 옷 "+nM+(nS?(" · 샘플 "+nS):"");
+    var sortBtn=$("#listSort");
+    if(sortBtn) sortBtn.textContent=listSortLabel(LIST.sort)+" ↕";
+    var body=$("#listBody"); if(!body) return;
+    if(!rows.length){
+      body.innerHTML='<div class="lempty">'+(total?"조건에 맞는 옷이 없어요.<br>종류나 검색어를 바꿔 보세요.":"아직 옷이 없어요.<br>옷장에서 <b>옷 더 걸기</b>로 첫 옷을 등록하거나 샘플 옷을 둘러보세요.")+'</div>';
+      return;
+    }
+    var html="";
+    if(LIST.sort==="cat"){
+      var last=null;
+      rows.forEach(function(it){
+        if(it.chip!==last){
+          last=it.chip;
+          var c=rows.filter(function(x){return x.chip===it.chip;}).length;
+          html+='<div class="lgroup">'+esc(it.chip)+'<span>'+c+'벌</span></div>';
+        }
+        html+=listRowHTML(it);
+      });
+    } else {
+      rows.forEach(function(it){ html+=listRowHTML(it); });
+    }
+    body.innerHTML=html;
+    $$("#listBody [data-lgo]").forEach(function(b){
+      b.addEventListener("click",function(){ gotoItem(b.getAttribute("data-lgo")); });
+    });
+    $$("#listBody [data-ldel]").forEach(function(b){
+      b.addEventListener("click",function(e){
+        e.stopPropagation();
+        askDelete(b.getAttribute("data-ldel"));
+      });
+    });
+  }
+  function openList(){
+    closeCard();
+    LIST.q=""; LIST.cat="전체";
+    var inp=$("#listInput"); if(inp) inp.value="";
+    renderListFilters(); renderList();
+    openSheet("sheetList");
+  }
+
   /* ================= v0.7: 3분 무입력 초기화면 =================
      180초 동안 아무 입력이 없으면 기본 옷장으로 돌아가 옷장을 흐리게 하고
      구름 모양 'what's in your drawer' 표지를 띄웁니다. 화면을 만지면 바로 돌아옵니다.
@@ -3707,6 +4249,30 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   });
 
   $("#backBtn").addEventListener("click",function(){var st=currentStation();if(st)closeStation(st);});
+  $("#modeBtn").addEventListener("click",function(){ closeCard(); openMode(); });
+  $("#listBtn").addEventListener("click",function(){ openList(); });
+  $("#sampleBtn").addEventListener("click",function(){
+    if(SAMPLE_STATE.on) clearSamples(); else loadSamples();
+    updateMyCount();
+  });
+  $("#sampleReset").addEventListener("click",resetSamples);
+  $("#emptySample").addEventListener("click",function(){ loadSamples(); });
+  $("#emptyAdd").addEventListener("click",function(){ openRegister(); });
+  (function bindList(){
+    var sb=$("#listSort");
+    if(sb) sb.addEventListener("click",function(){
+      var i=0; LIST_SORTS.forEach(function(s,k){ if(s[0]===LIST.sort) i=k; });
+      LIST.sort=LIST_SORTS[(i+1)%LIST_SORTS.length][0];
+      renderList();
+    });
+    var inp=$("#listInput");
+    if(inp) inp.addEventListener("input",function(){ LIST.q=inp.value; renderList(); });
+    var clr=$("#listClear");
+    if(clr) clr.addEventListener("click",function(){ LIST.q=""; if(inp){ inp.value=""; inp.focus(); } renderList(); });
+  })();
+  $$("#gearTabs [data-wxday]").forEach(function(b){
+    b.addEventListener("click",function(){ WX_DAY=(+b.getAttribute("data-wxday")||0)?1:0; renderGear(); });
+  });
   $("#profileBtn").addEventListener("click",function(){ closeCard(); openOnboard(!PROFILE.done); });
   $("#onSave").addEventListener("click",function(){
     if(OND){
@@ -4414,9 +4980,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
      카드의 '이 옷 지우기'나 옷장 하단 '정리' 모드에서 지웁니다.
      실수로 지우지 않도록 확인 시트를 한 번 거치고, 확인하면 모델·화면·저장 순서·
      IndexedDB·착용 기록에서 그 옷을 바로 뺍니다. */
-  var DEL_ID=null, CLEAN=false;
+  var DEL_ID=null, CLEAN=false, DEL_FROM=null;
   function askDelete(id){
     var g=findItem(id); if(!g) return false;
+    DEL_FROM=sheetOpen_("sheetList")?"list":null;
     DEL_ID=id;
     var nm=$("#delName"), pic=$("#delPic"), wh=$("#delWhere");
     if(nm) nm.innerHTML=esc(g.name)+'<span class="ch">'+esc(g.chip)+'</span>';
@@ -4428,13 +4995,20 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     openSheet("sheetDel");
     return true;
   }
-  function cancelDelete(){ DEL_ID=null; closeSheets(); }
+  function cancelDelete(){
+    var from=DEL_FROM; DEL_ID=null; DEL_FROM=null; closeSheets();
+    if(from==="list") openList();
+  }
   function confirmDelete(){
-    var id=DEL_ID; DEL_ID=null; closeSheets();
-    return id?removeItem(id):false;
+    var id=DEL_ID, from=DEL_FROM; DEL_ID=null; DEL_FROM=null; closeSheets();
+    var ok=id?removeItem(id):false;
+    /* 리스트에서 지웠으면 지운 자리를 보여 주려고 목록을 다시 엽니다 */
+    if(from==="list") setTimeout(function(){ openList(); },60);
+    return ok;
   }
   function removeItem(id){
     var g=findItem(id); if(!g) return false;
+    var wasSample=!!g.sample;
     var st=findStationOf(id);
     if(st){
       st.items=st.items.filter(function(x){return x.id!==id;});
@@ -4443,24 +5017,122 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     }
     SLOTS.forEach(function(s){ if(state.wear[s.k]===id) state.wear[s.k]=null; });
     if(state.selected===id) closeCard();
-    var his=false;
-    Object.keys(HIST).forEach(function(k){
-      if(HIST[k]&&HIST[k].indexOf(id)>=0){
-        HIST[k]=HIST[k].filter(function(x){return x!==id;});
-        if(!HIST[k].length) delete HIST[k];
-        his=true;
-      }
-    });
-    if(his){ try{ localStorage.setItem("wid_history",JSON.stringify(HIST)); }catch(e){} }
+    forgetHistory([id]);
     idbDel(id).catch(function(){});
-    renderMirrorGlass(); renderFit(); renderRecs(); updateMyCount();
-    toast(g.name+part(g.name,"을","를")+" 지웠어요");
+    if(wasSample) markSampleHidden(id);
+    renderMirrorGlass(); renderFit(); renderRecs(); updateMyCount(); updateEmptyHint(); applyModeClasses();
+    toast(g.name+part(g.name,"을","를")+" 지웠어요"+(wasSample?" · 지운 샘플은 다시 생기지 않아요":""));
     return true;
   }
   function updateMyCount(){
     var c=$("#myCount"); if(!c) return;
     var n=myItems().length;
     c.textContent=n?("내가 등록한 옷 "+n+"벌 · 이 기기에 저장"):"이 기기에 저장돼요 · 새로고침해도 유지";
+  }
+
+  /* ================= v0.8.1: 샘플 옷 넣기·비우기 ================= */
+  function saveSamples(){ try{ localStorage.setItem(SAMPLE_KEY,JSON.stringify(SAMPLE_STATE)); }catch(e){} }
+  function sampleOn(){ return !!SAMPLE_STATE.on; }
+  function sampleHidden(){ return SAMPLE_STATE.hidden.slice(); }
+  function sampleVisible(){
+    return SAMPLE_ITEMS.filter(function(it){ return SAMPLE_STATE.hidden.indexOf(it.id)<0; });
+  }
+  function cloneItem(src){
+    var o={}, k;
+    for(k in src){ if(Object.prototype.hasOwnProperty.call(src,k)) o[k]=src[k]; }
+    o.mine=false;
+    return o;
+  }
+  function hydrateSamples(){
+    if(!SAMPLE_STATE.on) return 0;
+    var n=0, dirty={};
+    sampleVisible().forEach(function(src){
+      if(findItem(src.id)) return;
+      var st=S[CHIP_WHERE[src.chip]]||S.basic;
+      if(!st||!st.items) return;
+      st.items.push(cloneItem(src)); dirty[st.id]=1; n++;
+    });
+    Object.keys(dirty).forEach(function(k){ applyOrder(S[k]); renderStation(S[k]); });
+    return n;
+  }
+  function loadSamples(opts){
+    SAMPLE_STATE.on=true;
+    var n=hydrateSamples();
+    saveSamples(); sanitizeOrder(); saveOrder();
+    updateSampleUI(); updateEmptyHint(); renderRecs();
+    if(!opts||!opts.silent){
+      toast(n?("샘플 옷 "+n+"벌을 옷장에 넣었어요 · 둘러보기용이에요"):"샘플 옷은 이미 다 들어 있어요");
+    }
+    return n;
+  }
+  function forgetHistory(ids){
+    var set={}, his=false;
+    (ids||[]).forEach(function(id){ set[id]=1; });
+    Object.keys(HIST).forEach(function(k){
+      if(!HIST[k]) return;
+      var before=HIST[k].length;
+      HIST[k]=HIST[k].filter(function(x){ return !set[x]; });
+      if(HIST[k].length!==before) his=true;
+      if(!HIST[k].length) delete HIST[k];
+    });
+    if(his){ try{ localStorage.setItem("wid_history",JSON.stringify(HIST)); }catch(e){} }
+  }
+  function dropSampleModels(){
+    var gone=[];
+    STATIONS.forEach(function(st){
+      if(!st.items) return;
+      var keep=[];
+      st.items.forEach(function(it){ if(it.sample) gone.push(it.id); else keep.push(it); });
+      if(keep.length!==st.items.length){ st.items=keep; renderStation(st); }
+    });
+    if(gone.length){
+      SLOTS.forEach(function(s){ if(state.wear[s.k]&&gone.indexOf(state.wear[s.k])>=0) state.wear[s.k]=null; });
+      if(state.selected&&gone.indexOf(state.selected)>=0) closeCard();
+      forgetHistory(gone);
+    }
+    return gone;
+  }
+  function clearSamples(opts){
+    var gone=dropSampleModels();
+    SAMPLE_STATE.on=false; SAMPLE_STATE.hidden=[];
+    saveSamples(); saveOrder();
+    renderMirrorGlass(); renderFit(); renderRecs(); updateArm(); updateSampleUI(); updateEmptyHint(); updateMyCount();
+    if(!opts||!opts.silent){
+      toast(gone.length?("샘플 옷 "+gone.length+"벌을 비웠어요"):"옷장에 샘플 옷이 없어요");
+    }
+    return gone.length;
+  }
+  function resetSamples(){
+    SAMPLE_STATE.hidden=[];
+    loadSamples({silent:true});
+    toast("지운 샘플 옷까지 다시 채웠어요");
+  }
+  function markSampleHidden(id){
+    if(SAMPLE_STATE.hidden.indexOf(id)<0){ SAMPLE_STATE.hidden.push(id); saveSamples(); }
+    updateSampleUI(); updateEmptyHint();
+  }
+  function sampleCounts(){
+    var all=collect(function(){return true;});
+    return {all:all.length, sample:all.filter(function(it){return !!it.sample;}).length,
+            mine:all.filter(function(it){return !!it.mine;}).length};
+  }
+  function updateSampleUI(){
+    var btn=$("#sampleBtn"); if(!btn) return;
+    var n=sampleCounts();
+    btn.textContent=SAMPLE_STATE.on?"비우기":"둘러보기";
+    btn.classList.toggle("done",!!SAMPLE_STATE.on);
+    var sub=$("#sampleSub");
+    if(sub) sub.textContent=SAMPLE_STATE.on
+      ? ("샘플 옷 "+n.sample+"벌이 옷장에 있어요 · 눌러서 비우기")
+      : "셔츠·코트·스니커즈 같은 기본 옷을 옷장에 채워 봐요";
+    var row=$("#sampleResetRow");
+    if(row) row.style.display=(SAMPLE_STATE.hidden.length?"flex":"none");
+  }
+  function updateEmptyHint(){
+    var hint=$("#emptyHint"), app=$("#app");
+    var empty=collect(function(){return true;}).length===0 && !SAMPLE_STATE.on;
+    if(hint) hint.classList.toggle("on",empty);
+    if(app) app.classList.toggle("emptycloset",empty);
   }
   /* 정리 모드: 옷장의 옷마다 ✕를 띄우고, 누르면 확인 후 지웁니다 */
   function cleanOn(){ return CLEAN; }
@@ -4528,7 +5200,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 
   /* ---------- 시뮬레이션 손잡이 (프로토타입 검증용 공개 API) ---------- */
   window.__wid={
-    version:"0.8.0",
+    version:"0.8.1",
     S:S, stations:STATIONS, state:state, order:ORDER, profile:PROFILE,
     rowsOf:rowsOf, rowIndexOf:rowIndexOf, indexInZone:indexInZone, zoneName:zoneName, addOf:addOf,
     layoutOf:layoutOf, renderStation:renderStation, applyState:applyState, applyOrder:applyOrder,
@@ -4540,10 +5212,15 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     recommend:{build:buildRecs,list:function(){return RECS;},render:renderRecs,seed:function(){return REC_SEED;},kinds:function(){return {cold:coldLevel(),needOuter:(WX?WX.today.low:0)<=9};}},
     history:{all:function(){return HIST;},record:recordWear,last:lastWorn,days:daysSince,yesterday:yesterdayNames},
     weather:function(){return WX;},
-    simWeather:function(temp,low,high,wind,precip){
-      WX={place:"신원동",now:{temp:temp,feels:temp,cond:"맑음",humidity:50,wind:(wind==null?5:wind),uv:1,time:""},
-          today:{date:"2026-12-02",high:high,low:low,precip:(precip||0),cond:"맑음",sunrise:"",sunset:""},
-          tom:{high:high,low:low,precip:0,cond:"맑음"}};
+    gear:{list:function(day){return gearFor(day);},render:renderGear,day:function(d){ if(d!=null){ WX_DAY=d?1:0; renderGear(); } return WX_DAY; }},
+    mode:{list:function(){return MODES;},get:function(){return MODE;},set:setMode,tags:modeTags,fits:modeFits,count:modeCount,open:openMode,render:renderModeSheet,fallback:function(){return MODE_FALLBACK;}},
+    samples:{list:function(){return SAMPLE_ITEMS.map(function(it){return {id:it.id,name:it.name,chip:it.chip,cut:it.cut};});},on:sampleOn,hidden:sampleHidden,
+      load:loadSamples,clear:clearSamples,reset:resetSamples,count:function(){return sampleCounts();}},
+    list:{state:LIST,rows:listAll,sorted:listSorted,open:openList,render:renderList,sort:function(k){ LIST.sort=k; renderList(); }},
+    simWeather:function(temp,low,high,wind,precip,cond){
+      WX={place:"신원동",now:{temp:temp,feels:temp,cond:cond&&cond.now?cond.now:"맑음",humidity:50,wind:(wind==null?5:wind),uv:(cond&&cond.uv!=null?cond.uv:1),time:""},
+          today:{date:"2026-12-02",high:high,low:low,precip:(precip||0),cond:(cond&&cond.day?cond.day:"맑음"),sunrise:"",sunset:""},
+          tom:{high:high,low:low,precip:(cond&&cond.tomPrecip!=null?cond.tomPrecip:(precip||0)),cond:(cond&&cond.tom?cond.tom:"맑음")}};
       applyWeather();
     },
     search:{state:SEARCH,run:searchResults,open:openSearch,render:renderSearch,score:scoreItem,seasons:seasonOf,color:colorFamily},
@@ -4573,13 +5250,22 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   updateArm();
   S.basic.state="closed"; applyState(S.basic);
   updateProfileBtn();
+  updateModeBtn();
+  updateSampleUI();
+  updateEmptyHint();
   loadWeather();
   hydrateMyItems().then(function(){
+    /* 샘플 옷은 '둘러보기'를 켰을 때만 옷장에 보입니다(IndexedDB에는 저장 안 함) */
+    hydrateSamples();
     /* 저장된 옷을 불러온 뒤에 순서를 정리해야 보관 순서가 지워지지 않습니다 */
     sanitizeOrder();
     STATIONS.forEach(function(st){ applyOrder(st); renderStation(st); });
     updateArm();
+    applyModeClasses();
     renderRecs();
+    updateSampleUI();
+    updateEmptyHint();
+    updateMyCount();
   });
   if(!PROFILE.done) setTimeout(function(){ if(!PROFILE.done) openOnboard(true); },700);
 })();
