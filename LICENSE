@@ -18,8 +18,6 @@ You may **not**, without prior written permission:
 - remove or alter copyright and attribution notices.
 
 Third-party assets keep their own licenses:
-- Sock photographs in `assets/socks/` are from Pexels and used under the
-  [Pexels License](https://www.pexels.com/license/).
 - Weather data shown in `data/weather.json` is from Apple Weather (WeatherKit);
   the Apple Weather attribution is displayed in the app.
 - `@imgly/background-removal` is loaded from a CDN under its own license (AGPL-3.0

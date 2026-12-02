@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#efe9df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="what's in your drawer — 내 옷으로 3D 드레스룸·AI 코디를 만드는 옷장 앱 프로토타입 v0.7.0">
-<title>what's in your drawer · 옷장 프로토타입 v0.7.0</title>
+<meta name="description" content="what's in your drawer — 내 옷으로 3D 드레스룸·AI 코디를 만드는 옷장 앱 프로토타입 v0.8.0">
+<title>what's in your drawer · 옷장 프로토타입 v0.8.0</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a0714a'/%3E%3Cpath d='M24 22a8 8 0 1 1 8 8v3' stroke='%23f7f2ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 33 10 44h44z' fill='none' stroke='%23f7f2ea' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -377,6 +377,39 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ghost{padding:15px 18px;border-radius:14px;font-size:14px;color:#6b6157;background:#f2ece1}
 .addlink{display:block;width:100%;margin-top:6px;padding:8px;font-size:12px;color:#9a7b5d;font-weight:600}
 .addlink:active{opacity:.6}
+
+/* ================= v0.8: 옷 지우기 · 정리 모드 ================= */
+.addlink.del{display:flex;align-items:center;justify-content:center;gap:6px;color:#b4685a;margin-top:2px}
+.addlink.del svg{width:14px;height:14px;margin-top:-1px}
+.delbody{padding:4px 2px 2px}
+.delhead{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:16px;background:#f7f1e7}
+.delhead .pic{width:52px;height:60px;border-radius:12px;background:#fffdf7;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(120,100,75,.10)}
+.delhead .pic svg{width:38px;height:48px;overflow:visible}
+.delhead .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.delhead .nm{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.delhead .nm .ch{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:#8b7f6d;background:#fffdf7;border-radius:7px;padding:2px 6px;vertical-align:2px}
+.delhead .sub{font-size:11.5px;color:#8b8175;margin-top:4px}
+.delnote{margin:13px 4px 0;font-size:12px;color:#8b8175;line-height:1.65}
+.delrow{display:flex;gap:9px;margin-top:16px}
+.delrow .ghost{flex:1 1 40%;padding:14px;border-radius:14px;background:#f2ece1;color:#5f564c;font-weight:650;font-size:14px}
+.delrow .danger{flex:1 1 60%;padding:14px;border-radius:14px;background:#b0453a;color:#fff8f4;font-weight:700;font-size:14px;
+  box-shadow:0 10px 20px -10px rgba(150,50,40,.55)}
+.delrow button:active{transform:scale(.98)}
+.icon-btn.on{background:#2b2621;color:#fbf7f1;border-color:#2b2621}
+.cleanbar{position:absolute;left:50%;bottom:calc(76px + var(--safe-b));transform:translate(-50%,10px);z-index:23;
+  display:flex;align-items:center;gap:10px;padding:8px 9px 8px 14px;border-radius:999px;background:rgba(43,38,33,.95);
+  color:#fbf7f1;font-size:11.5px;white-space:nowrap;box-shadow:0 10px 24px rgba(30,20,10,.30);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.cleanbar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.cleanbar button{font-size:11px;font-weight:750;color:#2b2621;background:#f4e7d5;border-radius:999px;padding:5px 10px}
+body.cleaning .zone-add{opacity:.32;pointer-events:none}
+body.cleaning .add{display:none}
+body.cleaning .toast{bottom:calc(126px + var(--safe-b))}
+body.cleaning [data-item]{position:relative}
+body.cleaning [data-item]::after{content:"✕";position:absolute;top:-3px;right:-2px;width:19px;height:19px;border-radius:50%;
+  background:#b0453a;color:#fff8f4;font-size:10.5px;font-weight:800;line-height:19px;text-align:center;z-index:5;
+  box-shadow:0 2px 6px rgba(90,30,20,.45),0 0 0 1.5px #fbf6ee;pointer-events:none}
+body.cleaning [data-item]:active{transform:scale(.94)}
 
 /* ---------- 꺼낸 옷: 화면 상단 중앙 ---------- */
 .selstage{position:fixed;left:0;right:0;top:calc(var(--safe-t) + 56px);height:37vh;min-height:190px;z-index:28;
@@ -941,6 +974,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.6a2.3 2.3 0 1 1 2.3 2.3v2.3"/><path d="M14.3 12.2 21 16.4H3l6.7-4.2a1.2 1.2 0 0 1 1.3 0z"/></svg>옷 더 걸기
   </button>
   <div class="taphint" id="tapHint"></div>
+  <div class="cleanbar" id="cleanBar">지울 옷을 눌러 주세요<button id="cleanDone">끝내기</button></div>
   <div class="selstage" id="selStage" aria-hidden="true"><div class="selinner" id="selInner"></div></div>
 
   <aside class="gcard" id="gcard" aria-live="polite">
@@ -960,15 +994,19 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     </button>
     <div class="row"><button class="primary" id="wearBtn">오늘 입기</button><button class="ghost" id="gcClose">닫기</button></div>
     <button class="addlink" id="addBtn2">＋ 옷 더 걸기</button>
-    <button class="addlink" id="gcDel" style="display:none;color:#b4685a">내 사진 · 이 옷 지우기</button>
+    <button class="addlink del" id="gcDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.4 7l.8 11.4A1.7 1.7 0 0 0 8.9 20h6.2a1.7 1.7 0 0 0 1.7-1.6L17.6 7"/><path d="M10.4 10.6v5.8M13.6 10.6v5.8"/></svg><span>이 옷 지우기</span></button>
   </aside>
 
   <div class="bar">
-    <span class="v">버전 v0.7.0</span>
+    <span class="v">버전 v0.8.0</span>
     <div class="barright">
     <button class="icon-btn" id="searchBtn" aria-label="옷 찾기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.4 15.4 4.1 4.1"/></svg>
       옷 찾기
+    </button>
+    <button class="icon-btn" id="cleanBtn" aria-label="옷 지우기 정리 모드" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.4 7l.8 11.4A1.7 1.7 0 0 0 8.9 20h6.2a1.7 1.7 0 0 0 1.7-1.6L17.6 7"/></svg>
+      정리
     </button>
     <button class="icon-btn" id="settingsBtn" aria-label="설정 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
@@ -978,6 +1016,18 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   </div>
 
   <div class="backdrop" id="backdrop"></div>
+
+  <section class="sheet delsheet" id="sheetDel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-head"><div class="grip"></div><div class="t"><h2>옷 지우기</h2><button class="x close" aria-label="닫기">✕</button></div></div>
+    <div class="delbody">
+      <div class="delhead"><div class="pic" id="delPic"></div><div><div class="nm" id="delName">—</div><div class="sub" id="delWhere">—</div></div></div>
+      <p class="delnote">옷장과 이 기기에 저장된 기록에서 지워요.<br>지운 옷은 되돌릴 수 없어요.</p>
+      <div class="delrow">
+        <button class="ghost" id="delCancel">취소</button>
+        <button class="danger" id="delOk">지우기</button>
+      </div>
+    </div>
+  </section>
 
   <section class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="sheet-head"><div class="grip"></div><div class="t"><h2>설정</h2><button class="x close" aria-label="닫기">✕</button></div></div>
@@ -1004,15 +1054,11 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
         <div><div class="lbl">옷장에서 바로 걸기</div><div class="sub" id="myCount">이 기기에 저장돼요 · 새로고침해도 유지</div></div>
         <div class="right"><button class="mini" id="settingsCloset">옷장으로</button></div>
       </div>
-      <div class="opt">
-        <div><div class="lbl" id="demoBtn">샘플 옷 둘러보기</div><div class="sub" id="demoSub">빈 옷장이 심심할 때 27벌을 잠깐 넣어 봐요</div></div>
-        <div class="right"><span class="mini" style="pointer-events:none;opacity:.75">데모</span></div>
-      </div>
-      <p class="attr" style="margin-top:8px">옷장 문을 열면 각 층 옆에 <b>옷 더 걸기</b> 버튼이 있어요. 옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요. 샘플 옷은 내가 등록한 옷과 섞이지 않고 언제든 한 번에 비울 수 있어요.</p>
+      <p class="attr" style="margin-top:8px">옷장 문을 열면 각 층 옆에 <b>옷 더 걸기</b> 버튼이 있어요. 옷걸이에 걸고 흰 배경에서 찍으면 누끼가 깔끔해요. 걸린 옷은 카드에서, 또는 하단 <b>정리</b>를 눌러 바로 지울 수 있어요.</p>
     </div>
     <div class="sec">
       <h3>정보</h3>
-      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.7.0</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.7.0</span></div></div>
+      <div class="opt"><div><div class="lbl">what's in your drawer</div><div class="sub">프로토타입 · 버전 v0.8.0</div></div><div class="right"><span class="mini" style="pointer-events:none">v0.8.0</span></div></div>
     </div>
   </section>
 
@@ -1244,39 +1290,10 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   }
 
   /* ================= data =================
-     v0.7: v0.1에 자동으로 들어 있던 데모 옷 27벌을 기본 옷장에서 뺐습니다.
-     이제 처음 열면 '내 옷만' 있는 빈 옷장이고, 구역마다 '옷 더 걸기'로 바로 등록합니다.
-     데모 옷은 설정의 '샘플 옷 둘러보기'를 눌렀을 때만 들어갑니다(언제든 비우기 가능).
-     브랜드 상품 사진은 저장소에서 뺐고, 옷 그림은 앱이 직접 그리는 벡터 옷입니다. */
-  var DEMO_ITEMS=[
-    {id:"b1",name:"옥스퍼드 셔츠",chip:"상의",cut:"shirt",color:"#f0e9dc",model:"워싱 옥스포드 버튼다운 셔츠",material:"면 100%",wash:"찬물 단독 세탁 · 건조기 금지",wears:3,limit:6},
-    {id:"b2",name:"기모 후드",chip:"상의",cut:"hoodie",color:"#6f7378",model:"안감 기모 스웨트 집업 후디",material:"면 68% · 폴리 32%",wash:"30℃ 중성세제 · 뒤집어 세탁",wears:7,limit:10},
-    {id:"b3",name:"차콜 니트",chip:"상의",cut:"knit",color:"#4a4a4c",model:"워셔블 울 미들 게이지 크루넥 스웨터",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:5,limit:8},
-    {id:"p1",name:"데님 팬츠",chip:"하의",cut:"pants",color:"#6f8bab",model:"스트레이트 데님 진",material:"면 100%",wash:"뒤집어 찬물 · 3회 이하",wears:9,limit:12},
-    {id:"p2",name:"블랙 슬랙스",chip:"하의",cut:"pants",color:"#33343a",model:"원턱 와이드 슬랙스",material:"폴리 66% · 레이온 28% · 폴리우레탄 6%",wash:"드라이클리닝 권장",wears:5,limit:10},
-    {id:"b4",name:"화이트 티셔츠",chip:"상의",cut:"tee",color:"#f7f2e7",model:"크루넥 반소매 티셔츠",material:"면 100%",wash:"30℃ 세탁 · 그늘 건조",wears:11,limit:10},
-    {id:"b5",name:"네이비 가디건",chip:"상의",cut:"knit",color:"#39414f",model:"울 미들 게이지 V넥 가디건",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:4,limit:8},
-    {id:"b6",name:"그레이 맨투맨",chip:"상의",cut:"hoodie",color:"#9a9a95",model:"크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:6,limit:10},
-    {id:"b7",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:2,limit:8},
-    {id:"b8",name:"오렌지 스웨트셔츠",chip:"상의",cut:"hoodie",color:"#d98a3c",model:"리버스 위브 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:3,limit:10},
-    {id:"b9",name:"버건디 니트",chip:"상의",cut:"knit",color:"#8e3a3f",model:"램스울 크루넥",material:"울 100%",wash:"찬물 울 전용세제 · 눕혀 건조",wears:2,limit:8},
-    {id:"o1",name:"울 코트",chip:"아우터",cut:"coat",color:"#35343a",model:"캐시미어 혼방 스텐 칼라 코트",material:"캐시미어 혼방 이중 편직",wash:"드라이클리닝 전용",wears:12,limit:15},
-    {id:"o2",name:"바람막이",chip:"아우터",cut:"jacket",color:"#6d7c6a",model:"경량 바람막이 재킷",material:"나일론 100%",wash:"30℃ 손세탁 · 그늘 건조",wears:2,limit:6},
-    {id:"o3",name:"경량 패딩",chip:"아우터",cut:"jacket",color:"#2f333a",model:"경량다운 포케터블 스탠드 칼라 재킷",material:"나일론 100% · 덕다운 90%",wash:"중성세제 단독 세탁",wears:4,limit:8},
-    {id:"a1",name:"비니",chip:"모자",cut:"beanie",color:"#c9b7a1",model:"울 비니",material:"울 50% · 아크릴 50%",wash:"찬물 손세탁",wears:6,limit:10},
-    {id:"a2",name:"볼캡",chip:"모자",cut:"cap",color:"#8d9a86",model:"클래식 볼캡",material:"면 100%",wash:"손세탁 · 모양 잡아 건조",wears:8,limit:12},
-    {id:"a3",name:"버킷햇",chip:"모자",cut:"bucket",color:"#d9cbb4",model:"코튼 버킷햇",material:"면 100%",wash:"드라이클리닝 권장",wears:1,limit:6},
-    {id:"a4",name:"캔버스 토트",chip:"가방",cut:"tote",color:"#cdc1a8",model:"면 2WAY 토트백",material:"면 100%",wash:"물세탁 금지 · 젖은 타월로 닦기",wears:14,limit:20},
-    {id:"a5",name:"크로스백",chip:"가방",cut:"bag",color:"#2e2c2b",model:"7인치 사첼백",material:"스무스 가죽",wash:"가죽 전용 크림 · 물 금지",wears:9,limit:20},
-    {id:"sh1",name:"화이트 스니커즈",chip:"신발",cut:"sneaker",color:"#f1ede3",model:"로우 스니커즈",material:"가죽 · 러버 아웃솔",wash:"미지근한 물 · 전용 클리너",wears:12,limit:30},
-    {id:"sh2",name:"블랙 러닝화",chip:"신발",cut:"runner",color:"#33363b",model:"데일리 러닝화",material:"엔지니어드 메쉬",wash:"미지근한 물 · 그늘 건조",wears:16,limit:30},
-    {id:"sh3",name:"브라운 로퍼",chip:"신발",cut:"loafer",color:"#7a5232",model:"크레이지 호스 로퍼",material:"스무스 가죽",wash:"가죽 크림 · 물 금지",wears:5,limit:20},
-    {id:"sh4",name:"블랙 첼시 부츠",chip:"신발",cut:"boot",color:"#2f2c2a",model:"첼시 부츠",material:"스무스 가죽",wash:"가죽 왁스 · 통풍 건조",wears:8,limit:25},
-    {id:"s1",name:"차콜 무지 양말",chip:"양말",color:"#2e3138",model:"컬러 무지 양말",material:"면 78% · 폴리 20% · 스판 2%",wash:"찬물 세탁 · 5켤레까지",wears:9,limit:12,photo:"assets/socks/sock_charcoal.webp"},
-    {id:"s2",name:"스포츠 양말",chip:"양말",color:"#c9ccd2",model:"쿠션 크루삭스",material:"면 70% · 나일론 26%",wash:"30℃ 세탁 · 안팎 뒤집기",wears:6,limit:10,photo:"assets/socks/sock_oat.webp"},
-    {id:"s3",name:"울 니트 양말",chip:"양말",color:"#8a6f4e",model:"울 크루삭스",material:"울 60% · 나일론 40%",wash:"찬물 울 전용세제",wears:3,limit:8,photo:"assets/socks/sock_brown.webp"},
-    {id:"s4",name:"줄무늬 양말",chip:"양말",color:"#a8564f",model:"스트라이프 삭스",material:"면 82% · 스판 3%",wash:"찬물 손세탁",wears:2,limit:8,photo:"assets/socks/sock_striped.webp"}
-  ];
+     v0.8: 옷장에는 사용자가 직접 등록한 진짜 옷만 들어갑니다.
+     데모·샘플처럼 실존하지 않는 가상의 옷은 데이터에서 모두 제거했어요.
+     처음 열면 '내 옷만' 있는 빈 옷장이고, 구역마다 '옷 더 걸기'로 바로 등록합니다.
+     옷 그림은 앱이 직접 그리는 벡터 옷입니다. */
   var STATIONS=[
     {id:"basic",type:"wardrobe",title:"기본 옷장",sub:"옷걸이 · 상의와 바지",state:"closed",items:[]},
     {id:"outer",type:"wardrobe",title:"외투 옷장",sub:"아우터",state:"closed",items:[]},
@@ -1288,44 +1305,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   ];
   var state={col:0,row:0,wood:"oak",selected:null,slot:"top",
     wear:{top:null,bottom:null,outer:null,hat:null,shoes:null}};
-
-  /* 데모 옷 27벌은 '샘플 옷 둘러보기'를 눌렀을 때만 들어갑니다 */
-  var DEMO_ON=false;
-  function loadDemo(){
-    if(DEMO_ON) return false;
-    DEMO_ITEMS.forEach(function(base){
-      var st=S[CHIP_WHERE[base.chip]]||S.basic;
-      if(!st||!st.items||findItem(base.id)) return;
-      var it={}; Object.keys(base).forEach(function(k){ it[k]=base[k]; });
-      it.demo=true;
-      st.items.push(it);
-    });
-    DEMO_ON=true;
-    Object.keys(S).forEach(function(k){ if(S[k].items) applyOrder(S[k]); });
-    Object.keys(S).forEach(function(k){ if(S[k].items) renderStation(S[k]); });
-    updateArm(); setDemoButton(); saveDemoFlag(); renderRecs();
-    return true;
-  }
-  function clearDemo(){
-    var n=0;
-    Object.keys(S).forEach(function(k){
-      var st=S[k]; if(!st||!st.items) return;
-      var keep=st.items.filter(function(it){ return !it.demo; });
-      n+=st.items.length-keep.length;
-      st.items=keep;
-      delete ORDER[k];
-      renderStation(st);
-    });
-    DEMO_ON=false; saveOrder(); setDemoButton(); saveDemoFlag(); updateArm(); renderRecs();
-    return n;
-  }
-  function saveDemoFlag(){ try{ localStorage.setItem("wid_demo",DEMO_ON?"1":"0"); }catch(e){} }
-  function setDemoButton(){
-    var b=$("#demoBtn"); if(!b) return;
-    b.textContent=DEMO_ON?"샘플 옷 비우기":"샘플 옷 둘러보기";
-    var s=$("#demoSub");
-    if(s) s.textContent=DEMO_ON?"샘플 옷이 들어 있어요 · 눌러서 내 옷만 남기기":"빈 옷장이 심심할 때 27벌을 잠깐 넣어 봐요";
-  }
 
   var H_IDS=["basic","outer","acc","shoes","mirror","window"];
   var S={}; STATIONS.forEach(function(s){S[s.id]=s;});
@@ -2720,7 +2699,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     updateFitTry(g);
     applyWearPreview(g);
     paintWears(g);
-    $("#gcDel").style.display=g.mine?"block":"none";
     /* v0.6: 보관 위치 = 자동 배정된 전용 구역 + 저장 순서 */
     var stOf=findStationOf(id);
     var posEl=$("#gcPos");
@@ -2788,6 +2766,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
           sx:0,sy:0,ox:0,oy:0,timer:0,moved:false};
   function lpTarget(el){
     if(!el||!el.closest) return null;
+    if(document.body.classList.contains("cleaning")) return null;
     var item=el.closest("[data-item]"); if(!item) return null;
     var zone=item.parentElement;
     if(!zone||!zone.classList||!zone.classList.contains("zone")) return null;
@@ -2991,34 +2970,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   /* ================= v0.6.1: 옷장에서 '옷 더 걸기' =================
      옷장 문을 열면 각 층·구역 끝에 그 구역에 맞는 버튼이 붙습니다.
      버튼을 누르면 설정을 거치지 않고 바로 FLOW-A(내 사진으로 등록)가 열려요.
-     사진이 없을 때를 위해 등록 1단계 아래에 '샘플 옷으로 넣어 보기'를 둡니다. */
-  var SAMPLE_BY_CHIP={
-    "상의":[
-      {id:"xs1",name:"그레이 가디건",chip:"상의",cut:"knit",color:"#9c9a93",model:"유니클로 램스울 가디건",material:"울 100%",wash:"찬물 울 전용세제",wears:0,limit:8},
-      {id:"xs2",name:"옐로 스웨트",chip:"상의",cut:"hoodie",color:"#d9b64a",model:"챔피온 리버스 위브 크루 스웨트",material:"면 80% · 폴리 20%",wash:"30℃ 중성세제",wears:0,limit:10}
-    ],
-    "하의":[
-      {id:"xp1",name:"베이지 치노",chip:"하의",cut:"pants",color:"#b9a480",model:"무인양품 치노 팬츠",material:"면 98% · 폴리 2%",wash:"30℃ 세탁 · 건조기 금지",wears:0,limit:8},
-      {id:"xp2",name:"카키 카고",chip:"하의",cut:"pants",color:"#7d7a5e",model:"무인양품 카고 팬츠",material:"면 100%",wash:"30℃ 세탁",wears:0,limit:8}
-    ],
-    "아우터":[
-      {id:"xo1",name:"트렌치 재킷",chip:"아우터",cut:"coat",color:"#b8a184",model:"버버리 켄싱턴 트렌치",material:"면 100%",wash:"드라이클리닝 전용",wears:0,limit:10}
-    ],
-    "모자":[
-      {id:"xa1",name:"캠프캡",chip:"모자",cut:"cap",color:"#5f6b74",model:"폴로 클래식 캠프캡",material:"면 100%",wash:"손세탁",wears:0,limit:8}
-    ],
-    "가방":[
-      {id:"xg1",name:"레더 벨트백",chip:"가방",cut:"bag",color:"#4b3a2b",model:"무인양품 레더 벨트백",material:"소가죽",wash:"가죽 전용 크림",wears:0,limit:20}
-    ],
-    "신발":[
-      {id:"xh1",name:"그레이 스니커즈",chip:"신발",cut:"sneaker",color:"#b9b6b0",model:"뉴발란스 574",material:"스웨이드 · 메쉬",wash:"전용 클리너 · 그늘 건조",wears:0,limit:30}
-    ],
-    "양말":[
-      {id:"xk1",name:"파일 양말",chip:"양말",color:"#d8d3c6",model:"무인양품 파일 삭스",material:"면 90% · 스판 2%",wash:"찬물 세탁",wears:0,limit:10}
-    ]
-  };
-  var addIndex={};
-  /* 이미 그 구역에 있는 옷은 건너뛰고 가장 가까운 빈 자리(스크롤 바깥)로 */
+     v0.8부터는 사진 없이 가짜 옷을 넣는 길을 없앴습니다 — 진짜 내 옷만 걸립니다. */
   function revealInZone(st,id){
     var el=$('#furn-'+st.id+' [data-item="'+id+'"]'); if(!el) return null;
     var sc=el.parentElement;
@@ -3035,33 +2987,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     }
     return el;
   }
-  function addSampleItem(chip){
-    chip=CHIP_WHERE[chip]?chip:"상의";
-    var q=SAMPLE_BY_CHIP[chip]||SAMPLE_BY_CHIP["상의"];
-    var st=S[CHIP_WHERE[chip]]||S.basic;
-    if(!st||!st.items) return null;
-    var k=addIndex[chip]||0;
-    var src=q[k%q.length];
-    var nid=src.id+"_"+(k+1);
-    while(findItem(nid)){ k++; nid=src.id+"_"+(k+1); }
-    addIndex[chip]=k+1;
-    var g={id:nid,name:src.name,chip:src.chip,cut:src.cut,color:src.color,model:src.model,
-      material:src.material,wash:src.wash,wears:src.wears,limit:src.limit};
-    st.items.push(g);
-    var row=rowIndexOf(st,nid);
-    saveOrder();
-    st.state="open"; renderStation(st); updateArm();
-    var here=currentStation();
-    renderRecs();
-    if(here&&here.id===st.id){
-      setTimeout(function(){ revealInZone(st,nid); selectItem(nid); toast(g.name+part(g.name,"은","는")+" "+zoneName(st,row)+" 맨 뒤에 걸었어요"); },130);
-    }else{
-      closeSheets(); goToStation(st);
-      setTimeout(function(){ revealInZone(st,nid); selectItem(nid); toast(g.name+part(g.name,"은","는")+" "+zoneName(st,row)+" 맨 뒤에 걸었어요"); },900);
-    }
-    return g;
-  }
-
   /* ================= sheets ================= */
   function openSheet(id){
     $$(".sheet").forEach(function(s){s.classList.remove("on");s.setAttribute("aria-hidden","true");});
@@ -3654,7 +3579,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     if(!force&&anySheetOpen()){ idleReset(); return false; }
     clearTimeout(idleTimer);
     if(LP&&LP.active) lpAbort();
-    closeCard(); closeSheets();
+    closeCard(); closeSheets(); setClean(false);
     stopAnim(); drag=null;
     state.col=0; state.row=0; setView(0,0);
     Object.keys(S).forEach(function(k){ var st=S[k]; if(st&&st.state!=="closed"){ st.state="closed"; applyState(st); } });
@@ -3741,6 +3666,7 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     if(addEl){ openRegister(addEl.getAttribute("data-add")); return; }
     var itemEl=e.target.closest?e.target.closest("[data-item]"):null;
     if(itemEl){
+      if(CLEAN){ askDelete(itemEl.getAttribute("data-item")); woodKnock(false); return; }
       var st=findStationOf(itemEl.getAttribute("data-item"));
       if(!st) return;
       if(st.id!==active.id){ goToStation(st); return; }
@@ -3799,17 +3725,15 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     goToStation(st);
     setTimeout(function(){ st.state="open"; applyState(st); updateArm(); },620);
   });
-  $("#gcDel").addEventListener("click",function(){if(state.selected)removeMyItem(state.selected);});
+  $("#gcDel").addEventListener("click",function(){ if(state.selected) askDelete(state.selected); });
+  $("#cleanBtn").addEventListener("click",toggleClean);
+  $("#cleanDone").addEventListener("click",function(){ setClean(false); toast("정리 모드를 끝냈어요"); });
+  $("#delCancel").addEventListener("click",cancelDelete);
+  $("#delOk").addEventListener("click",confirmDelete);
   $("#gcClose").addEventListener("click",closeCard);
   $("#wearBtn").addEventListener("click",function(){if(state.selected)wearItem(state.selected);});
   $("#fitTryBtn").addEventListener("click",fitTrySelected);
   $("#searchBtn").addEventListener("click",openSearch);
-  $("#demoBtn").addEventListener("click",function(){
-    var n;
-    if(DEMO_ON){ n=clearDemo(); toast(n?("샘플 옷 "+n+"벌을 비웠어요 · 내 옷만 남았어요"):"비울 샘플 옷이 없어요"); }
-    else { loadDemo(); toast("샘플 옷 27벌을 넣었어요 · 설정에서 언제든 비울 수 있어요"); }
-    var c=$("#myCount"); if(c){ var m=myItems().length; c.textContent=m?("내가 등록한 옷 "+m+"벌 · 이 기기에 저장"):"이 기기에 저장돼요 · 새로고침해도 유지"; }
-  });
   $("#recRefresh").addEventListener("click",function(){
     REC_SEED++;
     renderRecs();
@@ -4150,7 +4074,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       '<div class="row" style="display:flex;gap:9px;margin-top:14px">'+
         '<button class="primary" id="regNext"'+(REG.front?'':' disabled style="opacity:.45"')+'>다음</button>'+
       '</div>'+
-      '<button class="addlink" id="regSample" style="margin-top:8px;background:#f4eee2;border-radius:12px;padding:11px">사진 없이 샘플('+esc(REG.chip)+') 넣어 보기</button>'+
       '<p class="regnote">사진은 기기 안에서만 처리되고 서버로 보내지 않아요. AI 모델도 브라우저 안에서 직접 돌아가요.</p>';
   }
   function regStep2(){
@@ -4289,12 +4212,6 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
     });
     var sv=$("#regSave");
     if(sv) sv.addEventListener("click",saveRegisteredItem);
-    var sp=$("#regSample");
-    if(sp) sp.addEventListener("click",function(){
-      var chip=REG.chip;
-      closeSheets();
-      addSampleItem(chip);
-    });
   }
   /* ---------- v0.5: 브라우저 안 AI 배경제거 ----------
      @imgly/background-removal(ONNX + WASM)을 CDN ESM으로 불러와 복잡한 배경에서도
@@ -4493,14 +4410,70 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
       updateArm();
     }).catch(function(){});
   }
-  function removeMyItem(id){
-    var it=findItem(id); if(!it||!it.mine) return;
+  /* ================= v0.8: 옷 지우기 =================
+     카드의 '이 옷 지우기'나 옷장 하단 '정리' 모드에서 지웁니다.
+     실수로 지우지 않도록 확인 시트를 한 번 거치고, 확인하면 모델·화면·저장 순서·
+     IndexedDB·착용 기록에서 그 옷을 바로 뺍니다. */
+  var DEL_ID=null, CLEAN=false;
+  function askDelete(id){
+    var g=findItem(id); if(!g) return false;
+    DEL_ID=id;
+    var nm=$("#delName"), pic=$("#delPic"), wh=$("#delWhere");
+    if(nm) nm.innerHTML=esc(g.name)+'<span class="ch">'+esc(g.chip)+'</span>';
+    if(pic) pic.innerHTML=g.photo?('<img src="'+esc(g.photo)+'" alt="">'):itemStageSVG(g);
+    if(wh){
+      var st=findStationOf(id);
+      wh.textContent=st?(zoneName(st,rowIndexOf(st,id))+' · '+indexInZone(st,id)+'번째'):"내 옷";
+    }
+    openSheet("sheetDel");
+    return true;
+  }
+  function cancelDelete(){ DEL_ID=null; closeSheets(); }
+  function confirmDelete(){
+    var id=DEL_ID; DEL_ID=null; closeSheets();
+    return id?removeItem(id):false;
+  }
+  function removeItem(id){
+    var g=findItem(id); if(!g) return false;
     var st=findStationOf(id);
-    if(st){ st.items=st.items.filter(function(x){return x.id!==id;}); if(ORDER[st.id]){ ORDER[st.id]=ORDER[st.id].map(function(l){ return l.filter(function(x){return x!==id;}); }); } saveOrder(); renderStation(st); }
-    closeCard();
+    if(st){
+      st.items=st.items.filter(function(x){return x.id!==id;});
+      if(ORDER[st.id]) ORDER[st.id]=ORDER[st.id].map(function(l){ return l.filter(function(x){return x!==id;}); });
+      saveOrder(); renderStation(st); updateArm();
+    }
+    SLOTS.forEach(function(s){ if(state.wear[s.k]===id) state.wear[s.k]=null; });
+    if(state.selected===id) closeCard();
+    var his=false;
+    Object.keys(HIST).forEach(function(k){
+      if(HIST[k]&&HIST[k].indexOf(id)>=0){
+        HIST[k]=HIST[k].filter(function(x){return x!==id;});
+        if(!HIST[k].length) delete HIST[k];
+        his=true;
+      }
+    });
+    if(his){ try{ localStorage.setItem("wid_history",JSON.stringify(HIST)); }catch(e){} }
     idbDel(id).catch(function(){});
-    renderRecs();
-    toast(it.name+part(it.name,"을","를")+" 지웠어요");
+    renderMirrorGlass(); renderFit(); renderRecs(); updateMyCount();
+    toast(g.name+part(g.name,"을","를")+" 지웠어요");
+    return true;
+  }
+  function updateMyCount(){
+    var c=$("#myCount"); if(!c) return;
+    var n=myItems().length;
+    c.textContent=n?("내가 등록한 옷 "+n+"벌 · 이 기기에 저장"):"이 기기에 저장돼요 · 새로고침해도 유지";
+  }
+  /* 정리 모드: 옷장의 옷마다 ✕를 띄우고, 누르면 확인 후 지웁니다 */
+  function cleanOn(){ return CLEAN; }
+  function setClean(on){
+    CLEAN=!!on;
+    document.body.classList.toggle("cleaning",CLEAN);
+    var b=$("#cleanBtn");
+    if(b){ b.classList.toggle("on",CLEAN); b.setAttribute("aria-pressed",CLEAN?"true":"false"); }
+    var bar=$("#cleanBar"); if(bar) bar.classList.toggle("on",CLEAN);
+  }
+  function toggleClean(){
+    setClean(!CLEAN);
+    if(!CLEAN) toast("정리 모드를 끝냈어요");
   }
 
   /* ================= v0.6: 내 체형 온보딩 ================= */
@@ -4555,15 +4528,15 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
 
   /* ---------- 시뮬레이션 손잡이 (프로토타입 검증용 공개 API) ---------- */
   window.__wid={
-    version:"0.7.0",
+    version:"0.8.0",
     S:S, stations:STATIONS, state:state, order:ORDER, profile:PROFILE,
     rowsOf:rowsOf, rowIndexOf:rowIndexOf, indexInZone:indexInZone, zoneName:zoneName, addOf:addOf,
     layoutOf:layoutOf, renderStation:renderStation, applyState:applyState, applyOrder:applyOrder,
     sanitizeOrder:sanitizeOrder, saveOrder:saveOrder, commitZoneOrder:commitZoneOrder,
-    openRegister:openRegister, addSampleItem:addSampleItem, selectItem:selectItem, closeCard:closeCard,
+    openRegister:openRegister, askDelete:askDelete, removeItem:removeItem, selectItem:selectItem, closeCard:closeCard,
     openStation:openStation, closeStation:closeStation, currentStation:currentStation,
     goToStation:goToStation, findItem:findItem, findStationOf:findStationOf, updateArm:updateArm,
-    demo:{load:loadDemo,clear:clearDemo,on:function(){return DEMO_ON;}},
+    clean:{on:cleanOn,set:setClean,toggle:toggleClean},
     recommend:{build:buildRecs,list:function(){return RECS;},render:renderRecs,seed:function(){return REC_SEED;},kinds:function(){return {cold:coldLevel(),needOuter:(WX?WX.today.low:0)<=9};}},
     history:{all:function(){return HIST;},record:recordWear,last:lastWorn,days:daysSince,yesterday:yesterdayNames},
     weather:function(){return WX;},
@@ -4590,11 +4563,9 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   };
 
   /* ================= init ================= */
-  var wantDemo=false;
-  try{ wantDemo=localStorage.getItem("wid_demo")==="1"; }catch(e){}
-  if(wantDemo) loadDemo();
-  sanitizeOrder();
-  STATIONS.forEach(function(st){ applyOrder(st); renderStation(st); });
+  /* v0.8: 예전 버전의 샘플 옷 상태값은 더 이상 쓰지 않습니다(가짜 옷 제거) */
+  try{ localStorage.removeItem("wid_demo"); }catch(e){}
+  STATIONS.forEach(function(st){ renderStation(st); });
   setView(0,0);
   renderFit();
   setWood("oak");
@@ -4602,10 +4573,12 @@ html.dragging,html.dragging *{cursor:grabbing !important;user-select:none !impor
   updateArm();
   S.basic.state="closed"; applyState(S.basic);
   updateProfileBtn();
-  setDemoButton();
   loadWeather();
   hydrateMyItems().then(function(){
-    if(wantDemo&&!DEMO_ON){ loadDemo(); }
+    /* 저장된 옷을 불러온 뒤에 순서를 정리해야 보관 순서가 지워지지 않습니다 */
+    sanitizeOrder();
+    STATIONS.forEach(function(st){ applyOrder(st); renderStation(st); });
+    updateArm();
     renderRecs();
   });
   if(!PROFILE.done) setTimeout(function(){ if(!PROFILE.done) openOnboard(true); },700);

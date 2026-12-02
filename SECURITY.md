@@ -1,6 +1,6 @@
 # 보안·복제 위험 점검 (외부 공개 전)
 
-점검일: 2026-12-02 · 대상: https://github.com/MSK7475/whats-in-your-drawer-prototype (public) · v0.7.0
+점검일: 2026-12-02 · 대상: https://github.com/MSK7475/whats-in-your-drawer-prototype (public) · v0.8.0
 
 ## 요약
 
@@ -9,7 +9,7 @@
 | API 키·토큰·비밀번호 | **없음** | 코드·JSON·README 전체 검색(`api_key`, `secret`, `token`, `password`, `bearer`, `@gmail`) 결과 0건 |
 | 서버·DB·계정 동기화 | **없음** | 순수 정적 페이지. 사진은 IndexedDB, 설정·기록은 localStorage |
 | 개인정보 | **없음** | 실명·전화번호·주소·위치 좌표를 앱에 넣지 않음. 날씨 파일의 좌표는 공개 위치(신원동) 수준 |
-| 브랜드 상품 사진 | **정리함** | v0.1 데모용 15장(`assets/clothes/`)을 저장소에서 제거. 남은 사진은 Pexels License 양말 4장뿐 |
+| 상품·샘플 사진 | **없음** | v0.1 데모용 15장(`assets/clothes/`)과 데모 양말 사진 4장(`assets/socks/`)까지 모두 제거. 저장소에 옷 사진은 없음 |
 | 라이선스 표기 | **추가** | `LICENSE` — All rights reserved(열람·피드백만 허용) |
 | 외부 의존성 | 1개 | `@imgly/background-removal@1.5.5` (jsDelivr ESM). 실패 시 기기 안 누끼로 폴백 |
 | 날씨 데이터 | 공개 스냅숏 | Apple Weather(WeatherKit) 표기 유지, `data/weather.json`은 2026-12-02 09:13 신원동 |
