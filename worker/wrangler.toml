@@ -1,0 +1,12 @@
+name = "wid-ai-vision"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# 옷 사진 비전 분석 (Cloudflare Workers AI 무료 모델)
+# GEMINI_API_KEY 시크릿을 등록하면 자동으로 Gemini 2.5 Flash를 먼저 씁니다.
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
