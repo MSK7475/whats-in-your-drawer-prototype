@@ -208,16 +208,30 @@ const AI_MODELS = [
   "@cf/meta/llama-3.2-11b-vision-instruct"
 ];
 
+const ipHits = new Map();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT = 30;
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const prev = (ipHits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (prev.length >= RATE_LIMIT) return false;
+  prev.push(now);
+  ipHits.set(ip, prev);
+  return true;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const url = new URL(request.url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (request.method === "GET") {
-      return json({ ok: true, service: "wid-ai-vision", version: "0.9.0", provider: env.GEMINI_API_KEY ? "gemini" : (env.AI ? "workers-ai" : "none") }, 200, origin);
+      return json({ ok: true, service: "wid-ai-vision", version: "0.9.1", provider: env.GEMINI_API_KEY ? "gemini" : (env.AI ? "workers-ai" : "none") }, 200, origin);
     }
     if (request.method !== "POST") return json({ ok: false, error: "method" }, 405, origin);
+    if (!ALLOW_ORIGINS.includes(origin)) return json({ ok: false, error: "forbidden-origin" }, 403, origin);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (!checkRateLimit(ip)) return json({ ok: false, error: "rate-limited" }, 429, origin);
 
     let body;
     try { body = await request.json(); } catch (e) { return json({ ok: false, error: "json" }, 400, origin); }
@@ -236,18 +250,13 @@ export default {
       }
       const list = want ? [want.replace(/^cf:/, "")].concat(AI_MODELS.filter((m) => m !== want)) : AI_MODELS;
       let lastErr = "ai";
-      let debugRaw = "";
       for (const model of list) {
         try {
           const out = await runWorkersAI(env, parts.b64, parts.mime, model);
           return json({ ok: true, source: "workers-ai", model, item: normalize(out.parsed, hint) }, 200, origin);
         } catch (e) {
           lastErr = String((e && e.message) || e);
-          debugRaw = String((e && e.raw) || "").slice(0, 700);
         }
-      }
-      if (new URL(request.url).searchParams.get("debug") === "1") {
-        return json({ ok: false, error: lastErr, raw: debugRaw }, 502, origin);
       }
       return json({ ok: false, error: lastErr }, 502, origin);
     } catch (e) {
